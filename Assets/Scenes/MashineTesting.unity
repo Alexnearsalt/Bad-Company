@@ -247,6 +247,7 @@ MonoBehaviour:
   currentItems: []
   maxItems: 2
   _recipeManger: {fileID: 352039637}
+  workTimer: 10
 --- !u!1 &352039636
 GameObject:
   m_ObjectHideFlags: 0
@@ -279,6 +280,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RecipeManger
   recipes:
   - {fileID: 11400000, guid: adfc0c4b8324e594d9fed4a0385da346, type: 2}
+  - {fileID: 11400000, guid: 1fd807e87d9ce194d944346384ea7441, type: 2}
   trash: {fileID: 11400000, guid: 34bcf4b0be4daaf458c2f1817768e3e3, type: 2}
 --- !u!4 &352039638
 Transform:
