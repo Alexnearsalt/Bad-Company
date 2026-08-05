@@ -4,7 +4,7 @@ using FishNet.Object;
 
 public class PlayerController : NetworkBehaviour
 {
-    [SerializeField] private Rigidbody player;
+    [SerializeField] private GameObject  player;
 
     [SerializeField] private CharacterManager characterManager;
 
@@ -51,10 +51,8 @@ public class PlayerController : NetworkBehaviour
 
     private void Move()
     {
-        //player.AddForce(new Vector3(_moveDirection.x, 0, _moveDirection.y));
-        //player.linearVelocity = new Vector3(_moveDirection.x, 0, _moveDirection.y) * _moveSpeed +
-                             //   new Vector3(0, player.linearVelocity.y, 0);
-        player.MovePosition(new Vector3(_moveDirection.x, 0, _moveDirection.y) );
+
+        player.transform.Translate(new Vector3(_moveDirection.x, 0, _moveDirection.y), Space.Self);
     }
 
     private void MouseRotate()
