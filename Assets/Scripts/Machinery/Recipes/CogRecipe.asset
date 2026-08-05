@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5fd2d0121f36334ebd92101f3a8b688, type: 3}
+  m_Name: CogRecipe
+  m_EditorClassIdentifier: Assembly-CSharp::MachineRecipe
+  neededItems:
+  - {fileID: 11400000, guid: 660f56b0670a9554f872c78fb328cefd, type: 2}
+  - {fileID: 11400000, guid: 660f56b0670a9554f872c78fb328cefd, type: 2}
+  resultItem: {fileID: 11400000, guid: 31431451f5d755c489225008b95be566, type: 2}
