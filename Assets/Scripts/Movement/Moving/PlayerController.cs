@@ -81,7 +81,7 @@ public class PlayerController : NetworkBehaviour
         if (IsPuckUpValue)
         {
             pickUpObjects.OnPickedUp();
-            Debug.Log("Puck Up");
+            //Debug.Log("Puck Up");
         }
     }
 
@@ -90,7 +90,7 @@ public class PlayerController : NetworkBehaviour
         if (IsDropValue)
         {
             pickUpObjects.Drop();
-            Debug.Log("dropped");
+            //Debug.Log("dropped");
         }
     }
 
