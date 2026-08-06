@@ -1,12 +1,13 @@
 using UnityEngine;
 using FishNet.Object;
+using Unity.VisualScripting;
 
 public class PickUpObjects : NetworkBehaviour
 {
     [SerializeField] GameObject cinemachineCamera;
     [SerializeField] private GameObject objectPosition;
     [SerializeField] private float pickupDistance = 15;
-
+    [SerializeField] private float forceDrop = 10f;
     private GameObject firstObject, secondObject;
     private bool isPickedUp;
     private RaycastHit hit;
@@ -35,8 +36,12 @@ public class PickUpObjects : NetworkBehaviour
     public void Drop()
     {
         if (firstObject == null) return;
-        firstObject.transform.parent = null;
+        Rigidbody rb = firstObject.GetComponent<Rigidbody>();
         firstObject.GetComponent<Rigidbody>().isKinematic = false;
+        rb.AddForce(cinemachineCamera.transform.forward * forceDrop,  ForceMode.Impulse);
+        
+        firstObject.transform.parent = null;
+        
         isPickedUp = false;
         firstObject = null;
     }
