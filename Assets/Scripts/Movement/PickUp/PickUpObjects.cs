@@ -4,15 +4,17 @@ using FishNet.Object;
 public class PickUpObjects : NetworkBehaviour
 {
     [SerializeField] GameObject cinemachineCamera;
+    [SerializeField] private GameObject objectPosition;
     [SerializeField] private float pickupDistance = 15;
-    
-    private GameObject firstObject;
+
+    private GameObject firstObject, secondObject;
     private bool isPickedUp;
+    private RaycastHit hit;
 
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void OnPickedUp()
     {
-        RaycastHit hit;
         if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hit,
                 pickupDistance))
         {
@@ -22,15 +24,17 @@ public class PickUpObjects : NetworkBehaviour
                 firstObject = hit.transform.gameObject;
                 firstObject.GetComponent<Rigidbody>().isKinematic = true;
                 firstObject.transform.parent = transform;
-                firstObject.transform.position = Vector3.zero;
+                firstObject.transform.localPosition = objectPosition.transform.localPosition;
                 //firstObject.transform.localEulerAngles = new Vector3(0f, 0f, 0f);
                 isPickedUp = true;
             }
         }
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void Drop()
     {
+        if (firstObject == null) return;
         firstObject.transform.parent = null;
         firstObject.GetComponent<Rigidbody>().isKinematic = false;
         isPickedUp = false;

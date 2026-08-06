@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using FishNet.Object;
 using UnityEngine.InputSystem;
 
 public class GameplayGameInput
