@@ -9,9 +9,11 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private GameObject headPlayer;
     [SerializeField] private CharacterManager characterManager;
 
+    [SerializeField] private PickUpObjects pickUpObjects;
+
     //[SerializeField] private Animator animator;
     private Vector3 _moveDirection, _mouseDirection;
-    private bool _jumpDirection;
+    private bool IsJumpValue, IsPuckUpValue, IsDropValue;
 
     private float _jumpForce = 10f;
     private float _moveSpeed = 10f;
@@ -34,6 +36,8 @@ public class PlayerController : NetworkBehaviour
         if (!IsOwner) return;
         Move();
         MouseRotate();
+        PickUp();
+        Drop();
     }
 
     private void OnEnable()
@@ -41,6 +45,8 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardMove += OnMove;
         characterManager.MouseRotation += OnMouseRotation;
         characterManager.KeyboardJump += OnJump;
+        characterManager.PickUpKeyboard += OnPuckUp;
+        characterManager.DropKeyboard += OnDrop;
     }
 
     private void OnDisable()
@@ -48,11 +54,12 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardMove -= OnMove;
         characterManager.MouseRotation -= OnMouseRotation;
         characterManager.KeyboardJump -= OnJump;
+        characterManager.PickUpKeyboard -= OnPuckUp;
+        characterManager.DropKeyboard -= OnDrop;
     }
 
     private void Move()
     {
-
         //player.MovePosition(new Vector3(_moveDirection.x, 0, _moveDirection.y));
         playerObject.transform.Translate(new Vector3(_moveDirection.x, 0, _moveDirection.y), Space.Self);
     }
@@ -68,11 +75,28 @@ public class PlayerController : NetworkBehaviour
         headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
     }
 
+
+    private void PickUp()
+    {
+        if (IsPuckUpValue)
+        {
+            pickUpObjects.OnPickedUp();
+            Debug.Log("Puck Up");
+        }
+    }
+
+    private void Drop()
+    {
+        if (IsDropValue)
+        {
+            pickUpObjects.Drop();
+            Debug.Log("dropped");
+        }
+    }
+
     private void OnMove(Vector2 delta) => _moveDirection = delta;
-
-
     private void OnMouseRotation(Vector2 delta) => _mouseDirection = delta;
-
-
-    private void OnJump(bool jump) => _jumpDirection = jump;
+    private void OnJump(bool value) => IsJumpValue = value;
+    private void OnPuckUp(bool value) => IsPuckUpValue = value;
+    private void OnDrop(bool value) => IsDropValue = value;
 }
