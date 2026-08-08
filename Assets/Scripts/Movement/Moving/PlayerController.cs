@@ -4,14 +4,17 @@ using FishNet.Object;
 
 public class PlayerController : NetworkBehaviour
 {
-    [SerializeField] private Rigidbody player;
-
+    [SerializeField] private Rigidbody player; // не работает спавн для катомных позиций из за Rigidbody
+    [SerializeField] private GameObject playerObject;
+    [SerializeField] private GameObject headPlayer;
     [SerializeField] private CharacterManager characterManager;
+
+    [SerializeField] private PickUpObjects pickUpObjects;
 
     //[SerializeField] private Animator animator;
     private Vector3 _moveDirection, _mouseDirection;
-    private bool _jumpDirection;
-    
+    private bool IsJumpValue, IsPuckUpValue, IsDropValue;
+
     private float _jumpForce = 10f;
     private float _moveSpeed = 10f;
     private float maxAngleY = 45f;
@@ -33,6 +36,8 @@ public class PlayerController : NetworkBehaviour
         if (!IsOwner) return;
         Move();
         MouseRotate();
+        PickUp();
+        Drop();
     }
 
     private void OnEnable()
@@ -40,6 +45,8 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardMove += OnMove;
         characterManager.MouseRotation += OnMouseRotation;
         characterManager.KeyboardJump += OnJump;
+        characterManager.PickUpKeyboard += OnPuckUp;
+        characterManager.DropKeyboard += OnDrop;
     }
 
     private void OnDisable()
@@ -47,14 +54,14 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardMove -= OnMove;
         characterManager.MouseRotation -= OnMouseRotation;
         characterManager.KeyboardJump -= OnJump;
+        characterManager.PickUpKeyboard -= OnPuckUp;
+        characterManager.DropKeyboard -= OnDrop;
     }
 
     private void Move()
     {
-        //player.AddForce(new Vector3(_moveDirection.x, 0, _moveDirection.y));
-        //player.linearVelocity = new Vector3(_moveDirection.x, 0, _moveDirection.y) * _moveSpeed +
-                             //   new Vector3(0, player.linearVelocity.y, 0);
-        player.MovePosition(new Vector3(_moveDirection.x, 0, _moveDirection.y) );
+        //player.MovePosition(new Vector3(_moveDirection.x, 0, _moveDirection.y));
+        playerObject.transform.Translate(new Vector3(_moveDirection.x, 0, _moveDirection.y), Space.Self);
     }
 
     private void MouseRotate()
@@ -64,14 +71,32 @@ public class PlayerController : NetworkBehaviour
         currenRotationAngleY += mouseXInput;
         currenRotationAngleX += mouseYInput;
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
-        player.transform.localRotation = Quaternion.Euler(currenRotationAngleY, currenRotationAngleX, 0);
+        player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
+        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
+    }
+
+
+    private void PickUp()
+    {
+        if (IsPuckUpValue)
+        {
+            pickUpObjects.OnPickedUp();
+            //Debug.Log("Puck Up");
+        }
+    }
+
+    private void Drop()
+    {
+        if (IsDropValue)
+        {
+            pickUpObjects.Drop();
+            //Debug.Log("dropped");
+        }
     }
 
     private void OnMove(Vector2 delta) => _moveDirection = delta;
-
-
     private void OnMouseRotation(Vector2 delta) => _mouseDirection = delta;
-
-
-    private void OnJump(bool jump) => _jumpDirection = jump;
+    private void OnJump(bool value) => IsJumpValue = value;
+    private void OnPuckUp(bool value) => IsPuckUpValue = value;
+    private void OnDrop(bool value) => IsDropValue = value;
 }

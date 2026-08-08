@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using FishNet.Object;
 using UnityEngine.InputSystem;
 
 public class GameplayGameInput
@@ -8,6 +7,8 @@ public class GameplayGameInput
     public event Action<Vector2> KeyboardMove;
     public event Action<Vector2> MouseRotation;
     public event Action<bool> KeyboardJump;
+    public event Action<bool> PickUpKeyboard;
+    public event Action<bool> DropKeyboard;
 
     public GameplayGameInput(CharacterController controller)
     {
@@ -15,6 +16,11 @@ public class GameplayGameInput
         controller.KeyboarAmdMouse.Mouse.performed += OnMouseRotation;
         
         // для ивентов с типом bool нужна отписка
+        controller.KeyboarAmdMouse.PickUp.performed += OnPickUp;
+        controller.KeyboarAmdMouse.PickUp.canceled += OnPickUp;
+        
+        controller.KeyboarAmdMouse.OnDrop.performed += OnDrop;
+        controller.KeyboarAmdMouse.OnDrop.canceled += OnDrop;
     }
 
     private void OnMoving(InputAction.CallbackContext ctx)
@@ -30,5 +36,15 @@ public class GameplayGameInput
     private void OnKeyboardJump(InputAction.CallbackContext ctx)
     {
         KeyboardJump?.Invoke(ctx.ReadValueAsButton());
+    }
+
+    private void OnPickUp(InputAction.CallbackContext ctx)
+    {
+        PickUpKeyboard?.Invoke(ctx.ReadValueAsButton());
+    }
+
+    private void OnDrop(InputAction.CallbackContext ctx)
+    {
+        DropKeyboard?.Invoke(ctx.ReadValueAsButton());
     }
 }

@@ -7,6 +7,8 @@ public class CharacterManager : NetworkBehaviour
     public event Action<Vector2> KeyboardMove;
     public event Action<Vector2> MouseRotation;
     public event Action<bool> KeyboardJump;
+    public event Action<bool> PickUpKeyboard;
+    public event Action<bool> DropKeyboard;
 
     private CharacterController _controller;
     private GameplayGameInput _gameplayGameInput;
@@ -24,6 +26,8 @@ public class CharacterManager : NetworkBehaviour
         _gameplayGameInput.KeyboardMove += OnInitMovement;
         _gameplayGameInput.MouseRotation += OnInitMouseRotate;
         _gameplayGameInput.KeyboardJump += OnInitJump;
+        _gameplayGameInput.PickUpKeyboard += OnInitPickUp;
+        _gameplayGameInput.DropKeyboard += OnInitDrop;
     }
 
     private void OnInitMovement(Vector2 delta)
@@ -39,5 +43,15 @@ public class CharacterManager : NetworkBehaviour
     private void OnInitJump(bool value)
     {
         KeyboardJump?.Invoke(value);
+    }
+
+    private void OnInitPickUp(bool value)
+    {
+        PickUpKeyboard?.Invoke(value);
+    }
+
+    private void OnInitDrop(bool value)
+    {
+        DropKeyboard?.Invoke(value);
     }
 }
