@@ -66,6 +66,14 @@ public class PickUpObjects : NetworkBehaviour
 
     private void InteractionWithMachines()
     {
-        
+        var machine = hitRay.transform.GetComponent<Machine>();
+        if (objectsPool.Count == 0)
+            return;
+        var obj = objectsPool.Dequeue();
+        var itemData = obj.GetComponent<ItemInfo>().Info;
+        if (itemData == null)
+            return;
+        machine.InputItem(itemData);
+        obj.GetComponent<NetworkBehaviour>().Despawn();
     }
 }

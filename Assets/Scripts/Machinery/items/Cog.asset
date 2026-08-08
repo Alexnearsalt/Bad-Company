@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Cog
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Cog
+  prefab: {fileID: 424394412260585945, guid: ac667e0c0b79e8944ad65d0076012305, type: 3}

@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using FishNet;
+using FishNet.Object;
 using UnityEngine;
 
-public class Machine : MonoBehaviour
+public class Machine : NetworkBehaviour
 {
     [SerializeField] private List<ItemData> currentItems;
     [SerializeField] private int maxItems = 2;
@@ -10,13 +12,15 @@ public class Machine : MonoBehaviour
 
     [SerializeField] private float workTimer = 10f;
 
+    [SerializeField] private Transform outputPoint;
+
     private bool _isWorking;
 
     public void InputItem(ItemData item)
     {
         if(_isWorking)
             return;
-        Debug.Log(item.itemName);
+        // Debug.Log(item.itemName);
         currentItems.Add(item);
         if (currentItems.Count >= maxItems)
             StartWork();
@@ -41,6 +45,13 @@ public class Machine : MonoBehaviour
     
     private void OutputItem(ItemData item)
     {
+        var itemPref = 
+            InstanceFinder.NetworkManager.GetPooledInstantiated(
+                item.prefab,
+                outputPoint.position,
+                outputPoint.rotation,
+                true);
+        InstanceFinder.ServerManager.Spawn(itemPref);
         Debug.Log(item.itemName);
     }
 }

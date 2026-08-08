@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5fd2d0121f36334ebd92101f3a8b688, type: 3}
-  m_Name: Telescope
+  m_Name: TelescopeRecipe
   m_EditorClassIdentifier: Assembly-CSharp::MachineRecipe
   neededItems:
   - {fileID: 11400000, guid: 660f56b0670a9554f872c78fb328cefd, type: 2}
