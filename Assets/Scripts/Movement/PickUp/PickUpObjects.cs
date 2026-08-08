@@ -26,10 +26,8 @@ public class PickUpObjects : NetworkBehaviour
         if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hitRay,
                 pickupDistance))
         {
-            if (hitRay.transform.CompareTag("PickedUp"))
-            {
-                WorkProject();
-            }
+            if (hitRay.transform.CompareTag("PickedUp")) WorkProject();
+            if (hitRay.transform.CompareTag("Machine")) InteractionWithMachines();
         }
     }
 
@@ -64,5 +62,10 @@ public class PickUpObjects : NetworkBehaviour
                 selectObject = null;
                 break;
         }
+    }
+
+    private void InteractionWithMachines()
+    {
+        
     }
 }
