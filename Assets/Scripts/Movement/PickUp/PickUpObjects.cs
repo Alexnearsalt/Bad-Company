@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,8 +8,7 @@ using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
 {
-    [SerializeField] GameObject cinemachineCamera;
-    [SerializeField] private GameObject objectPosition;
+    [SerializeField] GameObject characterCamera;
     [SerializeField] private float pickupDistance = 15;
     [SerializeField] private float forceDrop = 10f;
     [SerializeField] private List<GameObject> listObjectsPosition;
@@ -18,16 +18,17 @@ public class PickUpObjects : NetworkBehaviour
     private bool isPickedUp;
     private RaycastHit hitRay;
     private float maxQuantityObjectsPool = 3;
+    private bool purchasedUpgradeForSelection = false;
 
 
     // ReSharper disable Unity.PerformanceAnalysis
     public void OnPickedUp()
     {
-        if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hitRay,
+        if (Physics.Raycast(characterCamera.transform.position, characterCamera.transform.forward, out hitRay,
                 pickupDistance))
         {
             if (hitRay.transform.CompareTag("PickedUp")) WorkProject();
-            if (hitRay.transform.CompareTag("Machine")) InteractionWithMachines();
+            //if (hitRay.transform.CompareTag("Machine")) InteractionWithMachines();
         }
     }
 
@@ -38,9 +39,9 @@ public class PickUpObjects : NetworkBehaviour
 
         var obj = objectsPool.Dequeue();
         obj.GetComponent<Rigidbody>().isKinematic = false;
-        obj.GetComponent<Rigidbody>().AddForce(cinemachineCamera.transform.forward * forceDrop, ForceMode.Impulse);
+        obj.GetComponent<Rigidbody>().AddForce(characterCamera.transform.forward * forceDrop, ForceMode.Impulse);
         obj.transform.parent = null;
-        obj =  null;
+        obj = null;
         isPickedUp = false;
     }
 
@@ -48,6 +49,12 @@ public class PickUpObjects : NetworkBehaviour
     {
         selectObject = hitRay.transform.gameObject;
         selectObject.GetComponent<Rigidbody>().isKinematic = true;
+        /*
+        if (purchasedUpgradeForSelection)
+        {
+            maxQuantityObjectsPool = 2;
+        }
+        */
         if (objectsPool.Count < maxQuantityObjectsPool) objectsPool.Enqueue(selectObject);
         switch (objectsPool.Count)
         {
@@ -66,6 +73,5 @@ public class PickUpObjects : NetworkBehaviour
 
     private void InteractionWithMachines()
     {
-        
     }
 }

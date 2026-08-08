@@ -122,8 +122,7 @@ MonoBehaviour:
   _componentIndexCache: 4
   _addedNetworkObject: {fileID: 6932943455540729579}
   _networkObjectCache: {fileID: 6932943455540729579}
-  cinemachineCamera: {fileID: 447586106302349308}
-  objectPosition: {fileID: 8893406334983583051}
+  characterCamera: {fileID: 447586106302349308}
   pickupDistance: 15
   forceDrop: 10
   listObjectsPosition:
@@ -677,7 +676,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d13350db6c0c8a040b1b5410566e711f, type: 2}
+  - {fileID: 2100000, guid: a97f17558e8640b4fa1096ee86633613, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
