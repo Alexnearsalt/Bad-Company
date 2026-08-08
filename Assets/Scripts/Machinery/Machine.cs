@@ -19,11 +19,10 @@ public class Machine : MonoBehaviour
         Debug.Log(item.itemName);
         currentItems.Add(item);
         if (currentItems.Count >= maxItems)
-            StratWork();
-            
+            StartWork();
     }
 
-    private void StratWork()
+    private void StartWork()
     {
         _isWorking = true;
         var resultItem = _recipeManger.CheckRecipe(currentItems);
