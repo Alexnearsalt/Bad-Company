@@ -1,6 +1,9 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using FishNet.Object;
 using Unity.VisualScripting;
+using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
 {
@@ -8,26 +11,24 @@ public class PickUpObjects : NetworkBehaviour
     [SerializeField] private GameObject objectPosition;
     [SerializeField] private float pickupDistance = 15;
     [SerializeField] private float forceDrop = 10f;
-    private GameObject firstObject, secondObject;
+    [SerializeField] private List<GameObject> listObjectsPosition;
+
+    private GameObject selectObject;
+    private Queue<GameObject> objectsPool = new Queue<GameObject>();
     private bool isPickedUp;
-    private RaycastHit hit;
+    private RaycastHit hitRay;
+    private float maxQuantityObjectsPool = 3;
 
 
     // ReSharper disable Unity.PerformanceAnalysis
     public void OnPickedUp()
     {
-        if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hit,
+        if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hitRay,
                 pickupDistance))
         {
-            if (hit.transform.tag == "PickedUp")
+            if (hitRay.transform.CompareTag("PickedUp"))
             {
-                if (isPickedUp) Drop();
-                firstObject = hit.transform.gameObject;
-                firstObject.GetComponent<Rigidbody>().isKinematic = true;
-                firstObject.transform.parent = transform;
-                firstObject.transform.localPosition = objectPosition.transform.localPosition;
-                //firstObject.transform.localEulerAngles = new Vector3(0f, 0f, 0f);
-                isPickedUp = true;
+                WorkProject();
             }
         }
     }
@@ -35,14 +36,33 @@ public class PickUpObjects : NetworkBehaviour
     // ReSharper disable Unity.PerformanceAnalysis
     public void Drop()
     {
-        if (firstObject == null) return;
-        Rigidbody rb = firstObject.GetComponent<Rigidbody>();
-        firstObject.GetComponent<Rigidbody>().isKinematic = false;
-        rb.AddForce(cinemachineCamera.transform.forward * forceDrop,  ForceMode.Impulse);
-        
-        firstObject.transform.parent = null;
-        
+        if (objectsPool.Count == 0) return;
+
+        var obj = objectsPool.Dequeue();
+        obj.GetComponent<Rigidbody>().isKinematic = false;
+        obj.GetComponent<Rigidbody>().AddForce(cinemachineCamera.transform.forward * forceDrop, ForceMode.Impulse);
+        obj.transform.parent = null;
+        obj =  null;
         isPickedUp = false;
-        firstObject = null;
+    }
+
+    private void WorkProject()
+    {
+        selectObject = hitRay.transform.gameObject;
+        selectObject.GetComponent<Rigidbody>().isKinematic = true;
+        if (objectsPool.Count < maxQuantityObjectsPool) objectsPool.Enqueue(selectObject);
+        switch (objectsPool.Count)
+        {
+            case 1:
+                selectObject.transform.parent = listObjectsPosition[0].transform;
+                selectObject.transform.localPosition = listObjectsPosition[0].transform.localPosition;
+                selectObject = null;
+                break;
+            case 2:
+                selectObject.transform.parent = listObjectsPosition[1].transform;
+                selectObject.transform.localPosition = listObjectsPosition[1].transform.localPosition;
+                selectObject = null;
+                break;
+        }
     }
 }
