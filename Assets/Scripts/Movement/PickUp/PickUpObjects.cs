@@ -17,7 +17,7 @@ public class PickUpObjects : NetworkBehaviour
     private Queue<GameObject> objectsPool = new Queue<GameObject>();
     private bool isPickedUp;
     private RaycastHit hitRay;
-    private float maxQuantityObjectsPool = 3;
+    private float maxQuantityObjectsPool = 2;
     private bool purchasedUpgradeForSelection = false;
 
 
@@ -33,6 +33,7 @@ public class PickUpObjects : NetworkBehaviour
     }
 
     // ReSharper disable Unity.PerformanceAnalysis
+    [ServerRpc]
     public void Drop()
     {
         if (objectsPool.Count == 0) return;
@@ -44,29 +45,29 @@ public class PickUpObjects : NetworkBehaviour
         obj = null;
         isPickedUp = false;
     }
-
+    [ServerRpc]
     private void WorkProject()
     {
-        selectObject = hitRay.transform.gameObject;
-        selectObject.GetComponent<Rigidbody>().isKinematic = true;
         /*
         if (purchasedUpgradeForSelection)
         {
             maxQuantityObjectsPool = 2;
         }
         */
-        if (objectsPool.Count < maxQuantityObjectsPool) objectsPool.Enqueue(selectObject);
+        if (objectsPool.Count >= maxQuantityObjectsPool) return;
+
+        selectObject = hitRay.transform.gameObject;
+        objectsPool.Enqueue(selectObject);
+        selectObject.GetComponent<Rigidbody>().isKinematic = true;
         switch (objectsPool.Count)
         {
             case 1:
                 selectObject.transform.parent = listObjectsPosition[0].transform;
                 selectObject.transform.localPosition = listObjectsPosition[0].transform.localPosition;
-                selectObject = null;
                 break;
             case 2:
                 selectObject.transform.parent = listObjectsPosition[1].transform;
                 selectObject.transform.localPosition = listObjectsPosition[1].transform.localPosition;
-                selectObject = null;
                 break;
         }
     }

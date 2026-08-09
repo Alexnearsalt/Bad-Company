@@ -1,13 +1,23 @@
 using System;
+using System.Collections;
+using FishNet.Object;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
-public class ChangeMaterials : MonoBehaviour
+public class ChangeMaterials : NetworkBehaviour
 {
-    [SerializeField] private Mesh materials;
+    [SerializeField] private GameObject[] list1;
+    [SerializeField] private Material materials;
+    [SerializeField] private Mesh materialsMesh;
+    private Coroutine changeMeshCoroutine;
 
-
+    private void Start()
+    {
+        
+    }
+    
+ 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("PickedUp"))
@@ -15,13 +25,39 @@ public class ChangeMaterials : MonoBehaviour
             ChangePrefab(other);
         }
     }
+    
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+           
+
+        }
+    }
+
+    [Client]
+    private void ChangePrefab()
+    {
+        foreach (var item in list1)
+        {
+            changeMeshCoroutine = StartCoroutine(ChangeMeshCoroutine(item));
+        }
+    }
+    
+
+    private IEnumerator ChangeMeshCoroutine(GameObject item)
+    {
+        item.gameObject.GetComponent<MeshRenderer>().material = materials;
+        yield return null;
+    }
 
     private void ChangePrefab(Collider other)
     {
         
-        var item =  other.gameObject.GetComponent<MeshFilter>();
-        var rend =other.GetComponent<Renderer>(); 
-        rend.material.color = Random.ColorHSV(0f, 1f, 1f, 1f, 0.5f, 1f);
-        item.sharedMesh = materials;
+        //var item =  other.gameObject.GetComponent<MeshFilter>();
+        var rend = other.GetComponent<Renderer>(); 
+        rend.material.color = Color.gray4;
+        //item.sharedMesh = materialsMesh;
     }
 }
