@@ -124,7 +124,7 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 2090529926853044110}
   characterCamera: {fileID: 447586106302349308}
   pickupDistance: 15
-  forceDrop: 10
+  forceDrop: 25
   listObjectsPosition:
   - {fileID: 8893406334983583051}
   - {fileID: 4906336848633628195}

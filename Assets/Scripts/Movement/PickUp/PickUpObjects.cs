@@ -10,7 +10,7 @@ public class PickUpObjects : NetworkBehaviour
 {
     [SerializeField] GameObject characterCamera;
     [SerializeField] private float pickupDistance = 15;
-    [SerializeField] private float forceDrop = 10f;
+    [SerializeField] private float forceDrop = 25f;
     [SerializeField] private List<GameObject> listObjectsPosition;
 
     private GameObject selectObject;
@@ -33,7 +33,7 @@ public class PickUpObjects : NetworkBehaviour
     }
 
     // ReSharper disable Unity.PerformanceAnalysis
-    [ServerRpc]
+    
     public void Drop()
     {
         if (objectsPool.Count == 0) return;
@@ -42,10 +42,10 @@ public class PickUpObjects : NetworkBehaviour
         obj.GetComponent<Rigidbody>().isKinematic = false;
         obj.GetComponent<Rigidbody>().AddForce(characterCamera.transform.forward * forceDrop, ForceMode.Impulse);
         obj.transform.parent = null;
-        obj = null;
         isPickedUp = false;
+        obj = null;
     }
-    [ServerRpc]
+    
     private void WorkProject()
     {
         /*
