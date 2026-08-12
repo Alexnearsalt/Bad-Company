@@ -65,7 +65,7 @@ public class RecipeCipher : MonoBehaviour
         }
         ToText();
     }
-
+    //TODO: Поменять на TextForCapitan и добавить текст для 1 и 3 элементных рецептов
     private void ToText()
     {
         foreach (var recipeManger in _recipeMangers)
@@ -85,4 +85,6 @@ public class RecipeCipher : MonoBehaviour
             }
         }
     }
+    
+    //TODO: Добавить создание текста для скалада и цеха
 }
