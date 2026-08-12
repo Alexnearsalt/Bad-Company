@@ -14,6 +14,9 @@ public class RecipeCipher : MonoBehaviour
     private List<int> indexes;
     private int imagesCount = 16;//Количество спрайтов в EmojiOne
 
+    private List<string> recipesText = new List<string>();
+    public List<string> RecipesText => recipesText;
+
     private void Awake()
     {
         BuildDicts();
@@ -60,10 +63,26 @@ public class RecipeCipher : MonoBehaviour
             machinePict[key] = indexes[index];
             indexes.RemoveAt(index);
         }
+        ToText();
     }
 
-    private void Update()
+    private void ToText()
     {
-
+        foreach (var recipeManger in _recipeMangers)
+        {
+            foreach (var recipe in recipeManger.Recipes)
+            {
+                if (recipe.itemsCount == 2)
+                {
+                    var firstItem = recipe.neededItems[0];
+                    var secondItem = recipe.neededItems[1];
+                    var machine = recipeManger;
+                    var result = recipe.resultItem;
+                    var text = $"Возьми <sprite index={itemPict[firstItem]}> и <sprite index={itemPict[secondItem]}>. Помести их в " +
+                               $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
+                    recipesText.Add(text);
+                }
+            }
+        }
     }
 }

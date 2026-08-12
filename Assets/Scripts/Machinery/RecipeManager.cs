@@ -5,6 +5,7 @@ public class RecipeManger : MonoBehaviour
 {
     [SerializeField] private List<MachineRecipe> recipes;
     [SerializeField] private ItemData trash;
+    public List<MachineRecipe> Recipes => recipes;
 
     public ItemData CheckRecipe(List<ItemData> items)
     {
