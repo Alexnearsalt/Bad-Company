@@ -75,59 +75,6 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
---- !u!1 &448485014213331482
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4664105648579560931}
-  - component: {fileID: 5816726363814984596}
-  m_Layer: 0
-  m_Name: Hend_1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4664105648579560931
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 448485014213331482}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.43, y: -0.59, z: 1.76}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7646851059355156595}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5816726363814984596
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 448485014213331482}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd0e2f0d1d497b14fad4ecbaaeeefdec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickUpObjects
-  _componentIndexCache: 1
-  _addedNetworkObject: {fileID: 6932943455540729579}
-  _networkObjectCache: {fileID: 2090529926853044110}
-  characterCamera: {fileID: 447586106302349308}
-  pickupDistance: 15
-  forceDrop: 25
-  listObjectsPosition:
-  - {fileID: 8893406334983583051}
-  - {fileID: 4906336848633628195}
 --- !u!1 &1631869071746313201
 GameObject:
   m_ObjectHideFlags: 0
@@ -146,6 +93,7 @@ GameObject:
   - component: {fileID: 1761861525820722725}
   - component: {fileID: 4468239889868948644}
   - component: {fileID: 7224632348813992656}
+  - component: {fileID: 6129458193724793522}
   m_Layer: 0
   m_Name: CharacterPrefab
   m_TagString: Player
@@ -407,7 +355,7 @@ MonoBehaviour:
   playerObject: {fileID: 1631869071746313201}
   headPlayer: {fileID: 7998129303970548089}
   characterManager: {fileID: 3863616139657218303}
-  pickUpObjects: {fileID: 5816726363814984596}
+  pickUpObjects: {fileID: 6129458193724793522}
 --- !u!114 &4468239889868948644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,6 +399,28 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &6129458193724793522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631869071746313201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd0e2f0d1d497b14fad4ecbaaeeefdec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpObjects
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 6932943455540729579}
+  _networkObjectCache: {fileID: 2090529926853044110}
+  cinemachineCamera: {fileID: 447586106302349308}
+  objectPosition: {fileID: 8893406334983583051}
+  pickupDistance: 15
+  forceDrop: 25
+  listObjectsPosition:
+  - {fileID: 8893406334983583051}
+  - {fileID: 4906336848633628195}
 --- !u!1 &3824517178065019543
 GameObject:
   m_ObjectHideFlags: 0
@@ -738,7 +708,6 @@ Transform:
   - {fileID: 5541762941728019096}
   - {fileID: 6428561337163935199}
   - {fileID: 2136430083949914674}
-  - {fileID: 4664105648579560931}
   - {fileID: 5250910095042515961}
   m_Father: {fileID: 4932030255610867890}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -840,7 +809,7 @@ MonoBehaviour:
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
   - {fileID: 7096260454341390504}
-  - {fileID: 5816726363814984596}
+  - {fileID: 0}
   InitializedParentNetworkBehaviour: {fileID: 47914519797008833}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
