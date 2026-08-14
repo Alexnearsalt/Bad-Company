@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5fd2d0121f36334ebd92101f3a8b688, type: 3}
-  m_Name: Telescope
+  m_Name: TelescopeRecipe
   m_EditorClassIdentifier: Assembly-CSharp::MachineRecipe
   neededItems:
-  - {fileID: 11400000, guid: 660f56b0670a9554f872c78fb328cefd, type: 2}
   - {fileID: 11400000, guid: 6e8e23ff07cc56b408d979be91263d3b, type: 2}
+  - {fileID: 11400000, guid: 660f56b0670a9554f872c78fb328cefd, type: 2}
+  itemsCount: 2
   resultItem: {fileID: 11400000, guid: 05bfdcaf2d6b1354f8ac9fc5674e7405, type: 2}

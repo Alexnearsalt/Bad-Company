@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Steel
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Steel
+  prefab: {fileID: 424394412260585945, guid: fa8d6af4f5b39b848bea6dd0dc02c970, type: 3}

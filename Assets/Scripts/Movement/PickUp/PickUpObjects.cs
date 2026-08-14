@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,71 +7,73 @@ using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
 {
-    [SerializeField] GameObject characterCamera;
+    [SerializeField] GameObject cinemachineCamera;
+    [SerializeField] private GameObject objectPosition;
     [SerializeField] private float pickupDistance = 15;
-    [SerializeField] private float forceDrop = 25f;
+    [SerializeField] private float forceDrop = 10f;
     [SerializeField] private List<GameObject> listObjectsPosition;
 
     private GameObject selectObject;
     private Queue<GameObject> objectsPool = new Queue<GameObject>();
     private bool isPickedUp;
     private RaycastHit hitRay;
-    private float maxQuantityObjectsPool = 2;
-    private bool purchasedUpgradeForSelection = false;
+    private float maxQuantityObjectsPool = 3;
 
 
     // ReSharper disable Unity.PerformanceAnalysis
     public void OnPickedUp()
     {
-        if (Physics.Raycast(characterCamera.transform.position, characterCamera.transform.forward, out hitRay,
+        if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hitRay,
                 pickupDistance))
         {
             if (hitRay.transform.CompareTag("PickedUp")) WorkProject();
-            //if (hitRay.transform.CompareTag("Machine")) InteractionWithMachines();
+            if (hitRay.transform.CompareTag("Machine")) InteractionWithMachines();
         }
     }
 
     // ReSharper disable Unity.PerformanceAnalysis
-    
     public void Drop()
     {
         if (objectsPool.Count == 0) return;
 
         var obj = objectsPool.Dequeue();
         obj.GetComponent<Rigidbody>().isKinematic = false;
-        obj.GetComponent<Rigidbody>().AddForce(characterCamera.transform.forward * forceDrop, ForceMode.Impulse);
+        obj.GetComponent<Rigidbody>().AddForce(cinemachineCamera.transform.forward * forceDrop, ForceMode.Impulse);
         obj.transform.parent = null;
+        obj =  null;
         isPickedUp = false;
-        obj = null;
     }
-    
+
     private void WorkProject()
     {
-        /*
-        if (purchasedUpgradeForSelection)
-        {
-            maxQuantityObjectsPool = 2;
-        }
-        */
-        if (objectsPool.Count >= maxQuantityObjectsPool) return;
-
         selectObject = hitRay.transform.gameObject;
-        objectsPool.Enqueue(selectObject);
         selectObject.GetComponent<Rigidbody>().isKinematic = true;
+        if (objectsPool.Count < maxQuantityObjectsPool) objectsPool.Enqueue(selectObject);
         switch (objectsPool.Count)
         {
             case 1:
                 selectObject.transform.parent = listObjectsPosition[0].transform;
                 selectObject.transform.localPosition = listObjectsPosition[0].transform.localPosition;
+                selectObject = null;
                 break;
             case 2:
                 selectObject.transform.parent = listObjectsPosition[1].transform;
                 selectObject.transform.localPosition = listObjectsPosition[1].transform.localPosition;
+                selectObject = null;
                 break;
         }
     }
 
     private void InteractionWithMachines()
     {
+        var machine = hitRay.transform.GetComponent<Machine>();
+        if (objectsPool.Count == 0)
+            return;
+        var obj = objectsPool.Dequeue();
+        var itemData = obj.GetComponent<ItemInfo>().Info;
+        if (itemData == null)
+            return;
+        machine.InputItem(itemData);
+        obj.GetComponent<NetworkBehaviour>().Despawn();
     }
 }
