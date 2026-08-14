@@ -8,7 +8,6 @@ using UnityEngine.Serialization;
 public class PickUpObjects : NetworkBehaviour
 {
     [SerializeField] GameObject cinemachineCamera;
-    [SerializeField] private GameObject objectPosition;
     [SerializeField] private float pickupDistance = 15;
     [SerializeField] private float forceDrop = 10f;
     [SerializeField] private List<GameObject> listObjectsPosition;

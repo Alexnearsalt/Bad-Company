@@ -415,7 +415,6 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 6932943455540729579}
   _networkObjectCache: {fileID: 2090529926853044110}
   cinemachineCamera: {fileID: 447586106302349308}
-  objectPosition: {fileID: 8893406334983583051}
   pickupDistance: 15
   forceDrop: 25
   listObjectsPosition:
