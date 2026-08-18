@@ -9,6 +9,6 @@ public class TempUICheck : MonoBehaviour
 
    private void Update()
    {
-      textField.SetText(_recipeCipher.RecipesText[0]);
+      // textField.SetText(_recipeCipher.RecipesText[0]);
    }
 }

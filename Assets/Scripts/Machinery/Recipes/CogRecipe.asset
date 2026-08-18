@@ -15,4 +15,5 @@ MonoBehaviour:
   neededItems:
   - {fileID: 11400000, guid: 660f56b0670a9554f872c78fb328cefd, type: 2}
   - {fileID: 11400000, guid: 660f56b0670a9554f872c78fb328cefd, type: 2}
+  itemsCount: 2
   resultItem: {fileID: 11400000, guid: 31431451f5d755c489225008b95be566, type: 2}

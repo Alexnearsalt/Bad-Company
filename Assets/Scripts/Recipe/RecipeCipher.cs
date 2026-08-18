@@ -15,7 +15,12 @@ public class RecipeCipher : MonoBehaviour
     private int imagesCount = 16;//Количество спрайтов в EmojiOne
 
     private List<string> recipesText = new List<string>();
-    public List<string> RecipesText => recipesText;
+    private List<string> itemsText = new List<string>();
+    private List<string> machineText = new List<string>();
+
+    public event Action<List<string>> RecipesCiphered;
+    public event Action<List<string>> ItemsCiphered;
+    public event Action<List<string>> MachinesCiphered;
 
     private void Awake()
     {
@@ -63,28 +68,75 @@ public class RecipeCipher : MonoBehaviour
             machinePict[key] = indexes[index];
             indexes.RemoveAt(index);
         }
-        ToText();
+        FormRecipeText();
     }
-    //TODO: Поменять на TextForCapitan и добавить текст для 1 и 3 элементных рецептов
-    private void ToText()
+
+    private void FormRecipeText()
     {
         foreach (var recipeManger in _recipeMangers)
         {
             foreach (var recipe in recipeManger.Recipes)
             {
-                if (recipe.itemsCount == 2)
+                switch (recipe.itemsCount)
                 {
-                    var firstItem = recipe.neededItems[0];
-                    var secondItem = recipe.neededItems[1];
-                    var machine = recipeManger;
-                    var result = recipe.resultItem;
-                    var text = $"Возьми <sprite index={itemPict[firstItem]}> и <sprite index={itemPict[secondItem]}>. Помести их в " +
-                               $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
-                    recipesText.Add(text);
+                    case 2:
+                    {
+                        var firstItem = recipe.neededItems[0];
+                        var secondItem = recipe.neededItems[1];
+                        var machine = recipeManger;
+                        var result = recipe.resultItem;
+                        var text = $"Возьми <sprite index={itemPict[firstItem]}> и <sprite index={itemPict[secondItem]}>. Помести их в " +
+                                   $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
+                        recipesText.Add(text);
+                        return;
+                    }
+                    case 1:
+                    {
+                        var firstItem = recipe.neededItems[0];
+                        var machine = recipeManger;
+                        var result = recipe.resultItem;
+                        var text = $"Возьми <sprite index={itemPict[firstItem]}>. Помести это в " +
+                                   $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
+                        recipesText.Add(text);
+                        return;
+                    }
+                    case 3:
+                    {
+                        var firstItem = recipe.neededItems[0];
+                        var secondItem = recipe.neededItems[1];
+                        var thirdItem = recipe.neededItems[2];
+                        var machine = recipeManger;
+                        var result = recipe.resultItem;
+                        var text = $"Возьми <sprite index={itemPict[firstItem]}>, <sprite index={itemPict[secondItem]}> и <sprite index={itemPict[thirdItem]}>. Помести их в " +
+                                   $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
+                        recipesText.Add(text);
+                        return;
+                    }
                 }
             }
         }
+        RecipesCiphered?.Invoke(recipesText);
     }
-    
-    //TODO: Добавить создание текста для скалада и цеха
+
+    private void FormItemsText()
+    {
+        foreach (var dictItem in itemPict)
+        {
+            var itemData = dictItem.Key;
+            var text = $"{itemData.itemName} = <sprite index={itemPict[itemData]}>";
+            itemsText.Add(text);
+        }
+        ItemsCiphered?.Invoke(itemsText);
+    }
+
+    private void FormMachineText()
+    {
+        foreach (var dictItem in machinePict)
+        {
+            var machineData = dictItem.Key;
+            var text = $"{machineData.MachineName} = <sprite index={machinePict[machineData]}>";
+            machineText.Add(text);
+        }
+        MachinesCiphered?.Invoke(itemsText);
+    }
 }
