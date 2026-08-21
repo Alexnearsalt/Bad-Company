@@ -296,6 +296,7 @@ MonoBehaviour:
   - {fileID: 47914519797008833}
   - {fileID: 1761861525820722725}
   - {fileID: 4468239889868948644}
+  - {fileID: 6129458193724793522}
   - {fileID: 3863616139657218303}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects:
@@ -308,7 +309,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584153397942070034
+  _initializedTimestamp: -8584144618228922283
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -327,9 +328,9 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 1
+  <PrefabId>k__BackingField: 3
   <SpawnableCollectionId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 3991777454836482552
+  <AssetPathHash>k__BackingField: 14639024271773873319
   SceneId: 0
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
@@ -411,9 +412,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd0e2f0d1d497b14fad4ecbaaeeefdec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpObjects
-  _componentIndexCache: 1
+  _componentIndexCache: 3
   _addedNetworkObject: {fileID: 6932943455540729579}
-  _networkObjectCache: {fileID: 2090529926853044110}
+  _networkObjectCache: {fileID: 6932943455540729579}
   cinemachineCamera: {fileID: 447586106302349308}
   pickupDistance: 15
   forceDrop: 25
@@ -464,7 +465,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d70054d8573be75468aa401ab661ef1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterManager
-  _componentIndexCache: 3
+  _componentIndexCache: 4
   _addedNetworkObject: {fileID: 6932943455540729579}
   _networkObjectCache: {fileID: 6932943455540729579}
 --- !u!1 &4906336848633628195
@@ -808,18 +809,18 @@ MonoBehaviour:
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
   - {fileID: 7096260454341390504}
-  - {fileID: 0}
+  - {fileID: 974735983843653614}
   InitializedParentNetworkBehaviour: {fileID: 47914519797008833}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
   RuntimeChildNetworkBehaviours: []
   _isNetworked: 1
   _isSpawnable: 1
-  _isGlobal: 0
+  _isGlobal: 1
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584153397942070034
+  _initializedTimestamp: -8584144618228922283
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -874,9 +875,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Component.Transforming.NetworkTransform
-  _componentIndexCache: 255
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: 2090529926853044110}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 2090529926853044110}
   _componentConfiguration: 0
   _synchronizeParent: 0
   _packing:
