@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 using FishNet.Object;
+using FishyFacepunch;
+using UnityEditor.PackageManager;
+using Steamworks;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -29,6 +32,11 @@ public class PlayerController : NetworkBehaviour
         {
             characterManager = FindObjectOfType<CharacterManager>();
         }
+    }
+
+    private void Update()
+    {
+        if (SteamClient.IsValid) SteamClient.RunCallbacks();
     }
 
     private void FixedUpdate()
@@ -81,7 +89,6 @@ public class PlayerController : NetworkBehaviour
         if (IsPuckUpValue)
         {
             pickUpObjects.OnPickedUp();
-            //Debug.Log("Puck Up");
         }
     }
 
@@ -90,7 +97,6 @@ public class PlayerController : NetworkBehaviour
         if (IsDropValue)
         {
             pickUpObjects.Drop();
-            //Debug.Log("dropped");
         }
     }
 
