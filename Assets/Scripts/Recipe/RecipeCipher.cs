@@ -14,9 +14,12 @@ public class RecipeCipher : MonoBehaviour
     private List<int> indexes;
     private int imagesCount = 16;//Количество спрайтов в EmojiOne
 
-    private List<string> recipesText = new List<string>();
-    private List<string> itemsText = new List<string>();
-    private List<string> machineText = new List<string>();
+    [SerializeField] private List<string> recipesText = new List<string>();
+    [SerializeField] private List<string> itemsText = new List<string>();
+    [SerializeField] private List<string> machineText = new List<string>();
+    public List<string> RecipesText => recipesText;
+    public List<string> ItemsText => itemsText;
+    public List<string> MachineText => machineText;
 
     public event Action<List<string>> RecipesCiphered;
     public event Action<List<string>> ItemsCiphered;
@@ -25,7 +28,6 @@ public class RecipeCipher : MonoBehaviour
     private void Awake()
     {
         BuildDicts();
-        ResetIndexes();
         Cipher();
     }
 
@@ -55,6 +57,7 @@ public class RecipeCipher : MonoBehaviour
 
     private void Cipher()
     {
+        ResetIndexes();
         foreach (var key in itemPict.Keys.ToList())
         {
             var index = Random.Range(0, indexes.Count);
@@ -68,7 +71,10 @@ public class RecipeCipher : MonoBehaviour
             machinePict[key] = indexes[index];
             indexes.RemoveAt(index);
         }
+        Debug.Log("ciphered");
         FormRecipeText();
+        FormItemsText();
+        FormMachineText();
     }
 
     private void FormRecipeText()
@@ -88,7 +94,7 @@ public class RecipeCipher : MonoBehaviour
                         var text = $"Возьми <sprite index={itemPict[firstItem]}> и <sprite index={itemPict[secondItem]}>. Помести их в " +
                                    $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
                         recipesText.Add(text);
-                        return;
+                        break;
                     }
                     case 1:
                     {
@@ -98,7 +104,7 @@ public class RecipeCipher : MonoBehaviour
                         var text = $"Возьми <sprite index={itemPict[firstItem]}>. Помести это в " +
                                    $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
                         recipesText.Add(text);
-                        return;
+                        break;
                     }
                     case 3:
                     {
@@ -110,7 +116,7 @@ public class RecipeCipher : MonoBehaviour
                         var text = $"Возьми <sprite index={itemPict[firstItem]}>, <sprite index={itemPict[secondItem]}> и <sprite index={itemPict[thirdItem]}>. Помести их в " +
                                    $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
                         recipesText.Add(text);
-                        return;
+                        break;
                     }
                 }
             }
@@ -137,6 +143,6 @@ public class RecipeCipher : MonoBehaviour
             var text = $"{machineData.MachineName} = <sprite index={machinePict[machineData]}>";
             machineText.Add(text);
         }
-        MachinesCiphered?.Invoke(itemsText);
+        MachinesCiphered?.Invoke(machineText);
     }
 }

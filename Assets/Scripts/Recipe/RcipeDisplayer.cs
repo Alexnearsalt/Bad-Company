@@ -8,7 +8,7 @@ public class RcipeDisplayer : MonoBehaviour
     [SerializeField] private TMP_Text textField;
     [SerializeField] private RecipeCipher _recipeCipher;
     private List<string> textList;
-    private int currentIndex;
+    private int currentIndex = 0;
 
     private void OnEnable()
     {
@@ -20,19 +20,24 @@ public class RcipeDisplayer : MonoBehaviour
         _recipeCipher.RecipesCiphered -= SetText;
     }
 
-    private void SetText(List<string> list)
+    private void Start()
     {
-        textList = list;
-        DisplayText(textList, 0);
+        SetText(_recipeCipher.RecipesText);
+    }
+
+    private void SetText(List<string> recipes)
+    {
+        textList = recipes;
+        DisplayText(0);
     }
 
     public void NextText()
     {
-        if (currentIndex >= textList.Count)
+        if (currentIndex >= textList.Count - 1)
             currentIndex = 0;
         else
             currentIndex += 1;
-        DisplayText(textList, currentIndex);
+        DisplayText(currentIndex);
     }
 
     public void LastText()
@@ -41,11 +46,14 @@ public class RcipeDisplayer : MonoBehaviour
             currentIndex = textList.Count - 1;
         else
             currentIndex -= 1;
-        DisplayText(textList,currentIndex);
+        DisplayText(currentIndex);
     }
 
-    private void DisplayText(List<string> textList, int index)
+    private void DisplayText(int index)
     {
+        Debug.Log($"textField null: {textField == null}");
+        Debug.Log($"textList null: {textList == null}");
+
         textField.SetText(textList[index]);
     }
 }

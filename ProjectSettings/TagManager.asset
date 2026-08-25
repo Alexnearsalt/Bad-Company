@@ -8,6 +8,7 @@ TagManager:
   - Glass
   - PickedUp
   - Machine
+  - Button
   layers:
   - Default
   - TransparentFX
