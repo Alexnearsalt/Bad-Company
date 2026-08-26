@@ -63,6 +63,11 @@ public class PlayerController : NetworkBehaviour
         characterManager.PickUpKeyboard -= OnPuckUp;
         characterManager.DropKeyboard -= OnDrop;
     }
+    
+    private void OnDestroy()
+    {
+        //SteamClient.Shutdown();
+    }
 
     private void Move()
     {

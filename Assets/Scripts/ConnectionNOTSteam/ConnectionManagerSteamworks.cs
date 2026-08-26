@@ -12,6 +12,12 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
 {
     [FormerlySerializedAs("networkManager")] [SerializeField]
     private NetworkManager _networkManager;
+    
+
+    private void Awake()
+    {
+ 
+    }
 
     private void Start()
     {
@@ -21,6 +27,8 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
     private void OnEnable()
     {
         SteamMatchmaking.OnLobbyInvite += OnLobbyInvite;
+        SteamFriends.OnGameLobbyJoinRequested += OnGameLobbyJoinRequested;
+
     }
 
     private void OnDisable()
@@ -33,9 +41,14 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
         //SteamClient.Shutdown();
     }
 
-    private void OnLobbyInvite(Friend friend, Lobby lobby)
+    private void OnGameLobbyJoinRequested(Lobby lobby, SteamId id)
     {
         
+    }
+
+    private void OnLobbyInvite(Friend friend, Lobby lobby)
+    {
+        SteamMatchmaking.JoinLobbyAsync(lobby.Id);
     }
 
     private void StartHost()
