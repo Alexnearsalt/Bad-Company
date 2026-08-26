@@ -50,15 +50,8 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
     {
         SteamMatchmaking.JoinLobbyAsync(lobby.Id);
     }
-
-    private void StartHost()
-    {
-        _networkManager.ServerManager.StartConnection();
-        _networkManager.ClientManager.StartConnection();
-        _networkManager.ServerManager.OnServerConnectionState += OnServerConnectionState;
-    }
     
-
+    
     public void ConnectionClient()
     {
         try
@@ -74,7 +67,9 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
 
     public void StartPlay()
     {
-        
+        _networkManager.ServerManager.StartConnection();
+        _networkManager.ClientManager.StartConnection();
+        _networkManager.ServerManager.OnServerConnectionState += OnServerConnectionState;
     }
 
     private void OnServerConnectionState(FishNet.Transporting.ServerConnectionStateArgs args)
