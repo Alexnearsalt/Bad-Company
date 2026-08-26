@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 using FishNet.Object;
-using FishyFacepunch;
-using UnityEditor.PackageManager;
 using Steamworks;
 
 public class PlayerController : NetworkBehaviour
