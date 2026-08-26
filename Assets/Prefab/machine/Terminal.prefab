@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4349574552745411280}
   - component: {fileID: 598404687175689592}
   - component: {fileID: 2438687931947617704}
-  - component: {fileID: 4197391280613945844}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -104,20 +103,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &4197391280613945844
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 445112140558627379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41808b7c850f2314c9f2841d3d5e9953, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TempUICheck
-  textField: {fileID: 3731016885889182103}
-  _recipeCipher: {fileID: 0}
 --- !u!1 &1600867813355592680
 GameObject:
   m_ObjectHideFlags: 0

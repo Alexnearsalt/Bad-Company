@@ -27,6 +27,7 @@ public class PickUpObjects : NetworkBehaviour
         {
             if (hitRay.transform.CompareTag("PickedUp")) WorkProject();
             if (hitRay.transform.CompareTag("Machine")) InteractionWithMachines();
+            if (hitRay.transform.CompareTag("Button")) InteractionWithButtons();
         }
     }
 
@@ -74,5 +75,11 @@ public class PickUpObjects : NetworkBehaviour
             return;
         machine.InputItem(itemData);
         obj.GetComponent<NetworkBehaviour>().Despawn();
+    }
+    
+    private void InteractionWithButtons()
+    {
+        var button = hitRay.transform.GetComponent<PhysicalButton>();
+        button.Click();
     }
 }
