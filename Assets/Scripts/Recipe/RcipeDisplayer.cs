@@ -48,7 +48,7 @@ public class RcipeDisplayer : MonoBehaviour
             currentIndex -= 1;
         DisplayText(currentIndex);
     }
-
+    
     private void DisplayText(int index)
     {
         Debug.Log($"textField null: {textField == null}");
