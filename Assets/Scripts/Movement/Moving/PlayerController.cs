@@ -34,7 +34,7 @@ public class PlayerController : NetworkBehaviour
 
     private void Update()
     {
-        if (SteamClient.IsValid) SteamClient.RunCallbacks();
+       // SteamClient.RunCallbacks();
     }
 
     private void FixedUpdate()
