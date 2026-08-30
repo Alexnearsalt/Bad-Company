@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -17,18 +18,23 @@ public class PickUpObjects : NetworkBehaviour
     private bool isPickedUp;
     private RaycastHit hitRay;
     private float maxQuantityObjectsPool = 3;
+    private bool _canClick = true;
 
 
     // ReSharper disable Unity.PerformanceAnalysis
     public void OnPickedUp()
     {
-        if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hitRay,
-                pickupDistance))
+        if (_canClick)
         {
-            if (hitRay.transform.CompareTag("PickedUp")) WorkProject();
-            if (hitRay.transform.CompareTag("Machine")) InteractionWithMachines();
-            if (hitRay.transform.CompareTag("Button")) InteractionWithButtons();
+           if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hitRay,
+                           pickupDistance))
+                   {
+                       if (hitRay.transform.CompareTag("PickedUp")) WorkProject();
+                       if (hitRay.transform.CompareTag("Machine")) InteractionWithMachines();
+                       if (hitRay.transform.CompareTag("Button")) InteractionWithButtons();
+                   } 
         }
+        
     }
 
     // ReSharper disable Unity.PerformanceAnalysis
@@ -63,7 +69,7 @@ public class PickUpObjects : NetworkBehaviour
                 break;
         }
     }
-
+    
     private void InteractionWithMachines()
     {
         var machine = hitRay.transform.GetComponent<Machine>();
@@ -81,5 +87,14 @@ public class PickUpObjects : NetworkBehaviour
     {
         var button = hitRay.transform.GetComponent<PhysicalButton>();
         button.Click();
+        StartCoroutine(ClickCooldown());
+    }
+    private IEnumerator ClickCooldown()
+    {
+        _canClick = false;
+
+        yield return new WaitForSeconds(1f);
+
+        _canClick = true;
     }
 }
