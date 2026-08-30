@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FishNet.Object;
+using FishNet.Object.Synchronizing;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class RecipeCipher : MonoBehaviour
+public class RecipeCipher : NetworkBehaviour
 {
     [SerializeField] private List<RecipeManger> _recipeMangers; 
     [SerializeField] private List<ItemData> items;
@@ -13,10 +15,14 @@ public class RecipeCipher : MonoBehaviour
     private Dictionary<RecipeManger, int> machinePict;
     private List<int> indexes;
     private int imagesCount = 16;//Количество спрайтов в EmojiOne
+    private readonly SyncVar<bool> cipherReady = new();
 
     [SerializeField] private List<string> recipesText = new List<string>();
     [SerializeField] private List<string> itemsText = new List<string>();
     [SerializeField] private List<string> machineText = new List<string>();
+    private readonly SyncList<string> syncRecipesText = new();
+    private readonly SyncList<string> syncItemsText = new();
+    private readonly SyncList<string> syncMachineText = new();
     public List<string> RecipesText => recipesText;
     public List<string> ItemsText => itemsText;
     public List<string> MachineText => machineText;
@@ -25,10 +31,31 @@ public class RecipeCipher : MonoBehaviour
     public event Action<List<string>> ItemsCiphered;
     public event Action<List<string>> MachinesCiphered;
 
-    private void Awake()
+    public override void OnStartServer()
     {
+        base.OnStartServer();
+
         BuildDicts();
         Cipher();
+    }
+    private void OnEnable()
+    {
+        cipherReady.OnChange += OnCipherReady;
+    }
+
+    private void OnDisable()
+    {
+        cipherReady.OnChange -= OnCipherReady;
+    }
+
+    private void OnCipherReady(bool prev, bool next, bool asServer)
+    {
+        if (!next)
+            return;
+
+        RecipesCiphered?.Invoke(syncRecipesText.ToList());
+        ItemsCiphered?.Invoke(syncItemsText.ToList());
+        MachinesCiphered?.Invoke(syncMachineText.ToList());
     }
 
     private void BuildDicts()
@@ -75,6 +102,21 @@ public class RecipeCipher : MonoBehaviour
         FormRecipeText();
         FormItemsText();
         FormMachineText();
+
+        syncRecipesText.Clear();
+        syncItemsText.Clear();
+        syncMachineText.Clear();
+
+        foreach (var text in recipesText)
+            syncRecipesText.Add(text);
+
+        foreach (var text in itemsText)
+            syncItemsText.Add(text);
+
+        foreach (var text in machineText)
+            syncMachineText.Add(text);
+
+        cipherReady.Value = true;
     }
 
     private void FormRecipeText()
@@ -121,7 +163,6 @@ public class RecipeCipher : MonoBehaviour
                 }
             }
         }
-        RecipesCiphered?.Invoke(recipesText);
     }
 
     private void FormItemsText()
@@ -132,7 +173,6 @@ public class RecipeCipher : MonoBehaviour
             var text = $"{itemData.itemName} = <sprite index={itemPict[itemData]}>";
             itemsText.Add(text);
         }
-        ItemsCiphered?.Invoke(itemsText);
     }
 
     private void FormMachineText()
@@ -143,6 +183,5 @@ public class RecipeCipher : MonoBehaviour
             var text = $"{machineData.MachineName} = <sprite index={machinePict[machineData]}>";
             machineText.Add(text);
         }
-        MachinesCiphered?.Invoke(machineText);
     }
 }

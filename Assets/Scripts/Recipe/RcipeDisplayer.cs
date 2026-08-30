@@ -24,12 +24,6 @@ public class RcipeDisplayer : NetworkBehaviour
         syncIndex.OnChange -= DisplayText;
     }
 
-    private void Start()
-    {
-        SetText(_recipeCipher.RecipesText);
-        DisplayText(syncIndex.Value, syncIndex.Value, false);
-    }
-
     private void SetText(List<string> recipes)
     {
         textList = recipes;

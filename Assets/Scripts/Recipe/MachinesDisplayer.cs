@@ -23,12 +23,6 @@ public class MachinesDisplayer : NetworkBehaviour
         syncIndex.OnChange -= DisplayText;
     }
 
-    private void Start()
-    {
-        SetText(_recipeCipher.MachineText);
-        DisplayText(syncIndex.Value, syncIndex.Value, false);
-    }
-
     private void SetText(List<string> items)
     {
         textList = items;
