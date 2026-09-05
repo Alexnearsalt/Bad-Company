@@ -9,7 +9,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private GameObject playerObject;
     [SerializeField] private GameObject headPlayer;
     [SerializeField] private CharacterManager characterManager;
-
+    [SerializeField] private float meaningSensus = 0.5f;
     [SerializeField] private PickUpObjects pickUpObjects;
 
     //[SerializeField] private Animator animator;
@@ -82,8 +82,8 @@ public class PlayerController : NetworkBehaviour
         currenRotationAngleY += mouseXInput;
         currenRotationAngleX += mouseYInput;
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
-        player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
-        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
+        player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX * meaningSensus, 0);
+        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY * meaningSensus, 0, 0);
     }
 
 
