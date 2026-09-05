@@ -28,7 +28,7 @@ public class MaterialObject : NetworkBehaviour
         if (meshFilter != null)
         {
             meshFilter.mesh = changeMaterialRenderer; // Меняем геометрию
-        } 
+        }
         */
         other.GetComponent<Renderer>().material.color = changeMaterial.color;
     }
