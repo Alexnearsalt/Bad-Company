@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1374408821741443952}
+  - component: {fileID: 5880008177882914651}
   m_Layer: 0
   m_Name: PanelPlayer
   m_TagString: Untagged
@@ -37,6 +38,20 @@ RectTransform:
   m_AnchoredPosition: {x: -121, y: 45.5}
   m_SizeDelta: {x: 762.7473, y: 91}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5880008177882914651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35686088558164712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c308ce3e8c0f1fa42ac5e5dc74d8728d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelPlayer
+  TmpText: {fileID: 2936919280573689127}
+  ButtonReadiness: {fileID: 8495903900591848306}
 --- !u!1 &1173986773778545160
 GameObject:
   m_ObjectHideFlags: 0
@@ -49,7 +64,7 @@ GameObject:
   - component: {fileID: 1692096987140960803}
   - component: {fileID: 2936919280573689127}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: PlayerName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187,7 +202,7 @@ GameObject:
   - component: {fileID: 2300609744113696174}
   - component: {fileID: 8495903900591848306}
   m_Layer: 0
-  m_Name: Button
+  m_Name: PlayerReadiness
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

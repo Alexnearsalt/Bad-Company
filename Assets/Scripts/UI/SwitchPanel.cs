@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SwitchPanel : MonoBehaviour
 {
-    [SerializeField] private List<Panel> Panels;
+    [SerializeField] private List<PanelCanvas> Panels;
 
     public void SwitchPanels(string panelName)
     {

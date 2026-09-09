@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public class Panel : MonoBehaviour
+public class PanelCanvas : MonoBehaviour
 {
     public string PanelName;
+    
 }
