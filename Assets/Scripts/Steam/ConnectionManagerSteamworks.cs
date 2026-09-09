@@ -12,7 +12,8 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
 {
     [FormerlySerializedAs("networkManager")] [SerializeField]
     private NetworkManager _networkManager;
-    
+
+    [SerializeField] private int maxPlayers = 2;
 
     private void Awake()
     {
@@ -38,7 +39,7 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
 
     private void OnDestroy()
     {
-        //SteamClient.Shutdown();
+        SteamClient.Shutdown();
     }
 
     private void OnGameLobbyJoinRequested(Lobby lobby, SteamId id)
@@ -72,6 +73,8 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
         _networkManager.ServerManager.OnServerConnectionState += OnServerConnectionState;
     }
 
+
+
     private void OnServerConnectionState(FishNet.Transporting.ServerConnectionStateArgs args)
     {
         if (args.ConnectionState == FishNet.Transporting.LocalConnectionState.Started)
@@ -86,4 +89,22 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
         SceneLoadData sld = new SceneLoadData("TestingWork");
         _networkManager.SceneManager.LoadGlobalScenes(sld);
     }
+    
+    public async void CreateLobby()
+    {
+        Debug.Log("Creating lobby button");
+        var lobbyResult = await SteamMatchmaking.CreateLobbyAsync(maxMembers: maxPlayers);
+        if (lobbyResult.HasValue)
+        {
+            var lobby = lobbyResult;
+            Debug.Log($"Lobby created! ID: {lobby.Value}, lobby ID: {lobby.Value.Id}");
+        }
+    }
+
+    public void DestroyLobby()
+    {
+        SteamClient.Shutdown();
+        Debug.Log($" SteamClient.Shutdown");
+    }
+    
 }
