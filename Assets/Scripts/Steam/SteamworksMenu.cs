@@ -1,7 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Steamworks;
 using System.Linq;
+using JetBrains.Annotations;
 
 public class SteamworksMenu : MonoBehaviour
 {
@@ -9,13 +11,7 @@ public class SteamworksMenu : MonoBehaviour
     [SerializeField] private GameObject PanelPrefab;
     [SerializeField] private PanelPlayer PanelPlayer;
     private List<GameObject> _playersFriendsList = new List<GameObject>();
-
-    private void Start()
-    {
-        foreach (var friend in SteamFriends.GetFriends())
-        {
-        }
-    }
+    
 
     private void OnEnable()
     {
@@ -41,9 +37,11 @@ public class SteamworksMenu : MonoBehaviour
         }
     }
 
+
+
     public void ShowFriendsList()
     {
-        //Debug.Log($"{_connectionManagerSteamworks.Lobby.Owner.}");
+        
         Debug.Log($"{ConnectionManagerSteamworks.Lobby.Value.MemberCount}");
 
         foreach (var friend in ConnectionManagerSteamworks.Lobby.Value.Members)
@@ -53,5 +51,11 @@ public class SteamworksMenu : MonoBehaviour
             bool isMe = friend.IsMe;
             Debug.Log($"playerName: {playerName}, SteamID: {SteamID}, isMe: {isMe}");
         }
+    }
+
+    private IEnumerator FetchAvatar(SteamId steamId)
+    {
+        var avatarInt = SteamFriends.GetLargeAvatarAsync(steamId);
+        yield return null;
     }
 }
