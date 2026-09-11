@@ -9,6 +9,7 @@ TagManager:
   - PickedUp
   - Machine
   - Button
+  - ItemExit
   layers:
   - Default
   - TransparentFX

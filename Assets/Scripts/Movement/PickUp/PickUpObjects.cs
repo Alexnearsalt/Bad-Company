@@ -40,6 +40,9 @@ public class PickUpObjects : NetworkBehaviour
                     case "Button":
                         InteractionWithButtons();
                         break;
+                    case "ItemExit":
+                        InteractionWithExit();
+                        break;
                 }
             }
         }
@@ -76,6 +79,8 @@ public class PickUpObjects : NetworkBehaviour
                 selectObject = null;
                 break;
         }
+
+        StartCoroutine(ClickCooldown());
     }
 
     private void InteractionWithMachines()
@@ -89,6 +94,7 @@ public class PickUpObjects : NetworkBehaviour
             return;
         machine.InputItem(itemData);
         obj.GetComponent<NetworkBehaviour>().Despawn();
+        StartCoroutine(ClickCooldown());
     }
 
     private void InteractionWithButtons()
@@ -98,11 +104,25 @@ public class PickUpObjects : NetworkBehaviour
         StartCoroutine(ClickCooldown());
     }
 
+    private void InteractionWithExit()
+    {
+        var itemExit = hitRay.transform.GetComponent<ItemExit>();
+        if (objectsPool.Count == 0)
+            return;
+        var obj = objectsPool.Dequeue();
+        var itemData = obj.GetComponent<ItemInfo>().Info;
+        if (itemData == null)
+            return;
+        itemExit.AcceptItem(itemData);
+        obj.GetComponent<NetworkBehaviour>().Despawn();
+        StartCoroutine(ClickCooldown());
+    }
+
     private IEnumerator ClickCooldown()
     {
         _canClick = false;
 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
 
         _canClick = true;
     }

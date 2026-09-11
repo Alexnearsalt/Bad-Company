@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Glass
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Glass
+  prefab: {fileID: 424394412260585945, guid: a23c0242ba2cad64bb8a0186fd74542d, type: 3}

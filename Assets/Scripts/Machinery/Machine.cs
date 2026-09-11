@@ -43,6 +43,7 @@ public class Machine : NetworkBehaviour
         _isWorking = false;
     }
     
+    [Server]
     private void OutputItem(ItemData item)
     {
         var itemPref = 
