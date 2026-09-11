@@ -96,10 +96,12 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
 
     private void SteamMatchmaking_OnLobbyCreated(Result result, Lobby lobby)
     {
+        Debug.Log($"SteamMatchmaking_OnLobbyCreated. Result: {result}, LobbyID: {lobby.Id}");
     }
 
     private void SteamMatchmaking_OnLobbyEntered(Lobby lobby)
     {
+        Debug.Log($"You goi invite from {lobby.Id}");
     }
 
     private void SteamMatchmaking_OnLobbyJoined(Lobby lobby, Friend friend)
