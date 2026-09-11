@@ -4,13 +4,16 @@ using UnityEngine;
 using Steamworks;
 using System.Linq;
 using JetBrains.Annotations;
+using UnityEngine.UI;
 
 public class SteamworksMenu : MonoBehaviour
 {
+    /*
     [SerializeField] private ConnectionManagerSteamworks ConnectionManagerSteamworks;
     [SerializeField] private GameObject PanelPrefab;
     [SerializeField] private PanelPlayer PanelPlayer;
-    private List<GameObject> _playersFriendsList = new List<GameObject>();
+    [SerializeField] private Dropdown drop;
+    private List<PanelClass> _playersFriendsList = new List<PanelClass>();
     
 
     private void OnEnable()
@@ -25,7 +28,7 @@ public class SteamworksMenu : MonoBehaviour
 
     private void CreateLobbySteam()
     {
-        _playersFriendsList.Add(PanelPrefab);
+        
         if (ConnectionManagerSteamworks.Lobby == null) return;
         foreach (var friend in ConnectionManagerSteamworks.Lobby.Value.Members)
         {
@@ -58,4 +61,5 @@ public class SteamworksMenu : MonoBehaviour
         var avatarInt = SteamFriends.GetLargeAvatarAsync(steamId);
         yield return null;
     }
+    */
 }

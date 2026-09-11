@@ -1,96 +1,123 @@
 using System;
 using FishNet.Managing;
-using FishNet.Managing.Scened;
-using UnityEngine;
 using FishNet.Object;
-using UnityEngine.Serialization;
+using FishNet.Transporting;
 using Steamworks;
 using Steamworks.Data;
+using UnityEngine;
 
 
 public class ConnectionManagerSteamworks : NetworkBehaviour
 {
-    [SerializeField] private NetworkManager networkManager;
+    [SerializeField] private NetworkManager NetworkManager;
+    [SerializeField] private int MaxPlayers = 2;
+    public Lobby? CurrentLobby { get; private set; }
+    public static ConnectionManagerSteamworks Instance { get; private set; } = null;
 
-    [SerializeField] private int maxPlayers = 2;
-    [SerializeField] private GameObject dontDestroyObject;
-    public Action OnCreateLobbySteam;
-    public Lobby? Lobby { get; private set; }
+    private Transport transport = null;
 
-
-    private void OnEnable()
+    private void Awake()
     {
-        SteamMatchmaking.OnLobbyInvite += OnLobbyInvite;
-        SteamFriends.OnGameLobbyJoinRequested += OnGameLobbyJoinRequested;
+        if (!SteamClient.IsValid)
+        {
+            SteamClient.Init(appid: 480, asyncCallbacks: true);
+        }
     }
 
-    private void OnDisable()
+    private void Start()
     {
-        SteamMatchmaking.OnLobbyInvite -= OnLobbyInvite;
+        transport = GetComponent<Transport>();
+        SteamMatchmaking.OnLobbyCreated += SteamMatchmaking_OnLobbyCreated;
+        SteamMatchmaking.OnLobbyEntered += SteamMatchmaking_OnLobbyEntered;
+        SteamMatchmaking.OnLobbyMemberJoined += SteamMatchmaking_OnLobbyJoined;
+        SteamMatchmaking.OnLobbyMemberLeave += SteamMatchmaking_OnLobbyLeave;
+        SteamMatchmaking.OnLobbyInvite += SteamMatchmakingOnOnLobbyInvite;
+        SteamMatchmaking.OnLobbyGameCreated += SteamMatchmakingOnOnLobbyGameCreated;
+        SteamFriends.OnGameLobbyJoinRequested += SteamFriendsOnOnGameLobbyJoinRequested;
     }
 
     private void OnDestroy()
     {
-        SteamClient.Shutdown();
+        SteamMatchmaking.OnLobbyCreated -= SteamMatchmaking_OnLobbyCreated;
+        SteamMatchmaking.OnLobbyEntered -= SteamMatchmaking_OnLobbyEntered;
+        SteamMatchmaking.OnLobbyMemberJoined -= SteamMatchmaking_OnLobbyJoined;
+        SteamMatchmaking.OnLobbyMemberLeave -= SteamMatchmaking_OnLobbyLeave;
+        SteamMatchmaking.OnLobbyInvite -= SteamMatchmakingOnOnLobbyInvite;
+        SteamMatchmaking.OnLobbyGameCreated -= SteamMatchmakingOnOnLobbyGameCreated;
     }
 
-    private void OnGameLobbyJoinRequested(Lobby lobby, SteamId id)
+    public async void StartHost()
     {
-    }
-
-    private void OnLobbyInvite(Friend friend, Lobby lobby)
-    {
-        SteamMatchmaking.JoinLobbyAsync(lobby.Id);
-    }
+        if (NetworkManager == null) return;
 
 
-    public void ConnectionClient()
-    {
-        try
+        CurrentLobby = await SteamMatchmaking.CreateLobbyAsync(MaxPlayers);
+        if (!NetworkManager.ServerManager.Started)
         {
-            networkManager.ClientManager.StartConnection();
+            NetworkManager.ServerManager.StartConnection();
         }
-        catch (Exception e)
+
+        
+
+        if (CurrentLobby.HasValue)
         {
-            Console.WriteLine(e);
-            throw;
+            Debug.Log($"Created lobby. LobbyID: {CurrentLobby.Value.Id},Lobby Owner: {CurrentLobby.Value.Owner}");
         }
-    }
-
-    public void StartPlay()
-    {
-        networkManager.ServerManager.StartConnection();
-        networkManager.ClientManager.StartConnection();
-        networkManager.ServerManager.OnServerConnectionState += OnServerConnectionState;
-    }
-
-
-    private void OnServerConnectionState(FishNet.Transporting.ServerConnectionStateArgs args)
-    {
-        if (args.ConnectionState == FishNet.Transporting.LocalConnectionState.Started)
+        else
         {
-            networkManager.ServerManager.OnServerConnectionState -= OnServerConnectionState;
-            LoadScene();
+            Debug.Log($"CurrentLobby Value: {CurrentLobby.HasValue}");
         }
     }
 
-    private void LoadScene()
+    public void Disconnect()
     {
-        SceneLoadData sld = new SceneLoadData("TestingWork");
-        networkManager.SceneManager.LoadGlobalScenes(sld);
+        CurrentLobby?.Leave();
+        CurrentLobby = null;
+        Debug.Log($"CurrentLobby Value: {CurrentLobby.HasValue}");
+        if (NetworkManager == null) return;
+
+        if (NetworkManager.IsServer)
+        {
+            NetworkManager.ServerManager.StopConnection(true);
+        }
+        else if (NetworkManager.IsClient)
+            NetworkManager.ClientManager.StopConnection();
+
+        //SteamClient.Shutdown();
     }
 
-    public async void CreateLobby()
+    #region Steam Callbacks
+
+    private void SteamFriendsOnOnGameLobbyJoinRequested(Lobby lobby, SteamId steamId)
     {
-        var lobby = await SteamMatchmaking.CreateLobbyAsync(maxMembers: maxPlayers);
-        if (lobby.HasValue) Lobby = lobby ?? default(Lobby);
-        OnCreateLobbySteam.Invoke();
+        throw new NotImplementedException();
     }
 
-    public void DestroyLobby()
+
+    private void SteamMatchmaking_OnLobbyCreated(Result result, Lobby lobby)
     {
-        SteamClient.Shutdown();
-        Debug.Log($" SteamClient.Shutdown");
     }
-    
+
+    private void SteamMatchmaking_OnLobbyEntered(Lobby lobby)
+    {
+    }
+
+    private void SteamMatchmaking_OnLobbyJoined(Lobby lobby, Friend friend)
+    {
+    }
+
+    private void SteamMatchmaking_OnLobbyLeave(Lobby lobby, Friend friend)
+    {
+    }
+
+    private void SteamMatchmakingOnOnLobbyGameCreated(Lobby lobby, uint arg2, ushort arg3, SteamId steamId)
+    {
+    }
+
+    private void SteamMatchmakingOnOnLobbyInvite(Friend friend, Lobby lobby)
+    {
+        Debug.Log($"You goi invite from {friend.Id}");
+    }
+
+    #endregion
 }
