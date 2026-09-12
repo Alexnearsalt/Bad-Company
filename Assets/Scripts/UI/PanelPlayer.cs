@@ -2,16 +2,18 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using Steamworks;
+using Steamworks.Data;
+using Color = UnityEngine.Color;
 
 public class PanelPlayer : MonoBehaviour
 {
     [SerializeField] private TMP_Text PlayerNameSteam;
     [SerializeField] private Button ButtonReadiness;
-    [SerializeField] private Image PlayerAvatarSteam;
+    // [SerializeField] private RawImage PlayerAvatarSteam;
     private ColorBlock ButtonColors;
-
-    public TMP_Text Text { get; set; }
-    public Button ButtonReadines { get; set; }
+    private CallbackType lobbyChatUpdateCallback;
+    
 
 
     public void ChangePlayerName(string playerName)
@@ -33,8 +35,9 @@ public class PanelPlayer : MonoBehaviour
         ButtonReadiness.colors = ButtonColors;
     }
 
-    public void ChangePlayerAvatar(Image  playerAvatar)
+    public void ChangePlayerAvatar(RawImage playerAvatar)
     {
-        PlayerAvatarSteam =  playerAvatar;
+        //PlayerAvatarSteam = playerAvatar;
     }
+    
 }

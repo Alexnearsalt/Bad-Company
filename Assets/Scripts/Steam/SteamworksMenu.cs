@@ -1,59 +1,63 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using Steamworks;
 using System.Linq;
 using JetBrains.Annotations;
+using Steamworks.Data;
+using TMPro;
 using UnityEngine.UI;
+using Image = Steamworks.Data.Image;
 
 public class SteamworksMenu : MonoBehaviour
 {
-    /*
-    [SerializeField] private ConnectionManagerSteamworks ConnectionManagerSteamworks;
-    [SerializeField] private GameObject PanelPrefab;
     [SerializeField] private PanelPlayer PanelPlayer;
-    [SerializeField] private Dropdown drop;
-    private List<PanelClass> _playersFriendsList = new List<PanelClass>();
-    
+    [SerializeField] private TMP_Dropdown dropPanel;
+    private Dictionary<SteamId, string> playersFriendsList = new Dictionary<SteamId, string>();
+    private List<TMP_Dropdown.OptionData>  options = new List<TMP_Dropdown.OptionData>();
+    private Image? avatar;
 
-    private void OnEnable()
-    {
-        ConnectionManagerSteamworks.OnCreateLobbySteam += CreateLobbySteam;
-    }
 
-    private void OnDisable()
+    public void AddingToFriendsList(Lobby lobby)
     {
-        ConnectionManagerSteamworks.OnCreateLobbySteam -= CreateLobbySteam;
-    }
-
-    private void CreateLobbySteam()
-    {
-        
-        if (ConnectionManagerSteamworks.Lobby == null) return;
-        foreach (var friend in ConnectionManagerSteamworks.Lobby.Value.Members)
+        if (dropPanel == null) return;
+        var names = new List<string>();
+        foreach (var friend in lobby.Members)
         {
-            string playerName = friend.Name;
-            var SteamID = friend.Id;
-            bool isMe = friend.IsMe;
-            PanelPlayer.ChangePlayerName(playerName);
-            Debug.Log($"playerName: {playerName}, SteamID: {SteamID}, isMe: {isMe}");
+            playersFriendsList.Add(friend.Id, friend.Name);
+            options = AddDropPanelSteamNickMame();
+            dropPanel.AddOptions(options);
         }
     }
 
-
-
-    public void ShowFriendsList()
+    private List<TMP_Dropdown.OptionData> AddDropPanelSteamNickMame()
     {
-        
-        Debug.Log($"{ConnectionManagerSteamworks.Lobby.Value.MemberCount}");
+        return playersFriendsList.Select(kvp => new TMP_Dropdown.OptionData(kvp.Value)).ToList();
+    }
 
-        foreach (var friend in ConnectionManagerSteamworks.Lobby.Value.Members)
+    public void ExaminationAddedNicks()
+    {
+        List<TMP_Dropdown.OptionData> options = new List<TMP_Dropdown.OptionData>();
+        string[] nicknames = new string[]
         {
-            string playerName = friend.Name;
-            var SteamID = friend.Id;
-            bool isMe = friend.IsMe;
-            Debug.Log($"playerName: {playerName}, SteamID: {SteamID}, isMe: {isMe}");
+            "ShadowHunter", "DarkWolf", "NeonBlade", "CyberFox", "GhostRider",
+            "IronFist", "StormBreaker", "NightOwl", "PhantomX", "VenomStrike",
+            "FrostByte", "ThunderCat", "SilentEcho", "CrimsonMoon", "ZeroCool",
+            "RavenClaw", "BlazeRunner", "ToxicWave", "LunarKnight", "VortexKing"
+        };
+
+        foreach (string nick in nicknames)
+        {
+            options.Add(new TMP_Dropdown.OptionData(nick));
+            dropPanel.AddOptions(options);
         }
+    }
+
+    /*
+    private async void SteamGetAvatar(SteamId steamId)
+    {
+        avatar = await SteamFriends.GetLargeAvatarAsync(steamId);
     }
 
     private IEnumerator FetchAvatar(SteamId steamId)
