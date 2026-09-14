@@ -15,6 +15,7 @@ public class Machine : NetworkBehaviour
     [SerializeField] private Transform outputPoint;
 
     private bool _isWorking;
+    public bool IsWorking => _isWorking;
 
     public void InputItem(ItemData item)
     {
@@ -47,12 +48,14 @@ public class Machine : NetworkBehaviour
     private void OutputItem(ItemData item)
     {
         var itemPref = 
-            InstanceFinder.NetworkManager.GetPooledInstantiated(
+            NetworkManager.GetPooledInstantiated(
                 item.prefab,
                 outputPoint.position,
                 outputPoint.rotation,
                 true);
-        InstanceFinder.ServerManager.Spawn(itemPref);
+        ServerManager.Spawn(itemPref);
+        var itemInfo = itemPref.GetComponent<ItemInfo>();
+        itemInfo.Set();
         Debug.Log(item.itemName);
     }
 }

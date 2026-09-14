@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using FishNet;
 using UnityEngine;
 using FishNet.Object;
 using Unity.VisualScripting;
@@ -86,6 +87,8 @@ public class PickUpObjects : NetworkBehaviour
     private void InteractionWithMachines()
     {
         var machine = hitRay.transform.GetComponent<Machine>();
+        if (machine.IsWorking)
+            return;
         if (objectsPool.Count == 0)
             return;
         var obj = objectsPool.Dequeue();
@@ -93,7 +96,7 @@ public class PickUpObjects : NetworkBehaviour
         if (itemData == null)
             return;
         machine.InputItem(itemData);
-        obj.GetComponent<NetworkBehaviour>().Despawn();
+        InstanceFinder.ServerManager.Despawn(obj);
         StartCoroutine(ClickCooldown());
     }
 
@@ -114,7 +117,7 @@ public class PickUpObjects : NetworkBehaviour
         if (itemData == null)
             return;
         itemExit.AcceptItem(itemData);
-        obj.GetComponent<NetworkBehaviour>().Despawn();
+        InstanceFinder.ServerManager.Despawn(obj);
         StartCoroutine(ClickCooldown());
     }
 
