@@ -91,13 +91,23 @@ public class PickUpObjects : NetworkBehaviour
             return;
         if (objectsPool.Count == 0)
             return;
-        var obj = objectsPool.Dequeue();
-        var itemData = obj.GetComponent<ItemInfo>().Info;
-        if (itemData == null)
-            return;
-        machine.InputItem(itemData);
-        InstanceFinder.ServerManager.Despawn(obj);
+        var obj = objectsPool.Peek();
+        MachineRPC(machine, obj);
+        objectsPool.Dequeue();
         StartCoroutine(ClickCooldown());
+    }
+
+    [ServerRpc]
+    private void MachineRPC(Machine machine, GameObject item)
+    {
+        var itemInfo = item.GetComponent<ItemInfo>();
+        if (itemInfo == null || itemInfo.Info == null)
+            return;
+        if (machine.IsWorking)
+            return;
+
+        machine.InputItem(itemInfo.Info);
+        InstanceFinder.ServerManager.Despawn(item);
     }
 
     private void InteractionWithButtons()
@@ -112,13 +122,21 @@ public class PickUpObjects : NetworkBehaviour
         var itemExit = hitRay.transform.GetComponent<ItemExit>();
         if (objectsPool.Count == 0)
             return;
-        var obj = objectsPool.Dequeue();
-        var itemData = obj.GetComponent<ItemInfo>().Info;
-        if (itemData == null)
-            return;
-        itemExit.AcceptItem(itemData);
-        InstanceFinder.ServerManager.Despawn(obj);
+        var obj = objectsPool.Peek();
+        ExitRPC(itemExit, obj);
+        objectsPool.Dequeue();
         StartCoroutine(ClickCooldown());
+    }
+
+    [ServerRpc]
+    private void ExitRPC(ItemExit itemExit, GameObject item)
+    {
+        var itemInfo = item.GetComponent<ItemInfo>();
+        if (itemInfo == null || itemInfo.Info == null)
+            return;
+        
+        itemExit.AcceptItem(itemInfo.Info);
+        InstanceFinder.ServerManager.Despawn(item);
     }
 
     private IEnumerator ClickCooldown()

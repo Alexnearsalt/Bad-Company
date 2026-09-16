@@ -29,6 +29,12 @@ public class QuotaManager : NetworkBehaviour
         timer.OnChange -= timerChanged;
     }
 
+    public override void OnStartServer()
+    {
+        base.OnStartServer();
+        StartQuota();
+    }
+
     private void timerChanged(float prev, float next, bool asServer)
     {
         if (asServer)

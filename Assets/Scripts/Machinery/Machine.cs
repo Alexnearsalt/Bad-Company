@@ -16,7 +16,8 @@ public class Machine : NetworkBehaviour
 
     private bool _isWorking;
     public bool IsWorking => _isWorking;
-
+    
+    [Server]
     public void InputItem(ItemData item)
     {
         if(_isWorking)
@@ -44,7 +45,6 @@ public class Machine : NetworkBehaviour
         _isWorking = false;
     }
     
-    [Server]
     private void OutputItem(ItemData item)
     {
         var itemPref = 

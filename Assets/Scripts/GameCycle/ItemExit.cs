@@ -1,6 +1,7 @@
+using FishNet.Object;
 using UnityEngine;
 
-public class ItemExit : MonoBehaviour
+public class ItemExit : NetworkBehaviour
 {
     [SerializeField] private QuotaManager quotaManager;
 
