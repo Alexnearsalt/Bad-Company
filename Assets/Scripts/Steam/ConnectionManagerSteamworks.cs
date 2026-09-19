@@ -29,7 +29,6 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
 
     private void Update()
     {
-        
         SteamClient.RunCallbacks();
     }
 
@@ -73,12 +72,9 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
         Debug.Log($"CurrentLobby Value: {CurrentLobby.HasValue}");
         if (NetworkManager == null) return;
 
-        if (NetworkManager.IsServer)
-        {
-            NetworkManager.ServerManager.StopConnection(true);
-        }
-        else if (NetworkManager.IsClient)
-            NetworkManager.ClientManager.StopConnection();
+        if (NetworkManager.IsServer) NetworkManager.ServerManager.StopConnection(true);
+        
+        else if (NetworkManager.IsClient) NetworkManager.ClientManager.StopConnection();
 
         //SteamClient.Shutdown();
     }
@@ -87,6 +83,7 @@ public class ConnectionManagerSteamworks : NetworkBehaviour
 
     private void SteamFriendsOnOnGameLobbyJoinRequested(Lobby lobby, SteamId steamId)
     {
+        
     }
 
     private void SteamMatchmaking_OnLobbyCreated(Result result, Lobby lobby)

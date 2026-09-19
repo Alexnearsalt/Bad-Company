@@ -356,6 +356,7 @@ MonoBehaviour:
   playerObject: {fileID: 1631869071746313201}
   headPlayer: {fileID: 7998129303970548089}
   characterManager: {fileID: 3863616139657218303}
+  meaningSensus: 0.5
   pickUpObjects: {fileID: 6129458193724793522}
 --- !u!114 &4468239889868948644
 MonoBehaviour:
@@ -417,7 +418,7 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 6932943455540729579}
   cinemachineCamera: {fileID: 447586106302349308}
   pickupDistance: 15
-  forceDrop: 25
+  forceDrop: 100
   listObjectsPosition:
   - {fileID: 8893406334983583051}
   - {fileID: 4906336848633628195}

@@ -22,12 +22,13 @@ public class SteamworksMenu : MonoBehaviour
     public void AddingToFriendsList(Lobby lobby)
     {
         if (dropPanel == null) return;
-        var names = new List<string>();
+        dropPanel.ClearOptions(); 
         foreach (var friend in lobby.Members)
         {
             playersFriendsList.Add(friend.Id, friend.Name);
             options = AddDropPanelSteamNickMame();
             dropPanel.AddOptions(options);
+            Debug.Log($"playersFriendsList: {playersFriendsList}");
         }
     }
 
