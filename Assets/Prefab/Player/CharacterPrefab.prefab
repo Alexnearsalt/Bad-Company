@@ -287,7 +287,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
   <IsNested>k__BackingField: 0
-  WasActiveDuringEdit: 0
+  WasActiveDuringEdit: 1
   WasActiveDuringEdit_Set1: 1
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
@@ -356,6 +356,8 @@ MonoBehaviour:
   playerObject: {fileID: 1631869071746313201}
   headPlayer: {fileID: 7998129303970548089}
   characterManager: {fileID: 3863616139657218303}
+  meaningSensus: 0.1
+  playerSpeed: 0.8
   pickUpObjects: {fileID: 6129458193724793522}
 --- !u!114 &4468239889868948644
 MonoBehaviour:
