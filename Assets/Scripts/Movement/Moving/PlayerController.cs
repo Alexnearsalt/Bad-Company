@@ -6,13 +6,12 @@ using UnityEngine.Serialization;
 
 public class PlayerController : NetworkBehaviour
 {
-    [SerializeField] private Rigidbody player; // не работает спавн для катомных позиций из за Rigidbody
+    [SerializeField] private Rigidbody player; 
     [SerializeField] private GameObject playerObject;
     [SerializeField] private GameObject headPlayer;
     [SerializeField] private CharacterManager characterManager;
-    [SerializeField] private float mouseSensitivity = 0.5f;
-    [SerializeField] private float playerSpeed = 1f;
-    [SerializeField] private CharacterController characterController;
+    [SerializeField] private float mouseSensitivity;
+    [SerializeField] private float playerSpeed;
     [SerializeField] private PickUpObjects pickUpObjects;
 
     //[SerializeField] private Animator animator;
