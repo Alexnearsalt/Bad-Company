@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 447586106302349308}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.528}
+  m_LocalPosition: {x: 0, y: 0, z: 0.265}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -309,7 +309,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584144618228922283
+  _initializedTimestamp: -8584114370477689486
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -328,7 +328,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 3
+  <PrefabId>k__BackingField: 17
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 14639024271773873319
   SceneId: 0
@@ -356,8 +356,8 @@ MonoBehaviour:
   playerObject: {fileID: 1631869071746313201}
   headPlayer: {fileID: 7998129303970548089}
   characterManager: {fileID: 3863616139657218303}
-  meaningSensus: 0.1
-  playerSpeed: 0.8
+  mouseSensitivity: 0.5
+  playerSpeed: 20
   pickUpObjects: {fileID: 6129458193724793522}
 --- !u!114 &4468239889868948644
 MonoBehaviour:
@@ -417,7 +417,7 @@ MonoBehaviour:
   _componentIndexCache: 3
   _addedNetworkObject: {fileID: 6932943455540729579}
   _networkObjectCache: {fileID: 6932943455540729579}
-  cinemachineCamera: {fileID: 447586106302349308}
+  Camera: {fileID: 447586106302349308}
   pickupDistance: 15
   forceDrop: 25
   listObjectsPosition:
@@ -822,7 +822,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584144618228922283
+  _initializedTimestamp: -8584114370477689486
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1

@@ -9,7 +9,7 @@ using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
 {
-    [SerializeField] GameObject cinemachineCamera;
+    [FormerlySerializedAs("cinemachineCamera")] [SerializeField] GameObject Camera;
     [SerializeField] private float pickupDistance = 15;
     [SerializeField] private float forceDrop = 10f;
     [SerializeField] private List<GameObject> listObjectsPosition;
@@ -27,7 +27,9 @@ public class PickUpObjects : NetworkBehaviour
     {
         if (_canClick)
         {
-            if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hitRay,
+            if (Physics.Raycast(Camera.transform.position,
+                    Camera.transform.forward, 
+                    out hitRay,
                     pickupDistance))
             {
                 switch (hitRay.transform.tag)
@@ -56,7 +58,7 @@ public class PickUpObjects : NetworkBehaviour
 
         var obj = objectsPool.Dequeue();
         obj.GetComponent<Rigidbody>().isKinematic = false;
-        obj.GetComponent<Rigidbody>().AddForce(cinemachineCamera.transform.forward * forceDrop, ForceMode.Impulse);
+        obj.GetComponent<Rigidbody>().AddForce(Camera.transform.forward * forceDrop, ForceMode.Impulse);
         obj.transform.parent = null;
         obj = null;
         isPickedUp = false;

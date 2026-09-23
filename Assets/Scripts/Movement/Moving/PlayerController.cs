@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using FishNet.Object;
 using Steamworks;
+using UnityEngine.Serialization;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -9,9 +10,9 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private GameObject playerObject;
     [SerializeField] private GameObject headPlayer;
     [SerializeField] private CharacterManager characterManager;
-    [SerializeField] private float meaningSensus = 0.5f;
-    [SerializeField] private float playerSpeed = 0.5f;
-    
+    [SerializeField] private float mouseSensitivity = 0.5f;
+    [SerializeField] private float playerSpeed = 1f;
+    [SerializeField] private CharacterController characterController;
     [SerializeField] private PickUpObjects pickUpObjects;
 
     //[SerializeField] private Animator animator;
@@ -73,16 +74,24 @@ public class PlayerController : NetworkBehaviour
 
     private void Move()
     {
-        //player.MovePosition(new Vector3(_moveDirection.x, 0, _moveDirection.y));
-        playerObject.transform.Translate(new Vector3(_moveDirection.x * playerSpeed, 0, _moveDirection.y * playerSpeed), Space.Self);
+        var direction = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
+        
+        direction = transform.TransformDirection(direction);
+
+        var velocity = player.linearVelocity;
+        velocity.x = direction.x * playerSpeed;
+        velocity.z = direction.z * playerSpeed;
+
+        player.linearVelocity = velocity;
+        //playerObject.transform.Translate(new Vector3(_moveDirection.x * playerSpeed, 0, _moveDirection.y * playerSpeed), Space.Self);
     }
 
     private void MouseRotate()
     {
         var mouseXInput = -_mouseDirection.y * sensitivity * Time.deltaTime;
         var mouseYInput = _mouseDirection.x * sensitivity * Time.deltaTime;
-        currenRotationAngleY += mouseXInput * meaningSensus;
-        currenRotationAngleX += mouseYInput * meaningSensus;
+        currenRotationAngleY += mouseXInput * mouseSensitivity;
+        currenRotationAngleX += mouseYInput * mouseSensitivity;
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
         player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
         headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
