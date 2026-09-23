@@ -15,7 +15,7 @@ public class QuotaDisplayer : NetworkBehaviour
           var text = "";
           foreach (var item in itemList)
           {
-               text += $"{item.name} \n";
+               text += $"{item.itemName} \n";
           }
           textField.SetText(text);
      }

@@ -174,7 +174,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584144618228922283
+  _initializedTimestamp: -8584114046687144378
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -193,7 +193,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 12
+  <PrefabId>k__BackingField: 19
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 16180236329222518142
   SceneId: 0
@@ -234,3 +234,5 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 914028940548652106}
   changeMaterial: {fileID: 2100000, guid: 04634dfde68a2e049b4a152428710e68, type: 2}
   originalMaterial: {fileID: 2100000, guid: a97f17558e8640b4fa1096ee86633613, type: 2}
+  originalRenderer: {fileID: 0}
+  changeMaterialRenderer: {fileID: 0}

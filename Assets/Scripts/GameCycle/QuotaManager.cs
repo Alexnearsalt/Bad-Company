@@ -107,4 +107,9 @@ public class QuotaManager : NetworkBehaviour
             // Debug.Log("Ass");
             loseCanvas.SetActive(true);
     }
+
+    public void StopQuota()
+    {
+        timer.Value = 1;
+    }
 }

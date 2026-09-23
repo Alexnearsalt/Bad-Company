@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74fd7dce39bfe8246b41f376c9233f64, type: 3}
   m_Name: Telescope
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: Telescope
+  itemName: "\u0422\u0435\u043B\u0435\u0441\u043A\u043E\u043F"
   prefab: {fileID: 424394412260585945, guid: 9c55d5db0ccf1ea43a27f46dae2ba648, type: 3}
