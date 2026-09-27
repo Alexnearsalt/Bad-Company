@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using UnityEngine;
@@ -15,45 +16,29 @@ public class QuotaManager : NetworkBehaviour
     [SerializeField] private List<ItemData> reqItems = new List<ItemData>();
     public readonly SyncVar<float> timer = new SyncVar<float>();
     public readonly SyncVar<List<ItemData>> collectedItems = new SyncVar<List<ItemData>>();
-    //TODO: Задуматься о переносе UI в ивенты и/или Сделать отображение UI локально и прередавать только конечное время
     [SerializeField] private QuotaUI _quotaUI;
     [SerializeField] private QuotaDisplayer quotaDisplayer;
     [SerializeField] private GameObject winCanvas;
     [SerializeField] private GameObject loseCanvas;
     private Coroutine quotaCoroutine;
-    
-    
-    private void OnEnable()
-    {
-        timer.OnChange += timerChanged;
-    }
 
-    private void OnDisable()
-    {
-        timer.OnChange -= timerChanged;
-    }
-
+    //TODO: Поменять когда будет полноценный игровой цикл
     public override void OnStartServer()
     {
         base.OnStartServer();
         StartQuota();
     }
-
-    private void timerChanged(float prev, float next, bool asServer)
-    {
-        if (asServer)
-            return;
-
-        _quotaUI.SetTimer(next);
-    }
     
     [Server]
     public void StartQuota()
     {
+        var time = CheckGlobalTime();
+        time = time.AddSeconds(quotaTimer);
         collectedItems.Value = new List<ItemData>();
         if (quotaCoroutine != null)
             StopCoroutine(quotaCoroutine);
         timer.Value = quotaTimer;
+        _quotaUI.SetTimer(time);
         FormMandatoryItems();
         DisplayItems();
         quotaCoroutine = StartCoroutine(QuotaTimer());
@@ -99,6 +84,7 @@ public class QuotaManager : NetworkBehaviour
 
     private void ResultCheck()
     {
+        _quotaUI.StopTimer();
         var containsAll = reqItems.All(x =>  collectedItems.Value.Contains(x));
         if (containsAll)
             // Debug.Log("Succass together");
@@ -111,5 +97,20 @@ public class QuotaManager : NetworkBehaviour
     public void StopQuota()
     {
         timer.Value = 1;
+    }
+    
+    DateTime CheckGlobalTime()
+    {
+        var www = new WWW("https://google.com");
+        while (!www.isDone && www.error == null)
+            Thread.Sleep(1);
+ 
+        var str = www.responseHeaders["Date"];
+        DateTime dateTime;
+ 
+        if (!DateTime.TryParse(str, out dateTime))
+            return DateTime.MinValue;
+ 
+        return dateTime.ToUniversalTime();
     }
 }
