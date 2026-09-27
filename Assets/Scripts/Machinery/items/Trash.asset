@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74fd7dce39bfe8246b41f376c9233f64, type: 3}
   m_Name: Trash
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: Trash
+  itemName: "\u041C\u0443\u0441\u043E\u0440"
+  prefab: {fileID: 6453010745577644571, guid: cfa2e1f801cf59245bebd8be0df68607, type: 3}

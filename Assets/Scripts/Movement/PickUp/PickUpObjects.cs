@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using FishNet;
 using UnityEngine;
 using FishNet.Object;
 using Unity.VisualScripting;
@@ -8,7 +9,7 @@ using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
 {
-    [SerializeField] GameObject cinemachineCamera;
+    [FormerlySerializedAs("cinemachineCamera")] [SerializeField] GameObject Camera;
     [SerializeField] private float pickupDistance = 15;
     [SerializeField] private float forceDrop = 10f;
     [SerializeField] private List<GameObject> listObjectsPosition;
@@ -26,7 +27,9 @@ public class PickUpObjects : NetworkBehaviour
     {
         if (_canClick)
         {
-            if (Physics.Raycast(cinemachineCamera.transform.position, cinemachineCamera.transform.forward, out hitRay,
+            if (Physics.Raycast(Camera.transform.position,
+                    Camera.transform.forward, 
+                    out hitRay,
                     pickupDistance))
             {
                 switch (hitRay.transform.tag)
@@ -40,6 +43,9 @@ public class PickUpObjects : NetworkBehaviour
                     case "Button":
                         InteractionWithButtons();
                         break;
+                    case "ItemExit":
+                        InteractionWithExit();
+                        break;
                 }
             }
         }
@@ -52,7 +58,7 @@ public class PickUpObjects : NetworkBehaviour
 
         var obj = objectsPool.Dequeue();
         obj.GetComponent<Rigidbody>().isKinematic = false;
-        obj.GetComponent<Rigidbody>().AddForce(cinemachineCamera.transform.forward * forceDrop, ForceMode.Impulse);
+        obj.GetComponent<Rigidbody>().AddForce(Camera.transform.forward * forceDrop, ForceMode.Impulse);
         obj.transform.parent = null;
         obj = null;
         isPickedUp = false;
@@ -76,19 +82,34 @@ public class PickUpObjects : NetworkBehaviour
                 selectObject = null;
                 break;
         }
+
+        StartCoroutine(ClickCooldown());
     }
 
     private void InteractionWithMachines()
     {
         var machine = hitRay.transform.GetComponent<Machine>();
+        if (machine.IsWorking)
+            return;
         if (objectsPool.Count == 0)
             return;
-        var obj = objectsPool.Dequeue();
-        var itemData = obj.GetComponent<ItemInfo>().Info;
-        if (itemData == null)
+        var obj = objectsPool.Peek();
+        MachineRPC(machine, obj);
+        objectsPool.Dequeue();
+        StartCoroutine(ClickCooldown());
+    }
+
+    [ServerRpc]
+    private void MachineRPC(Machine machine, GameObject item)
+    {
+        var itemInfo = item.GetComponent<ItemInfo>();
+        if (itemInfo == null || itemInfo.Info == null)
             return;
-        machine.InputItem(itemData);
-        obj.GetComponent<NetworkBehaviour>().Despawn();
+        if (machine.IsWorking)
+            return;
+
+        machine.InputItem(itemInfo.Info);
+        InstanceFinder.ServerManager.Despawn(item);
     }
 
     private void InteractionWithButtons()
@@ -98,11 +119,33 @@ public class PickUpObjects : NetworkBehaviour
         StartCoroutine(ClickCooldown());
     }
 
+    private void InteractionWithExit()
+    {
+        var itemExit = hitRay.transform.GetComponent<ItemExit>();
+        if (objectsPool.Count == 0)
+            return;
+        var obj = objectsPool.Peek();
+        ExitRPC(itemExit, obj);
+        objectsPool.Dequeue();
+        StartCoroutine(ClickCooldown());
+    }
+
+    [ServerRpc]
+    private void ExitRPC(ItemExit itemExit, GameObject item)
+    {
+        var itemInfo = item.GetComponent<ItemInfo>();
+        if (itemInfo == null || itemInfo.Info == null)
+            return;
+        
+        itemExit.AcceptItem(itemInfo.Info);
+        InstanceFinder.ServerManager.Despawn(item);
+    }
+
     private IEnumerator ClickCooldown()
     {
         _canClick = false;
 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
 
         _canClick = true;
     }

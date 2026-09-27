@@ -2,14 +2,16 @@ using System;
 using UnityEngine;
 using FishNet.Object;
 using Steamworks;
+using UnityEngine.Serialization;
 
 public class PlayerController : NetworkBehaviour
 {
-    [SerializeField] private Rigidbody player; // не работает спавн для катомных позиций из за Rigidbody
+    [SerializeField] private Rigidbody player; 
     [SerializeField] private GameObject playerObject;
     [SerializeField] private GameObject headPlayer;
     [SerializeField] private CharacterManager characterManager;
-    [SerializeField] private float meaningSensus = 0.5f;
+    [SerializeField] private float mouseSensitivity;
+    [SerializeField] private float playerSpeed;
     [SerializeField] private PickUpObjects pickUpObjects;
 
     //[SerializeField] private Animator animator;
@@ -34,7 +36,7 @@ public class PlayerController : NetworkBehaviour
 
     private void Update()
     {
-       // SteamClient.RunCallbacks();
+        // SteamClient.RunCallbacks();
     }
 
     private void FixedUpdate()
@@ -63,7 +65,7 @@ public class PlayerController : NetworkBehaviour
         characterManager.PickUpKeyboard -= OnPuckUp;
         characterManager.DropKeyboard -= OnDrop;
     }
-    
+
     private void OnDestroy()
     {
         //SteamClient.Shutdown();
@@ -71,19 +73,27 @@ public class PlayerController : NetworkBehaviour
 
     private void Move()
     {
-        //player.MovePosition(new Vector3(_moveDirection.x, 0, _moveDirection.y));
-        playerObject.transform.Translate(new Vector3(_moveDirection.x, 0, _moveDirection.y), Space.Self);
+        var direction = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
+        
+        direction = transform.TransformDirection(direction);
+
+        var velocity = player.linearVelocity;
+        velocity.x = direction.x * playerSpeed;
+        velocity.z = direction.z * playerSpeed;
+
+        player.linearVelocity = velocity;
+        //playerObject.transform.Translate(new Vector3(_moveDirection.x * playerSpeed, 0, _moveDirection.y * playerSpeed), Space.Self);
     }
 
     private void MouseRotate()
     {
         var mouseXInput = -_mouseDirection.y * sensitivity * Time.deltaTime;
         var mouseYInput = _mouseDirection.x * sensitivity * Time.deltaTime;
-        currenRotationAngleY += mouseXInput;
-        currenRotationAngleX += mouseYInput;
+        currenRotationAngleY += mouseXInput * mouseSensitivity;
+        currenRotationAngleX += mouseYInput * mouseSensitivity;
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
-        player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX * meaningSensus, 0);
-        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY * meaningSensus, 0, 0);
+        player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
+        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
     }
 
 
