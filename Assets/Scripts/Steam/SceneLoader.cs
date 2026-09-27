@@ -34,7 +34,7 @@ public class SceneLoader : MonoBehaviour
     private IEnumerator LoadScene()
     {
         yield return new WaitForSeconds(5f);
-        var sldData = new SceneLoadData("TestingWork");
+        var sldData = new SceneLoadData("TestingWork 1");
         NetworkManager.SceneManager.LoadGlobalScenes(sldData);
         Debug.Log($"SceneLoad");
         yield return null;
