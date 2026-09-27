@@ -1,13 +1,9 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using Steamworks;
 using System.Linq;
-using JetBrains.Annotations;
 using Steamworks.Data;
 using TMPro;
-using UnityEngine.UI;
 using Image = Steamworks.Data.Image;
 
 public class SteamworksMenu : MonoBehaviour
@@ -23,6 +19,7 @@ public class SteamworksMenu : MonoBehaviour
     {
         if (dropPanel == null) return;
         dropPanel.ClearOptions(); 
+        playersFriendsList.Clear();
         foreach (var friend in lobby.Members)
         {
             playersFriendsList.Add(friend.Id, friend.Name);
