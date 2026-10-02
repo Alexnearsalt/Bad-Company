@@ -28,17 +28,33 @@ public class QuotaManager : NetworkBehaviour
         base.OnStartServer();
         StartQuota();
     }
+
+    private void OnEnable()
+    {
+        timer.OnChange += TimeChanged;
+    }
+
+    private void OnDisable()
+    {
+        timer.OnChange -= TimeChanged;
+    }
+    
+    private void TimeChanged(float prev, float next, bool asserver)
+    {
+        _quotaUI.DisplayTime(next);
+    }
     
     [Server]
     public void StartQuota()
     {
-        var time = CheckGlobalTime();
-        time = time.AddSeconds(quotaTimer);
+        // var time = CheckGlobalTime();
+        // time = time.AddSeconds(quotaTimer);
+        
         collectedItems.Value = new List<ItemData>();
         if (quotaCoroutine != null)
             StopCoroutine(quotaCoroutine);
         timer.Value = quotaTimer;
-        _quotaUI.SetTimer(time);
+        // _quotaUI.SetTimer(time);
         FormMandatoryItems();
         DisplayItems();
         quotaCoroutine = StartCoroutine(QuotaTimer());
@@ -99,18 +115,18 @@ public class QuotaManager : NetworkBehaviour
         timer.Value = 1;
     }
     
-    DateTime CheckGlobalTime()
-    {
-        var www = new WWW("https://google.com");
-        while (!www.isDone && www.error == null)
-            Thread.Sleep(1);
- 
-        var str = www.responseHeaders["Date"];
-        DateTime dateTime;
- 
-        if (!DateTime.TryParse(str, out dateTime))
-            return DateTime.MinValue;
- 
-        return dateTime.ToUniversalTime();
-    }
+    // DateTime CheckGlobalTime()
+    // {
+    //     var www = new WWW("https://google.com");
+    //     while (!www.isDone && www.error == null)
+    //         Thread.Sleep(1);
+    //
+    //     var str = www.responseHeaders["Date"];
+    //     DateTime dateTime;
+    //
+    //     if (!DateTime.TryParse(str, out dateTime))
+    //         return DateTime.MinValue;
+    //
+    //     return dateTime.ToUniversalTime();
+    // }
 }
