@@ -9,9 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1374408821741443952}
-  - component: {fileID: 5880008177882914651}
   m_Layer: 0
-  m_Name: PanelPlayer
+  m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30,28 +29,13 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7846449749431595726}
-  - {fileID: 8385442264721242368}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.517}
-  m_AnchoredPosition: {x: -121, y: 45.5}
-  m_SizeDelta: {x: 762.7473, y: 91}
+  m_AnchoredPosition: {x: -121, y: 58.7232}
+  m_SizeDelta: {x: 762.7473, y: 64.5538}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &5880008177882914651
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 35686088558164712}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c308ce3e8c0f1fa42ac5e5dc74d8728d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PanelPlayer
-  PlayerNameSteam: {fileID: 2936919280573689127}
-  ButtonReadiness: {fileID: 8495903900591848306}
 --- !u!1 &1173986773778545160
 GameObject:
   m_ObjectHideFlags: 0
@@ -64,7 +48,7 @@ GameObject:
   - component: {fileID: 1692096987140960803}
   - component: {fileID: 2936919280573689127}
   m_Layer: 0
-  m_Name: PlayerName
+  m_Name: Name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -77,16 +61,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1173986773778545160}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1374408821741443952}
+  m_Father: {fileID: 7846449749431595726}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 81.2, y: 0}
+  m_AnchoredPosition: {x: -521.7473, y: -0.000030517578}
   m_SizeDelta: {x: 134.3395, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1692096987140960803
@@ -201,8 +185,9 @@ GameObject:
   - component: {fileID: 5636239986409336198}
   - component: {fileID: 2300609744113696174}
   - component: {fileID: 8495903900591848306}
+  - component: {fileID: 2067906813098456287}
   m_Layer: 0
-  m_Name: PlayerReadiness
+  m_Name: Readiness
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -220,13 +205,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8385442264721242368}
   - {fileID: 3892472775103332484}
   m_Father: {fileID: 1374408821741443952}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -109.8, y: 0.000012875}
-  m_SizeDelta: {x: 209.1893, y: 50}
+  m_AnchoredPosition: {x: -109.79999, y: 0.000015258789}
+  m_SizeDelta: {x: 100, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5636239986409336198
 CanvasRenderer:
@@ -310,6 +296,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2067906813098456287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7657610336123392605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 0
 --- !u!1 &7852826023265962005
 GameObject:
   m_ObjectHideFlags: 0
@@ -322,7 +322,7 @@ GameObject:
   - component: {fileID: 1951198350437865816}
   - component: {fileID: 4937003742852667211}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -345,7 +345,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -0.000030518}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1951198350437865816
 CanvasRenderer:
@@ -402,10 +402,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 34.5
   m_fontSizeBase: 24
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
