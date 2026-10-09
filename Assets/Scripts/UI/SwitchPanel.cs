@@ -3,20 +3,66 @@ using UnityEngine;
 
 public class SwitchPanel : MonoBehaviour
 {
-    [SerializeField] private List<PanelCanvas> Panels;
+    [Header("Панели меню")] [SerializeField]
+    private GameObject mainMenuPanel;
 
-    public void SwitchPanels(string panelName)
+    [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject settingsPanelVideo;
+    [SerializeField] private GameObject settingsPanelAudio;
+    [SerializeField] private GameObject settingsPanelControl;
+    [SerializeField] private GameObject settingsPanelInterface;
+
+    public void OpenMainMenu()
     {
-        foreach (var panel in Panels)
-        {
-            if (panel.PanelName == panelName)
-            {
-                panel.gameObject.SetActive(true);
-            }
-            else
-            {
-                panel.gameObject.SetActive(false);
-            }
-        }
+        settingsPanel.SetActive(false);
+
+        mainMenuPanel.SetActive(true);
+    }
+
+    public void OpenSettingsMenu()
+    {
+        mainMenuPanel.SetActive(false);
+
+        settingsPanel.SetActive(true);
+    }
+
+    public void OpenSettingsVideo()
+    {
+        mainMenuPanel.SetActive(false);
+        settingsPanelAudio.SetActive(false);
+        settingsPanelControl.SetActive(false);
+        settingsPanelInterface.SetActive(false);
+
+        settingsPanelVideo.SetActive(true);
+    }
+
+    public void OpenSettingsAudio()
+    {
+        mainMenuPanel.SetActive(false);
+        settingsPanelVideo.SetActive(false);
+        settingsPanelControl.SetActive(false);
+        settingsPanelInterface.SetActive(false);
+
+        settingsPanelAudio.SetActive(true);
+    }
+
+    public void OpenSettingsControl()
+    {
+        mainMenuPanel.SetActive(false);
+        settingsPanelVideo.SetActive(false);
+        settingsPanelAudio.SetActive(false);
+        settingsPanelInterface.SetActive(false);
+
+        settingsPanelControl.SetActive(true);
+    }
+
+    public void OpenSettingsInterface()
+    {
+        mainMenuPanel.SetActive(false);
+        settingsPanelVideo.SetActive(false);
+        settingsPanelAudio.SetActive(false);
+        settingsPanelControl.SetActive(true);
+
+        settingsPanelInterface.SetActive(true);
     }
 }
