@@ -4,13 +4,30 @@ using UnityEngine;
 public class SwitchPanel : MonoBehaviour
 {
     [Header("Панели меню")] [SerializeField]
-    private GameObject mainMenuPanel;
-
+    private GameObject mainCanvas;
+    [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject connectionPanel;
     [SerializeField] private GameObject settingsPanelVideo;
     [SerializeField] private GameObject settingsPanelAudio;
     [SerializeField] private GameObject settingsPanelControl;
     [SerializeField] private GameObject settingsPanelInterface;
+    [SerializeField] private SceneLoader sceneLoader;
+
+    private void OnEnable()
+    {
+        sceneLoader.OnSceneLoad += OnPlaying;
+    }
+
+    private void OnDisable()
+    {
+        sceneLoader.OnSceneLoad -= OnPlaying;
+    }
+
+    private void OnPlaying()
+    {
+        mainCanvas.SetActive(false);
+    }
 
     public void OpenMainMenu()
     {
@@ -24,6 +41,13 @@ public class SwitchPanel : MonoBehaviour
         mainMenuPanel.SetActive(false);
 
         settingsPanel.SetActive(true);
+    }
+
+    public void OpenConnectionMenu()
+    {
+        mainMenuPanel.SetActive(false);
+
+        connectionPanel.SetActive(true);
     }
 
     public void OpenSettingsVideo()
