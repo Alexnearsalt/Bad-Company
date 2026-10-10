@@ -25,16 +25,16 @@ public class SceneLoader : MonoBehaviour
     {
         if (!ConnectionManagerSteamworks.CurrentLobby.HasValue) return;
         if (NetworkManager.ServerManager.Started) return;
+        LoadingRoutine = StartCoroutine(LoadScene());
         NetworkManager.ServerManager.StartConnection();
         NetworkManager.ClientManager.StartConnection();
        
-        LoadingRoutine = StartCoroutine(LoadScene());
         var i = ConnectionManagerSteamworks.CurrentLobby.Value.Data;
     }
 
     private IEnumerator LoadScene()
     {
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(0f);
         var sldData = new SceneLoadData("TestingWork 1");
         OnSceneLoad.Invoke();
         NetworkManager.SceneManager.LoadGlobalScenes(sldData);
