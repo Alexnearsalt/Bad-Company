@@ -160,6 +160,19 @@ public class RecipeCipher : NetworkBehaviour
                         recipesText.Add(text);
                         break;
                     }
+                    case 4:
+                    {
+                        var firstItem = recipe.neededItems[0];
+                        var secondItem = recipe.neededItems[1];
+                        var thirdItem = recipe.neededItems[2];
+                        var fourthItem = recipe.neededItems[3];
+                        var machine = recipeManger;
+                        var result = recipe.resultItem;
+                        var text = $"Возьми <sprite index={itemPict[firstItem]}>, <sprite index={itemPict[secondItem]}>, <sprite index={itemPict[thirdItem]}> и <sprite index={itemPict[fourthItem]}>. Помести их в " +
+                                   $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
+                        recipesText.Add(text);
+                        break;
+                    }
                 }
             }
         }
