@@ -3,12 +3,17 @@ guid: b78001f4c01e1d94ca8f5d335d3e442b
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: badKrystal
+    second: {fileID: 2100000, guid: a52d0362e42269d4ca6166e4d39ef33b, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
     materialSearch: 1
-    materialLocation: 0
+    materialLocation: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
