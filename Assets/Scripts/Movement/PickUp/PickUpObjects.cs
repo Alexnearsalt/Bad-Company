@@ -1,10 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using FishNet;
 using UnityEngine;
 using FishNet.Object;
-using Unity.VisualScripting;
 using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
@@ -45,6 +43,9 @@ public class PickUpObjects : NetworkBehaviour
                         break;
                     case "ItemExit":
                         InteractionWithExit();
+                        break;
+                    case "Furnace":
+                        InteractionWithFurnace();
                         break;
                 }
             }
@@ -128,6 +129,34 @@ public class PickUpObjects : NetworkBehaviour
         ExitRPC(itemExit, obj);
         objectsPool.Dequeue();
         StartCoroutine(ClickCooldown());
+    }
+
+    /*
+     * TODO:
+     * Пары InteractionX+XRPC - сплошной бойлер и по-хорошему это дело нужно отрефакторить.
+     * Но т.к я не отвечал за ItemExit и Machine, то лезть не буду. Как минимум пока что, не хватало еще все сломать.
+     * Можно реализовать интерфейс IItemAcceptor с булефлагом CanAccept и методом AcceptItem, у каждого объекта-приемника уник. реализация
+     * Далее можно будет написать один метод, который выполняет логику интеракта для каждого приемника, ориентируясь на наличие интерфейса на объекте
+     */
+    private void InteractionWithFurnace()
+    {
+        var furnace = hitRay.transform.GetComponent<Furnace>();
+        if (objectsPool.Count == 0)
+            return;
+        var obj = objectsPool.Peek();
+        FurnaceRPC(furnace, obj);
+        objectsPool.Dequeue();
+        StartCoroutine(ClickCooldown());
+    }
+
+    [ServerRpc]
+    private void FurnaceRPC(Furnace furnace, GameObject item)
+    {
+        var itemInfo = item.GetComponent<ItemInfo>();
+        if (itemInfo == null || itemInfo.Info == null)
+            return;
+        furnace.AcceptItem(itemInfo, item);
+        InstanceFinder.ServerManager.Despawn(item);
     }
 
     [ServerRpc]

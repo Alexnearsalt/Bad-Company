@@ -10,6 +10,7 @@ TagManager:
   - Machine
   - Button
   - ItemExit
+  - Furnace
   layers:
   - Default
   - TransparentFX
