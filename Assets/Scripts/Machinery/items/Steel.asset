@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: "\u0421\u0442\u0430\u043B\u044C"
   prefab: {fileID: 424394412260585945, guid: fa8d6af4f5b39b848bea6dd0dc02c970, type: 3}
+  price: 10
