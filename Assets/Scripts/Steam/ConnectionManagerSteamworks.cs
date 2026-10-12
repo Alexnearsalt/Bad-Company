@@ -66,7 +66,7 @@ public class ConnectionManagerSteamworks : MonoBehaviour
         }
         catch (Exception e)
         {
-            throw;
+            Debug.LogError(e);
         }
     }
 

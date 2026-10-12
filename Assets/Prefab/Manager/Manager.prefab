@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2894713753235358384}
   - component: {fileID: 5868329186828918631}
   - component: {fileID: 8479315529221080331}
+  - component: {fileID: 1717413031529070790}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -45,10 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f26c860513be70439c3a9da1451cc21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 8479315529221080331}
-  _networkObjectCache: {fileID: 8479315529221080331}
-  spawnPrefab: {fileID: 0}
+  playerPrefab: {fileID: 0}
+  sceneLoader: {fileID: 0}
 --- !u!114 &8479315529221080331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,7 +67,7 @@ MonoBehaviour:
   <PredictedSpawn>k__BackingField: {fileID: 0}
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
-  - {fileID: 5868329186828918631}
+  - {fileID: 1717413031529070790}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -79,7 +78,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584114046687144378
+  _initializedTimestamp: -8584097861509552619
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -107,3 +106,18 @@ MonoBehaviour:
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     Scale: {x: 1, y: 1, z: 1}
     IsValid: 1
+--- !u!114 &1717413031529070790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4244346324430807437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6a39c46bf52104ba8efe3100bce3f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.EmptyNetworkBehaviour
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 8479315529221080331}
+  _networkObjectCache: {fileID: 8479315529221080331}

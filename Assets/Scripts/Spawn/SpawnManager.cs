@@ -1,24 +1,40 @@
+using System;
+using FishNet;
 using FishNet.Connection;
 using UnityEngine;
 using FishNet.Object;
+using FishNet.Transporting;
 using UnityEngine.SceneManagement;
+using Random = UnityEngine.Random;
 
 public class SpawnManager : NetworkBehaviour
 {
     [SerializeField] private NetworkObject playerPrefab;
+    [SerializeField] private SceneLoader sceneLoader;
 
-    private void Awake()
+    public override void OnStartServer()
     {
-        var obj =  this.gameObject;
-        obj.SetActive(true);
+        base.OnStartServer();
+        InstanceFinder.ServerManager.OnRemoteConnectionState += OnRemoteConnectionState;
+    }
+
+    public override void OnStopServer()
+    {
+        if (InstanceFinder.ServerManager != null)
+            InstanceFinder.ServerManager.OnRemoteConnectionState -= OnRemoteConnectionState;
+        base.OnStopServer();
+    }
+
+    private void OnRemoteConnectionState(NetworkConnection conn, RemoteConnectionStateArgs args)
+    {
+        if (args.ConnectionState == RemoteConnectionState.Started)
+            SpawnPlayer(conn);
     }
     
-    
-
-    public override void OnSpawnServer(NetworkConnection connection)
+    private void SpawnPlayer(NetworkConnection conn)
     {
-        // gameObject.scene здесь — это уже GameScene, а не Bootstrap
-        NetworkObject obj = Instantiate(playerPrefab);
-        Spawn(obj, connection, gameObject.scene);
+        var pos = new Vector3(0, 0, 0);
+        NetworkObject nob = Instantiate(playerPrefab, pos, Quaternion.identity);
+        InstanceFinder.ServerManager.Spawn(nob, conn);
     }
 }
