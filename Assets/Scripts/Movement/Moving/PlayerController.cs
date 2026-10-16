@@ -37,15 +37,17 @@ public class PlayerController : NetworkBehaviour
     private void Update()
     {
         // SteamClient.RunCallbacks();
+        MouseRotate();
+        
+        
     }
 
     private void FixedUpdate()
     {
         if (!IsOwner) return;
         Move();
-        MouseRotate();
-        PickUp();
         Drop();
+        PickUp();
     }
 
     private void OnEnable()

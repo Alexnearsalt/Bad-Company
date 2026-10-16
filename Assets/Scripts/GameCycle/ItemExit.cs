@@ -1,12 +1,14 @@
 using FishNet.Object;
 using UnityEngine;
 
-public class ItemExit : NetworkBehaviour
+public class ItemExit : NetworkBehaviour, IAcceptable
 {
     [SerializeField] private QuotaManager quotaManager;
 
-    public void AcceptItem(ItemData itemData)
+    public bool CanAccept(ItemInfo item) => true;
+
+    public void AcceptItem(ItemInfo info)
     {
-        quotaManager.AddItem(itemData);
+        quotaManager.AddItem(info.Info);
     }
 }
