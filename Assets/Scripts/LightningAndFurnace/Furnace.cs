@@ -3,7 +3,7 @@ using FishNet.Object.Synchronizing;
 using System;
 using UnityEngine;
 
-public class Furnace : NetworkBehaviour
+public class Furnace : NetworkBehaviour, IAcceptable
 {
     [SerializeField] private int maxFuel = 100;
     [SerializeField] private float burnRatePerSecond = 0.3f;
@@ -13,6 +13,8 @@ public class Furnace : NetworkBehaviour
     public event Action<float> OnFuelRatioChanged;
 
     public bool IsWorking => currentFuel.Value > 0;
+
+    public bool CanAccept(ItemInfo item) => item.TryGetComponent<FuelMarker>(out _);
 
     public override void OnStartServer()
     {
@@ -42,10 +44,9 @@ public class Furnace : NetworkBehaviour
     }
 
     [Server]
-    public void AcceptItem(ItemInfo info, GameObject sourceObject)
+    public void AcceptItem(ItemInfo item)
     {
-
-        if (!sourceObject.TryGetComponent<FuelMarker>(out var fuelMarker))
+        if (!item.TryGetComponent<FuelMarker>(out var fuelMarker))
             return;
         currentFuel.Value = Mathf.Min(currentFuel.Value + fuelMarker.FuelAmount, maxFuel);
     }
