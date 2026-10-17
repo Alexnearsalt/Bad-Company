@@ -37,7 +37,7 @@ public class SceneLoader : MonoBehaviour
     private IEnumerator LoadScene()
     {
         yield return new WaitForSeconds(0f);
-        var sldData = new SceneLoadData("TestingWork 1");
+        var sldData = new SceneLoadData("NewWorkScene");
         sldData.ReplaceScenes = ReplaceOption.None;
         InstanceFinder.SceneManager.LoadGlobalScenes(sldData);
         OnSceneLoad.Invoke();

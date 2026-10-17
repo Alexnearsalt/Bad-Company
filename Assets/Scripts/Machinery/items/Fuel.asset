@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Fuel
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Fuel
-  prefab: {fileID: 0}
+  prefab: {fileID: 1989959148035336389, guid: c17e7587b4b9b1347be34142b354f85b, type: 3}
   price: 10

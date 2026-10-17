@@ -43,6 +43,7 @@ public class PlayerController : NetworkBehaviour
     {
         if (!IsOwner) return;
         Move();
+        Gravitation();
         MouseRotate();
         PickUp();
         Drop();
@@ -71,6 +72,10 @@ public class PlayerController : NetworkBehaviour
         //SteamClient.Shutdown();
     }
 
+    private void Gravitation()
+    {
+        player.AddForce(Physics.gravity * player.mass);
+    }
     private void Move()
     {
         var direction = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
