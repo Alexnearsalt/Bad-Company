@@ -129,7 +129,7 @@ MonoBehaviour:
   onClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7608695771870476213}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ItemsDisplayer, Assembly-CSharp
         m_MethodName: LastText
         m_Mode: 1
@@ -185,7 +185,6 @@ GameObject:
   - component: {fileID: 3656509126437297738}
   - component: {fileID: 4762535284034473231}
   - component: {fileID: 6730332951404986689}
-  - component: {fileID: 7608695771870476213}
   m_Layer: 0
   m_Name: Item display
   m_TagString: Untagged
@@ -267,23 +266,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7608695771870476213
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2733968613475812546}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e47f16fd43505e14ab3796629127b9de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemsDisplayer
-  _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 0}
-  _networkObjectCache: {fileID: 0}
-  textField: {fileID: 3326363974408150270}
-  _recipeCipher: {fileID: 0}
 --- !u!1 &3848790038529504295
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,7 +395,7 @@ MonoBehaviour:
   onClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7608695771870476213}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ItemsDisplayer, Assembly-CSharp
         m_MethodName: NextText
         m_Mode: 1
@@ -709,17 +691,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4104194874384429901, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
   m_PrefabInstance: {fileID: 1824382077808020326}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3326363974408150270 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
-  m_PrefabInstance: {fileID: 1824382077808020326}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &3576727869158336354
 PrefabInstance:
   m_ObjectHideFlags: 0
