@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using UnityEngine;
@@ -14,7 +15,9 @@ public class QuotaManager : NetworkBehaviour
     [SerializeField] private List<ItemData> itemsList = new();
     [SerializeField] private int itemsCount = 3;
     [SerializeField] private List<ItemData> reqItems = new List<ItemData>();
-    public readonly SyncVar<float> timer = new SyncVar<float>();
+    private float quotaEndTime;
+    private bool quotaRunning;
+    private Coroutine clientTimerCoroutine;
     public readonly SyncVar<List<ItemData>> collectedItems = new SyncVar<List<ItemData>>();
     [SerializeField] private QuotaUI _quotaUI;
     [SerializeField] private QuotaDisplayer quotaDisplayer;
@@ -29,19 +32,19 @@ public class QuotaManager : NetworkBehaviour
         StartQuota();
     }
 
-    private void OnEnable()
+    public override void OnStartClient()
     {
-        timer.OnChange += TimeChanged;
-    }
-
-    private void OnDisable()
-    {
-        timer.OnChange -= TimeChanged;
-    }
-    
-    private void TimeChanged(float prev, float next, bool asserver)
-    {
-        _quotaUI.DisplayTime(next);
+        base.OnStartClient();
+        
+        if (base.IsServerInitialized)
+        {
+            if (quotaRunning)
+                StartClientTimer(quotaEndTime - Time.time);
+        }
+        else
+        {
+            RequestTimerServerRpc();
+        }
     }
     
     [Server]
@@ -53,11 +56,47 @@ public class QuotaManager : NetworkBehaviour
         collectedItems.Value = new List<ItemData>();
         if (quotaCoroutine != null)
             StopCoroutine(quotaCoroutine);
-        timer.Value = quotaTimer;
+        quotaEndTime = Time.time + quotaTimer;
+        quotaRunning = true;
         // _quotaUI.SetTimer(time);
         FormMandatoryItems();
         DisplayItems();
         quotaCoroutine = StartCoroutine(QuotaTimer());
+    }
+    
+    [ServerRpc(RequireOwnership = false)]
+    private void RequestTimerServerRpc(NetworkConnection conn = null)
+    {
+        float remaining = quotaRunning
+            ? Mathf.Max(0f, quotaEndTime - Time.time)
+            : 0f;
+        SendTimerTargetRpc(conn, remaining);
+    }
+
+    [TargetRpc]
+    private void SendTimerTargetRpc(NetworkConnection conn, float remaining)
+    {
+        StartClientTimer(remaining);
+    }
+
+    private void StartClientTimer(float remaining)
+    {
+        if (clientTimerCoroutine != null)
+            StopCoroutine(clientTimerCoroutine);
+        clientTimerCoroutine = StartCoroutine(ClientTimer(remaining));
+    }
+
+    private IEnumerator ClientTimer(float remaining)
+    {
+        while (remaining > 0f)
+        {
+            _quotaUI?.DisplayTime(Mathf.CeilToInt(remaining));
+
+            yield return new WaitForSeconds(1f);
+            remaining -= 1f;
+        }
+        _quotaUI?.DisplayTime(0);
+        clientTimerCoroutine = null;
     }
 
     private void FormMandatoryItems()
@@ -87,13 +126,12 @@ public class QuotaManager : NetworkBehaviour
     [Server]
     private IEnumerator QuotaTimer()
     {
-        while (timer.Value > 0)
-        {
-            yield return new WaitForSeconds(1f);
+        while (Time.time < quotaEndTime)
+            yield return null;
 
-            timer.Value--;
-        }
+        quotaRunning = false;
         quotaCoroutine = null;
+
         ResultCheck();
         Debug.Log("QuotaFinished");
     }
@@ -112,7 +150,8 @@ public class QuotaManager : NetworkBehaviour
 
     public void StopQuota()
     {
-        timer.Value = 1;
+        if (quotaRunning)
+            quotaEndTime = Time.time + 1f;
     }
     
     // DateTime CheckGlobalTime()
