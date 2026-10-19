@@ -1,8 +1,9 @@
+using FishNet;
+using FishNet.Object;
+using FishNet.Object.Synchronizing;
 using System.Collections;
 using System.Collections.Generic;
-using FishNet;
 using UnityEngine;
-using FishNet.Object;
 using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
@@ -35,17 +36,13 @@ public class PickUpObjects : NetworkBehaviour
                     case "PickedUp":
                         WorkProject();
                         break;
-                    case "Machine":
-                        InteractionWithMachines();
-                        break;
                     case "Button":
                         InteractionWithButtons();
                         break;
+                    case "Machine":
                     case "ItemExit":
-                        InteractionWithExit();
-                        break;
                     case "Furnace":
-                        InteractionWithFurnace();
+                        InteractionWithAcceptor();
                         break;
                 }
             }
@@ -87,87 +84,11 @@ public class PickUpObjects : NetworkBehaviour
         StartCoroutine(ClickCooldown());
     }
 
-    private void InteractionWithMachines()
-    {
-        var machine = hitRay.transform.GetComponent<Machine>();
-        if (machine.IsWorking)
-            return;
-        if (objectsPool.Count == 0)
-            return;
-        var obj = objectsPool.Peek();
-        MachineRPC(machine, obj);
-        objectsPool.Dequeue();
-        StartCoroutine(ClickCooldown());
-    }
-
-    [ServerRpc]
-    private void MachineRPC(Machine machine, GameObject item)
-    {
-        var itemInfo = item.GetComponent<ItemInfo>();
-        if (itemInfo == null || itemInfo.Info == null)
-            return;
-        if (machine.IsWorking)
-            return;
-
-        machine.InputItem(itemInfo.Info);
-        InstanceFinder.ServerManager.Despawn(item);
-    }
-
     private void InteractionWithButtons()
     {
         var button = hitRay.transform.GetComponent<PhysicalButton>();
         button.Click();
         StartCoroutine(ClickCooldown());
-    }
-
-    private void InteractionWithExit()
-    {
-        var itemExit = hitRay.transform.GetComponent<ItemExit>();
-        if (objectsPool.Count == 0)
-            return;
-        var obj = objectsPool.Peek();
-        ExitRPC(itemExit, obj);
-        objectsPool.Dequeue();
-        StartCoroutine(ClickCooldown());
-    }
-
-    /*
-     * TODO:
-     * Пары InteractionX+XRPC - сплошной бойлер и по-хорошему это дело нужно отрефакторить.
-     * Но т.к я не отвечал за ItemExit и Machine, то лезть не буду. Как минимум пока что, не хватало еще все сломать.
-     * Можно реализовать интерфейс IItemAcceptor с булефлагом CanAccept и методом AcceptItem, у каждого объекта-приемника уник. реализация
-     * Далее можно будет написать один метод, который выполняет логику интеракта для каждого приемника, ориентируясь на наличие интерфейса на объекте
-     */
-    private void InteractionWithFurnace()
-    {
-        var furnace = hitRay.transform.GetComponent<Furnace>();
-        if (objectsPool.Count == 0)
-            return;
-        var obj = objectsPool.Peek();
-        FurnaceRPC(furnace, obj);
-        objectsPool.Dequeue();
-        StartCoroutine(ClickCooldown());
-    }
-
-    [ServerRpc]
-    private void FurnaceRPC(Furnace furnace, GameObject item)
-    {
-        var itemInfo = item.GetComponent<ItemInfo>();
-        if (itemInfo == null || itemInfo.Info == null)
-            return;
-        furnace.AcceptItem(itemInfo, item);
-        InstanceFinder.ServerManager.Despawn(item);
-    }
-
-    [ServerRpc]
-    private void ExitRPC(ItemExit itemExit, GameObject item)
-    {
-        var itemInfo = item.GetComponent<ItemInfo>();
-        if (itemInfo == null || itemInfo.Info == null)
-            return;
-        
-        itemExit.AcceptItem(itemInfo.Info);
-        InstanceFinder.ServerManager.Despawn(item);
     }
 
     private IEnumerator ClickCooldown()
@@ -177,5 +98,36 @@ public class PickUpObjects : NetworkBehaviour
         yield return new WaitForSeconds(0.5f);
 
         _canClick = true;
+    }
+
+    private void InteractionWithAcceptor()
+    {
+        if (!hitRay.transform.TryGetComponent<IAcceptable>(out var acceptor))
+            return;
+        if (acceptor is not NetworkBehaviour acceptorBehaviour)
+            return;
+        if (objectsPool.Count == 0)
+            return;
+        var obj = objectsPool.Peek();
+        var itemInfo = obj.GetComponent<ItemInfo>();
+        if (itemInfo == null || !acceptor.CanAccept(itemInfo))
+            return;
+        AcceptorRPC(acceptorBehaviour, obj);
+        objectsPool.Dequeue();
+        StartCoroutine(ClickCooldown());
+    }
+
+    [ServerRpc]
+    private void AcceptorRPC(NetworkBehaviour acceptorBehaviour, GameObject item)
+    {
+        if (acceptorBehaviour is not IAcceptable acceptor)
+            return;
+        var itemInfo = item.GetComponent<ItemInfo>();
+        if (itemInfo == null || itemInfo.Info == null)
+            return;
+        if (!acceptor.CanAccept(itemInfo))
+            return;
+        acceptor.AcceptItem(itemInfo);
+        InstanceFinder.ServerManager.Despawn(item);
     }
 }

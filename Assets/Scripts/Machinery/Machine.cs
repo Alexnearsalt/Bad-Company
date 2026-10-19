@@ -1,10 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using FishNet;
 using FishNet.Object;
+using FishNet.Object.Synchronizing;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class Machine : NetworkBehaviour
+public class Machine : NetworkBehaviour, IAcceptable
 {
     [SerializeField] private List<ItemData> currentItems;
     [SerializeField] private int maxItems = 2;
@@ -14,23 +15,24 @@ public class Machine : NetworkBehaviour
 
     [SerializeField] private Transform outputPoint;
 
-    private bool _isWorking;
-    public bool IsWorking => _isWorking;
-    
+    public readonly SyncVar<bool> _isWorking = new();
+    public bool IsWorking => _isWorking.Value;
+    public bool CanAccept(ItemInfo item) => !_isWorking.Value;
+
     [Server]
-    public void InputItem(ItemData item)
+    public void AcceptItem(ItemInfo item)
     {
-        if(_isWorking)
+        if(_isWorking.Value)
             return;
         // Debug.Log(item.itemName);
-        currentItems.Add(item);
+        currentItems.Add(item.Info);
         if (currentItems.Count >= maxItems)
             StartWork();
     }
 
     private void StartWork()
     {
-        _isWorking = true;
+        _isWorking.Value = true;
         var resultItem = _recipeManger.CheckRecipe(currentItems);
         currentItems.Clear();
         
@@ -42,7 +44,7 @@ public class Machine : NetworkBehaviour
         yield return new WaitForSeconds(workTimer);
 
         OutputItem(resultItem);
-        _isWorking = false;
+        _isWorking.Value = false;
     }
     
     private void OutputItem(ItemData item)

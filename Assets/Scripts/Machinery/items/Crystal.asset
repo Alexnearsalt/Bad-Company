@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 74fd7dce39bfe8246b41f376c9233f64, type: 3}
-  m_Name: Glass
+  m_Name: Crystal
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: "\u0421\u0442\u0435\u043A\u043B\u043E"
+  itemName: "\u041A\u0440\u0438\u0441\u0442\u0430\u043B"
   prefab: {fileID: 424394412260585945, guid: a23c0242ba2cad64bb8a0186fd74542d, type: 3}
   price: 10
