@@ -30,10 +30,18 @@ public class SpawnManager : NetworkBehaviour
         if (args.ConnectionState == RemoteConnectionState.Started)
             SpawnPlayer(conn);
     }
-    
+
     private void SpawnPlayer(NetworkConnection conn)
     {
-        var pos = new Vector3(0, 0, 0);
+        var pos = new Vector3();
+        try
+        {
+            pos = FindAnyObjectByType<SpawnPoint>().transform.position;
+        }
+        catch (Exception e)
+        {
+            pos = new Vector3(0, 0, 0);
+        }
         NetworkObject nob = Instantiate(playerPrefab, pos, Quaternion.identity);
         InstanceFinder.ServerManager.Spawn(nob, conn);
     }

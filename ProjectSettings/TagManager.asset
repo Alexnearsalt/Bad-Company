@@ -11,6 +11,7 @@ TagManager:
   - Button
   - ItemExit
   - Furnace
+  - SpawnPoint
   layers:
   - Default
   - TransparentFX
