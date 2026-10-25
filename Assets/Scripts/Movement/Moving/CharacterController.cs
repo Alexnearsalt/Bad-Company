@@ -127,6 +127,15 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OnJump"",
+                    ""type"": ""Button"",
+                    ""id"": ""f9beb641-9ad7-40a3-8694-7ed740b061b1"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -217,6 +226,17 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""action"": ""OnDrop"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""70190a2a-9f59-46a4-9a8c-f5575c394f43"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnJump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -229,6 +249,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         m_KeyboarAmdMouse_Mouse = m_KeyboarAmdMouse.FindAction("Mouse", throwIfNotFound: true);
         m_KeyboarAmdMouse_PickUp = m_KeyboarAmdMouse.FindAction("PickUp", throwIfNotFound: true);
         m_KeyboarAmdMouse_OnDrop = m_KeyboarAmdMouse.FindAction("OnDrop", throwIfNotFound: true);
+        m_KeyboarAmdMouse_OnJump = m_KeyboarAmdMouse.FindAction("OnJump", throwIfNotFound: true);
     }
 
     ~@CharacterController()
@@ -313,6 +334,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
     private readonly InputAction m_KeyboarAmdMouse_Mouse;
     private readonly InputAction m_KeyboarAmdMouse_PickUp;
     private readonly InputAction m_KeyboarAmdMouse_OnDrop;
+    private readonly InputAction m_KeyboarAmdMouse_OnJump;
     /// <summary>
     /// Provides access to input actions defined in input action map "KeyboarAmdMouse".
     /// </summary>
@@ -340,6 +362,10 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "KeyboarAmdMouse/OnDrop".
         /// </summary>
         public InputAction @OnDrop => m_Wrapper.m_KeyboarAmdMouse_OnDrop;
+        /// <summary>
+        /// Provides access to the underlying input action "KeyboarAmdMouse/OnJump".
+        /// </summary>
+        public InputAction @OnJump => m_Wrapper.m_KeyboarAmdMouse_OnJump;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -378,6 +404,9 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
             @OnDrop.started += instance.OnOnDrop;
             @OnDrop.performed += instance.OnOnDrop;
             @OnDrop.canceled += instance.OnOnDrop;
+            @OnJump.started += instance.OnOnJump;
+            @OnJump.performed += instance.OnOnJump;
+            @OnJump.canceled += instance.OnOnJump;
         }
 
         /// <summary>
@@ -401,6 +430,9 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
             @OnDrop.started -= instance.OnOnDrop;
             @OnDrop.performed -= instance.OnOnDrop;
             @OnDrop.canceled -= instance.OnOnDrop;
+            @OnJump.started -= instance.OnOnJump;
+            @OnJump.performed -= instance.OnOnJump;
+            @OnJump.canceled -= instance.OnOnJump;
         }
 
         /// <summary>
@@ -469,5 +501,12 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOnDrop(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnJump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnJump(InputAction.CallbackContext context);
     }
 }

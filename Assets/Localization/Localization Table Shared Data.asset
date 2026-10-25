@@ -51,6 +51,18 @@ MonoBehaviour:
     m_Key: keyVideoPanel
     m_Metadata:
       m_Items: []
+  - m_Id: 18823533711360
+    m_Key: keyLogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21225045381120
+    m_Key: keyBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54507778756608
+    m_Key: keySave
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

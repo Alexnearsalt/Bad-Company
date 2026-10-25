@@ -21,6 +21,10 @@ public class GameplayGameInput
         
         controller.KeyboarAmdMouse.OnDrop.performed += OnDrop;
         controller.KeyboarAmdMouse.OnDrop.canceled += OnDrop;
+
+        controller.KeyboarAmdMouse.OnJump.performed += OnKeyboardJump;
+        controller.KeyboarAmdMouse.OnJump.canceled -= OnKeyboardJump;
+
     }
 
     private void OnMoving(InputAction.CallbackContext ctx)

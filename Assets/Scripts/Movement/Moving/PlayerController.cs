@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 public class PlayerController : NetworkBehaviour
 {
-    [SerializeField] private Rigidbody player; 
+    [SerializeField] private Rigidbody player;
     [SerializeField] private GameObject playerObject;
     [SerializeField] private GameObject headPlayer;
     [SerializeField] private CharacterManager characterManager;
@@ -38,8 +38,6 @@ public class PlayerController : NetworkBehaviour
     {
         // SteamClient.RunCallbacks();
         MouseRotate();
-        
-        
     }
 
     private void FixedUpdate()
@@ -48,6 +46,7 @@ public class PlayerController : NetworkBehaviour
         Move();
         Drop();
         PickUp();
+        Jump();
     }
 
     private void OnEnable()
@@ -76,7 +75,7 @@ public class PlayerController : NetworkBehaviour
     private void Move()
     {
         var direction = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
-        
+
         direction = transform.TransformDirection(direction);
 
         var velocity = player.linearVelocity;
@@ -85,6 +84,16 @@ public class PlayerController : NetworkBehaviour
 
         player.linearVelocity = velocity;
         //playerObject.transform.Translate(new Vector3(_moveDirection.x * playerSpeed, 0, _moveDirection.y * playerSpeed), Space.Self);
+    }
+
+    private void Jump()
+    {
+        if (IsJumpValue)
+        {
+            player.AddForce(new Vector3(0, _jumpForce, 0), ForceMode.VelocityChange);
+            IsJumpValue = false;
+           // player.linearVelocity = new Vector3(0, 1, 0) *  _jumpForce;
+        }
     }
 
     private void MouseRotate()
@@ -104,6 +113,7 @@ public class PlayerController : NetworkBehaviour
         if (IsPuckUpValue)
         {
             pickUpObjects.OnPickedUp();
+            IsPuckUpValue = false;
         }
     }
 
@@ -112,6 +122,7 @@ public class PlayerController : NetworkBehaviour
         if (IsDropValue)
         {
             pickUpObjects.Drop();
+            IsDropValue = false;
         }
     }
 

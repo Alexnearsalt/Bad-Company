@@ -8,19 +8,16 @@ using UnityEngine.Localization.Settings;
 public class LocalizationChange : MonoBehaviour
 {
     [SerializeField] private TMP_Dropdown dropdown;
-    public int Language { get; private set; }
+    public string Language { get; private set; }
     private Coroutine SetLanguages;
 
-    private void Awake()
-    {
-        Language = 0;
-    }
+
     
     public void ChangeLanguage()
     {
-        Language = dropdown.value;
-        SetLanguages = StartCoroutine(SetLanguage(Language));
-        
+        SetLanguages = StartCoroutine(SetLanguage(dropdown.value));
+        Language = LocalizationSettings.SelectedLocale.Identifier.Code;
+        Debug.Log(Language);
     }
 
     private IEnumerator SetLanguage(int localId)
