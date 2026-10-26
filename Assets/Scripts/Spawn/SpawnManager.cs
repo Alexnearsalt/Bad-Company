@@ -1,48 +1,85 @@
-using System;
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using FishNet;
 using FishNet.Connection;
-using UnityEngine;
+using FishNet.Managing;
+using FishNet.Managing.Scened;
 using FishNet.Object;
-using FishNet.Transporting;
-using UnityEngine.SceneManagement;
-using Random = UnityEngine.Random;
+using UnityEngine;
 
-public class SpawnManager : NetworkBehaviour
+public class SpawnManager : MonoBehaviour
 {
     [SerializeField] private NetworkObject playerPrefab;
-    [SerializeField] private SceneLoader sceneLoader;
 
-    public override void OnStartServer()
-    {
-        base.OnStartServer();
-        InstanceFinder.ServerManager.OnRemoteConnectionState += OnRemoteConnectionState;
-    }
+    private Transform[] spawnPoints;
+    private NetworkManager nm;
+    private readonly HashSet<NetworkConnection> spawned = new();
 
-    public override void OnStopServer()
+    private IEnumerator Start()
     {
-        if (InstanceFinder.ServerManager != null)
-            InstanceFinder.ServerManager.OnRemoteConnectionState -= OnRemoteConnectionState;
-        base.OnStopServer();
-    }
+        yield return new WaitUntil(() => InstanceFinder.NetworkManager != null);
+        nm = InstanceFinder.NetworkManager;
 
-    private void OnRemoteConnectionState(NetworkConnection conn, RemoteConnectionStateArgs args)
-    {
-        if (args.ConnectionState == RemoteConnectionState.Started)
-            SpawnPlayer(conn);
-    }
+        // на чистом клиенте спавнить нечего
+        if (!nm.IsServerStarted) yield break;
 
-    private void SpawnPlayer(NetworkConnection conn)
-    {
-        var pos = new Vector3();
-        try
+        // точки спавна берём из этой же сцены, вручную назначать не нужно
+        spawnPoints = FindObjectsByType<SpawnPoint>(FindObjectsSortMode.None)
+            .Where(p => p.gameObject.scene == gameObject.scene)
+            .OrderBy(p => p.name)
+            .Select(p => p.transform)
+            .ToArray();
+
+        nm.SceneManager.OnClientPresenceChangeEnd += OnPresenceChanged;
+
+        // те, кто уже в этой сцене
+        foreach (var conn in nm.ServerManager.Clients.Values)
         {
-            pos = FindAnyObjectByType<SpawnPoint>().transform.position;
+            if (conn.Scenes.Contains(gameObject.scene))
+                SpawnFor(conn);
         }
-        catch (Exception e)
+    }
+
+    private void OnDestroy()
+    {
+        if (nm != null)
+            nm.SceneManager.OnClientPresenceChangeEnd -= OnPresenceChanged;
+    }
+
+    private void OnPresenceChanged(ClientPresenceChangeEventArgs args)
+    {
+        if (!args.Added) return;
+        if (args.Scene != gameObject.scene) return;
+        SpawnFor(args.Connection);
+    }
+
+    private void SpawnFor(NetworkConnection conn)
+    {
+        if (!spawned.Add(conn)) return; // защита от дублей
+
+        Debug.Log($"[Spawn] conn={conn.ClientId} spawner={GetInstanceID()} " +
+             $"scene={gameObject.scene.name}/{gameObject.scene.handle}\n{System.Environment.StackTrace}");
+
+        Vector3 pos;
+        Quaternion rot;
+        if (spawnPoints.Length > 0)
         {
-            pos = new Vector3(0, 0, 0);
+            var point = spawnPoints[(spawned.Count - 1) % spawnPoints.Length];
+            pos = point.position;
+            rot = point.rotation;
         }
-        NetworkObject nob = Instantiate(playerPrefab, pos, Quaternion.identity);
-        InstanceFinder.ServerManager.Spawn(nob, conn);
+        else
+        {
+            Debug.LogWarning("[Spawn] В сцене нет ни одного SpawnPoint, спавним в позиции спавнера");
+            pos = transform.position;
+            rot = Quaternion.identity;
+        }
+
+        Debug.Log($"[Spawn] points={spawnPoints.Length}, pos={pos}");
+
+        var nob = Instantiate(playerPrefab, pos, rot);
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(nob.gameObject, gameObject.scene);
+        nm.ServerManager.Spawn(nob, conn);
     }
 }

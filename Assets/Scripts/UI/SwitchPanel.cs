@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using Zenject;
 using UnityEngine;
 
 public class SwitchPanel : MonoBehaviour
@@ -12,27 +12,28 @@ public class SwitchPanel : MonoBehaviour
     [SerializeField] private GameObject settingsPanelAudio;
     [SerializeField] private GameObject settingsPanelControl;
     [SerializeField] private GameObject settingsPanelInterface;
-    [SerializeField] private SceneLoader sceneLoader;
 
-    private void OnEnable()
-    {
-        sceneLoader.OnSceneLoad += OnPlaying;
-    }
+    [Inject] private SteamLobbyManager lobbyManager;
 
+    private void OnEnable() => lobbyManager.LobbyEntered += OnLobbyEntered;
     private void OnDisable()
     {
-        sceneLoader.OnSceneLoad -= OnPlaying;
+    if (lobbyManager != null)
+        lobbyManager.LobbyEntered -= OnLobbyEntered;
     }
 
-    private void OnPlaying()
+    public void OnLobbyEntered(Steamworks.Data.Lobby lobby)
     {
-        mainCanvas.SetActive(false);
+        mainMenuPanel.SetActive(false);
+        settingsPanel.SetActive(false);
+        connectionPanel.SetActive(true);
     }
+
 
     public void OpenMainMenu()
     {
         settingsPanel.SetActive(false);
-
+        
         mainMenuPanel.SetActive(true);
     }
 
@@ -46,47 +47,26 @@ public class SwitchPanel : MonoBehaviour
     public void OpenConnectionMenu()
     {
         mainMenuPanel.SetActive(false);
-
         connectionPanel.SetActive(true);
     }
 
-    public void OpenSettingsVideo()
+    public void CloseConnectionMenu()
     {
-        mainMenuPanel.SetActive(false);
-        settingsPanelAudio.SetActive(false);
-        settingsPanelControl.SetActive(false);
-        settingsPanelInterface.SetActive(false);
-
-        settingsPanelVideo.SetActive(true);
+        connectionPanel.SetActive(false);
+        mainMenuPanel.SetActive(true);
     }
 
-    public void OpenSettingsAudio()
+    public void OpenSettingsVideo() => ShowSettingsTab(settingsPanelVideo);
+    public void OpenSettingsAudio() => ShowSettingsTab(settingsPanelAudio);
+    public void OpenSettingsControl() => ShowSettingsTab(settingsPanelControl);
+    public void OpenSettingsInterface() => ShowSettingsTab(settingsPanelInterface);
+
+    private void ShowSettingsTab(GameObject tab)
     {
         mainMenuPanel.SetActive(false);
-        settingsPanelVideo.SetActive(false);
-        settingsPanelControl.SetActive(false);
-        settingsPanelInterface.SetActive(false);
-
-        settingsPanelAudio.SetActive(true);
-    }
-
-    public void OpenSettingsControl()
-    {
-        mainMenuPanel.SetActive(false);
-        settingsPanelVideo.SetActive(false);
-        settingsPanelAudio.SetActive(false);
-        settingsPanelInterface.SetActive(false);
-
-        settingsPanelControl.SetActive(true);
-    }
-
-    public void OpenSettingsInterface()
-    {
-        mainMenuPanel.SetActive(false);
-        settingsPanelVideo.SetActive(false);
-        settingsPanelAudio.SetActive(false);
-        settingsPanelControl.SetActive(true);
-
-        settingsPanelInterface.SetActive(true);
+        settingsPanelVideo.SetActive(tab == settingsPanelVideo);
+        settingsPanelAudio.SetActive(tab == settingsPanelAudio);
+        settingsPanelControl.SetActive(tab == settingsPanelControl);
+        settingsPanelInterface.SetActive(tab == settingsPanelInterface);
     }
 }
