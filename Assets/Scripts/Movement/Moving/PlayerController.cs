@@ -13,10 +13,12 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private float mouseSensitivity;
     [SerializeField] private float playerSpeed;
     [SerializeField] private PickUpObjects pickUpObjects;
+    
 
     //[SerializeField] private Animator animator;
+ 
     private Vector3 _moveDirection, _mouseDirection;
-    private bool IsJumpValue, IsPuckUpValue, IsDropValue;
+    private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenu;
 
     private float _jumpForce = 10f;
     private float _moveSpeed = 10f;
@@ -32,6 +34,9 @@ public class PlayerController : NetworkBehaviour
         {
             characterManager = FindObjectOfType<CharacterManager>();
         }
+       
+        sensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
+        Debug.Log($"MouseSensitivity: {sensitivity}");
     }
 
     private void Update()
@@ -56,6 +61,8 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardJump += OnJump;
         characterManager.PickUpKeyboard += OnPuckUp;
         characterManager.DropKeyboard += OnDrop;
+        characterManager.OpenMenuKeyboard += OnOpenMenu;
+        
     }
 
     private void OnDisable()
@@ -65,6 +72,7 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardJump -= OnJump;
         characterManager.PickUpKeyboard -= OnPuckUp;
         characterManager.DropKeyboard -= OnDrop;
+        characterManager.OpenMenuKeyboard -= OnOpenMenu;
     }
 
     private void OnDestroy()
@@ -126,9 +134,15 @@ public class PlayerController : NetworkBehaviour
         }
     }
 
+    private void OpenMenu()
+    {
+        //if (IsOpenMenu)
+    }
+
     private void OnMove(Vector2 delta) => _moveDirection = delta;
     private void OnMouseRotation(Vector2 delta) => _mouseDirection = delta;
     private void OnJump(bool value) => IsJumpValue = value;
     private void OnPuckUp(bool value) => IsPuckUpValue = value;
     private void OnDrop(bool value) => IsDropValue = value;
+    private void OnOpenMenu(bool value) => IsOpenMenu = value;
 }

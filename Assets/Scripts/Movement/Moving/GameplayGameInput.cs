@@ -9,6 +9,7 @@ public class GameplayGameInput
     public event Action<bool> KeyboardJump;
     public event Action<bool> PickUpKeyboard;
     public event Action<bool> DropKeyboard;
+    public event Action<bool> OpenMenuKeyboard;
 
     public GameplayGameInput(CharacterController controller)
     {
@@ -24,6 +25,9 @@ public class GameplayGameInput
 
         controller.KeyboarAmdMouse.OnJump.performed += OnKeyboardJump;
         controller.KeyboarAmdMouse.OnJump.canceled -= OnKeyboardJump;
+        
+        controller.KeyboarAmdMouse.OpenMenu.performed += OnOpenMenu;
+        controller.KeyboarAmdMouse.OpenMenu.canceled -= OnOpenMenu;
 
     }
 
@@ -50,5 +54,9 @@ public class GameplayGameInput
     private void OnDrop(InputAction.CallbackContext ctx)
     {
         DropKeyboard?.Invoke(ctx.ReadValueAsButton());
+    }   
+    private void OnOpenMenu(InputAction.CallbackContext ctx)
+    {
+        OpenMenuKeyboard?.Invoke(ctx.ReadValueAsButton());
     }
 }

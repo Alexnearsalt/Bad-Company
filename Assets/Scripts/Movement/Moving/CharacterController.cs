@@ -136,6 +136,15 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OpenMenu"",
+                    ""type"": ""Button"",
+                    ""id"": ""f37fe5dd-ba47-4af2-861a-aadcabe59408"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -237,6 +246,17 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""action"": ""OnJump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""40c4bf8e-47fc-419c-b920-f767a5471c01"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OpenMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -250,6 +270,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         m_KeyboarAmdMouse_PickUp = m_KeyboarAmdMouse.FindAction("PickUp", throwIfNotFound: true);
         m_KeyboarAmdMouse_OnDrop = m_KeyboarAmdMouse.FindAction("OnDrop", throwIfNotFound: true);
         m_KeyboarAmdMouse_OnJump = m_KeyboarAmdMouse.FindAction("OnJump", throwIfNotFound: true);
+        m_KeyboarAmdMouse_OpenMenu = m_KeyboarAmdMouse.FindAction("OpenMenu", throwIfNotFound: true);
     }
 
     ~@CharacterController()
@@ -335,6 +356,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
     private readonly InputAction m_KeyboarAmdMouse_PickUp;
     private readonly InputAction m_KeyboarAmdMouse_OnDrop;
     private readonly InputAction m_KeyboarAmdMouse_OnJump;
+    private readonly InputAction m_KeyboarAmdMouse_OpenMenu;
     /// <summary>
     /// Provides access to input actions defined in input action map "KeyboarAmdMouse".
     /// </summary>
@@ -366,6 +388,10 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "KeyboarAmdMouse/OnJump".
         /// </summary>
         public InputAction @OnJump => m_Wrapper.m_KeyboarAmdMouse_OnJump;
+        /// <summary>
+        /// Provides access to the underlying input action "KeyboarAmdMouse/OpenMenu".
+        /// </summary>
+        public InputAction @OpenMenu => m_Wrapper.m_KeyboarAmdMouse_OpenMenu;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -407,6 +433,9 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
             @OnJump.started += instance.OnOnJump;
             @OnJump.performed += instance.OnOnJump;
             @OnJump.canceled += instance.OnOnJump;
+            @OpenMenu.started += instance.OnOpenMenu;
+            @OpenMenu.performed += instance.OnOpenMenu;
+            @OpenMenu.canceled += instance.OnOpenMenu;
         }
 
         /// <summary>
@@ -433,6 +462,9 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
             @OnJump.started -= instance.OnOnJump;
             @OnJump.performed -= instance.OnOnJump;
             @OnJump.canceled -= instance.OnOnJump;
+            @OpenMenu.started -= instance.OnOpenMenu;
+            @OpenMenu.performed -= instance.OnOpenMenu;
+            @OpenMenu.canceled -= instance.OnOpenMenu;
         }
 
         /// <summary>
@@ -508,5 +540,12 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOnJump(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OpenMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOpenMenu(InputAction.CallbackContext context);
     }
 }
