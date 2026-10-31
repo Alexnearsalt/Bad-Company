@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English (en)
   m_GUID: e0521e6a5aa7e70409e3371ea8a51199
   m_SerializeEntries:
+  - m_GUID: 15a787fb17075ac4e87b6626dc30a2f5
+    m_Address: Recipe Table_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5a8ff74c4222075418d34cbc70cd83d2
     m_Address: Localization Table_en
     m_ReadOnly: 1

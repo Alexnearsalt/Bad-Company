@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Russian (ru)
   m_GUID: 04b56bdc41fd5944bb7180442d646d79
   m_SerializeEntries:
+  - m_GUID: 5871643d59ee70e47a2dc5bb125159ff
+    m_Address: Recipe Table_ru
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b6e9b0e5e3826f4489fb5b1b182beeba
     m_Address: Localization Table_ru
     m_ReadOnly: 1
