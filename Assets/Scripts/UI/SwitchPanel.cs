@@ -1,5 +1,4 @@
-﻿using Zenject;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SwitchPanel : MonoBehaviour
 {
@@ -13,7 +12,7 @@ public class SwitchPanel : MonoBehaviour
     [SerializeField] private GameObject settingsPanelControl;
     [SerializeField] private GameObject settingsPanelInterface;
 
-    [Inject] private SteamLobbyManager lobbyManager;
+    [SerializeField] private SteamLobbyManager lobbyManager;
 
     private void OnEnable() => lobbyManager.LobbyEntered += OnLobbyEntered;
     private void OnDisable()

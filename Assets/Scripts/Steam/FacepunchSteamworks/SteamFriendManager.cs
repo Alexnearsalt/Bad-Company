@@ -1,20 +1,18 @@
 ﻿using Steamworks;
 using Steamworks.Data;
-using System;
 using UnityEngine;
-using Zenject;
 
-public class SteamFriendManager : MonoBehaviour, IInitializable, IDisposable
+public class SteamFriendManager : MonoBehaviour
 {
-    [Inject] private SteamLobbyManager lobbyManager;
+    [SerializeField] private SteamLobbyManager lobbyManager;
 
-    public void Initialize()
+    public void OnEnable()
     {
         SteamFriends.OnGameLobbyJoinRequested += OnGameLobbyJoinRequested;
         SteamMatchmaking.OnLobbyInvite += OnLobbyInvite;
     }
 
-    public void Dispose()
+    public void OnDisable()
     {
         SteamFriends.OnGameLobbyJoinRequested -= OnGameLobbyJoinRequested;
         SteamMatchmaking.OnLobbyInvite -= OnLobbyInvite;

@@ -1,13 +1,12 @@
 ﻿using Steamworks;
 using Steamworks.Data;
 using UnityEngine;
-using Zenject;
 
 public class LobbyUI : MonoBehaviour
 {
     [SerializeField] private PlayerSlotUI[] slots;
 
-    [Inject] private SteamLobbyManager lobbyManager;
+    [SerializeField] private SteamLobbyManager lobbyManager;
 
     private void OnEnable()
     {

@@ -3,9 +3,8 @@ using Steamworks;
 using Steamworks.Data;
 using System;
 using UnityEngine;
-using Zenject;
 
-public class SteamLobbyManager : MonoBehaviour, IInitializable, IDisposable
+public class SteamLobbyManager : MonoBehaviour
 {
     [SerializeField] private int maxPlayers = 4;
     private Lobby? currentLobby;
@@ -15,7 +14,7 @@ public class SteamLobbyManager : MonoBehaviour, IInitializable, IDisposable
     public event Action<Friend> MemberJoined;
     public event Action<Friend> MemberLeft;
 
-    public void Initialize()
+    public void OnEnable()
     {
         SteamMatchmaking.OnLobbyCreated += OnLobbyCreated;
         SteamMatchmaking.OnLobbyEntered += OnLobbyEntered;
@@ -24,7 +23,7 @@ public class SteamLobbyManager : MonoBehaviour, IInitializable, IDisposable
         SteamMatchmaking.OnLobbyMemberDisconnected += OnLobbyMemberDisconnected;
     }
 
-    public void Dispose()
+    public void OnDisable()
     {
         SteamMatchmaking.OnLobbyCreated -= OnLobbyCreated;
         SteamMatchmaking.OnLobbyEntered -= OnLobbyEntered;
