@@ -1,7 +1,7 @@
 using Steamworks;
 using System;
 
-public class FishyConnectionManager : Steamworks.ConnectionManager
+public class FishyConnectionManager : ConnectionManager
 {
     public Action<IntPtr, int> ForwardMessage;
 
