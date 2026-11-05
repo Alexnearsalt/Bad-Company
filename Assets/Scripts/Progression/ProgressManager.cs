@@ -5,10 +5,10 @@ using UnityEngine;
 
 public class ProgressManager :NetworkBehaviour
 {
+    [SerializeField] private MoneyDisplayer _moneyDisplayer;
     public static ProgressManager Instance { get; private set; }
     public GameProgress Data { get; private set; }
     private ProgressSave _save;
-    
     
     private void Awake()
     {
@@ -29,7 +29,8 @@ public class ProgressManager :NetworkBehaviour
         //Подумать о реализации несеольких слотов, хз нужно или нет и как реализовать, но я подумаю
         _save = new ProgressSave("save.json");
         Data = _save.Load();
-        Debug.Log(Data.money);
+        // Debug.Log(Data.money);
+        _moneyDisplayer.DisplayText(Data.money);
     }
 
     public override void OnStopServer()
@@ -45,8 +46,8 @@ public class ProgressManager :NetworkBehaviour
             return;
 
         Data.money += amount;
-
         Save();
+        _moneyDisplayer.DisplayText(Data.money);
     }
 
     [Server]
