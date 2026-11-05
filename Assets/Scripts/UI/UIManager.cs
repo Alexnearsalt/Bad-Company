@@ -1,15 +1,33 @@
 using System;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using Scene = UnityEngine.SceneManagement.Scene;
 
 public class UIManager : MonoBehaviour
 {
-    public event Action<bool> OpenMenuUI;
-
+    [SerializeField] private LobbyActions lobbyActions;
+   
     private CharacterController _controller;
     private GameInput _gameInput;
+    public event Action<bool> OpenMenuUI;
+    private bool IsSwichScene;
 
-    private void Awake()
+    private void OnEnable()
     {
+        lobbyActions.SwitchScenes += SwitchScene;
+    }
+
+    private void OnDisable()
+    {
+        lobbyActions.SwitchScenes += SwitchScene;
+        
+    }
+
+    private void SwitchScene(bool value)
+    {
+        IsSwichScene = value;
+       // Debug.Log($"SwitchScene : {IsSwichScene}");
         _controller = new CharacterController();
         _controller.Enable();
         Initialize(_controller);
@@ -21,7 +39,7 @@ public class UIManager : MonoBehaviour
         _gameInput.OpenMenuUi += OnOpenMenu;
         controller.Enable();
     }
-    
+
     private void OnDestroy()
     {
         if (_gameInput != null)

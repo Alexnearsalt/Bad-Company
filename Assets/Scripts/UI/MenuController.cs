@@ -4,8 +4,8 @@ using UnityEngine;
 public class MenuController : MonoBehaviour
 {
     [SerializeField] private UIManager UiManager;
-    //[SerializeField] private GameObject settings;
     [SerializeField] private SwitchPanel panel;
+    
     private bool IsOpenMenuUI;
     
     private void OnEnable()
@@ -27,16 +27,10 @@ public class MenuController : MonoBehaviour
     {
        panel.CloseMenu();
     }
-
-    private void SwichSneses()
-    {
-        
-    }
-
+    
     private void OnOpenMenu(bool value)
     {
         if (!value) return; 
-
         IsOpenMenuUI = !IsOpenMenuUI; 
         if (IsOpenMenuUI)
             OpenMenu();

@@ -3,14 +3,6 @@
 public class SwitchPanel : MonoBehaviour
 {
     [Header("Панели меню")] [SerializeField]
-    private GameObject mainCanvas;
-
-    [SerializeField] private GameObject mainMenuPanel;
-    [SerializeField] private GameObject settingsPanel;
-    [SerializeField] private GameObject connectionPanel;
-
-
-    [Header("Панели меню")] [SerializeField]
     private GameObject menuCanvas;
 
     [SerializeField] private GameObject settingsMenuCanvas;
