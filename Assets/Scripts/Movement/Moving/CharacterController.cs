@@ -89,11 +89,11 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
     ""name"": ""CharacterController"",
     ""maps"": [
         {
-            ""name"": ""KeyboarAmdMouse"",
+            ""name"": ""GamepayKeyboard"",
             ""id"": ""e2a4e722-4d3a-43ef-83f1-9a4808fcb4d7"",
             ""actions"": [
                 {
-                    ""name"": ""Keyboar"",
+                    ""name"": ""Keyboard"",
                     ""type"": ""PassThrough"",
                     ""id"": ""ed575563-2017-4a87-be38-89592517b34d"",
                     ""expectedControlType"": ""Vector2"",
@@ -136,15 +136,6 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""OpenMenu"",
-                    ""type"": ""Button"",
-                    ""id"": ""f37fe5dd-ba47-4af2-861a-aadcabe59408"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -155,7 +146,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Keyboar"",
+                    ""action"": ""Keyboard"",
                     ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
@@ -166,7 +157,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Keyboar"",
+                    ""action"": ""Keyboard"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -177,7 +168,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Keyboar"",
+                    ""action"": ""Keyboard"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -188,7 +179,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Keyboar"",
+                    ""action"": ""Keyboard"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -199,7 +190,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Keyboar"",
+                    ""action"": ""Keyboard"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -246,15 +237,60 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""action"": ""OnJump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
-                },
+                }
+            ]
+        },
+        {
+            ""name"": ""UI"",
+            ""id"": ""c6e0267b-b21c-4cdc-9c78-12c929d01404"",
+            ""actions"": [
+                {
+                    ""name"": ""OpenMenu"",
+                    ""type"": ""Button"",
+                    ""id"": ""d75f72af-16a1-488b-a129-3d56a58ebe71"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                }
+            ],
+            ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""40c4bf8e-47fc-419c-b920-f767a5471c01"",
-                    ""path"": ""<Keyboard>/escape"",
-                    ""interactions"": """",
+                    ""id"": ""b4d1873e-dc4f-4921-999d-76539a15df42"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": ""Press(behavior=2)"",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""OpenMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""GameplayGamepad"",
+            ""id"": ""ecee5d51-edb4-41c2-b902-ea0012ba43de"",
+            ""actions"": [
+                {
+                    ""name"": ""New action"",
+                    ""type"": ""Button"",
+                    ""id"": ""c0828824-8acc-4a6c-be2d-f67bb365959f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""95c08f28-45d4-46c2-bfca-0f26cf80162d"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""New action"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -263,19 +299,26 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
     ],
     ""controlSchemes"": []
 }");
-        // KeyboarAmdMouse
-        m_KeyboarAmdMouse = asset.FindActionMap("KeyboarAmdMouse", throwIfNotFound: true);
-        m_KeyboarAmdMouse_Keyboar = m_KeyboarAmdMouse.FindAction("Keyboar", throwIfNotFound: true);
-        m_KeyboarAmdMouse_Mouse = m_KeyboarAmdMouse.FindAction("Mouse", throwIfNotFound: true);
-        m_KeyboarAmdMouse_PickUp = m_KeyboarAmdMouse.FindAction("PickUp", throwIfNotFound: true);
-        m_KeyboarAmdMouse_OnDrop = m_KeyboarAmdMouse.FindAction("OnDrop", throwIfNotFound: true);
-        m_KeyboarAmdMouse_OnJump = m_KeyboarAmdMouse.FindAction("OnJump", throwIfNotFound: true);
-        m_KeyboarAmdMouse_OpenMenu = m_KeyboarAmdMouse.FindAction("OpenMenu", throwIfNotFound: true);
+        // GamepayKeyboard
+        m_GamepayKeyboard = asset.FindActionMap("GamepayKeyboard", throwIfNotFound: true);
+        m_GamepayKeyboard_Keyboard = m_GamepayKeyboard.FindAction("Keyboard", throwIfNotFound: true);
+        m_GamepayKeyboard_Mouse = m_GamepayKeyboard.FindAction("Mouse", throwIfNotFound: true);
+        m_GamepayKeyboard_PickUp = m_GamepayKeyboard.FindAction("PickUp", throwIfNotFound: true);
+        m_GamepayKeyboard_OnDrop = m_GamepayKeyboard.FindAction("OnDrop", throwIfNotFound: true);
+        m_GamepayKeyboard_OnJump = m_GamepayKeyboard.FindAction("OnJump", throwIfNotFound: true);
+        // UI
+        m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
+        m_UI_OpenMenu = m_UI.FindAction("OpenMenu", throwIfNotFound: true);
+        // GameplayGamepad
+        m_GameplayGamepad = asset.FindActionMap("GameplayGamepad", throwIfNotFound: true);
+        m_GameplayGamepad_Newaction = m_GameplayGamepad.FindAction("New action", throwIfNotFound: true);
     }
 
     ~@CharacterController()
     {
-        UnityEngine.Debug.Assert(!m_KeyboarAmdMouse.enabled, "This will cause a leak and performance issues, CharacterController.KeyboarAmdMouse.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_GamepayKeyboard.enabled, "This will cause a leak and performance issues, CharacterController.GamepayKeyboard.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_UI.enabled, "This will cause a leak and performance issues, CharacterController.UI.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_GameplayGamepad.enabled, "This will cause a leak and performance issues, CharacterController.GameplayGamepad.Disable() has not been called.");
     }
 
     /// <summary>
@@ -348,54 +391,49 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         return asset.FindBinding(bindingMask, out action);
     }
 
-    // KeyboarAmdMouse
-    private readonly InputActionMap m_KeyboarAmdMouse;
-    private List<IKeyboarAmdMouseActions> m_KeyboarAmdMouseActionsCallbackInterfaces = new List<IKeyboarAmdMouseActions>();
-    private readonly InputAction m_KeyboarAmdMouse_Keyboar;
-    private readonly InputAction m_KeyboarAmdMouse_Mouse;
-    private readonly InputAction m_KeyboarAmdMouse_PickUp;
-    private readonly InputAction m_KeyboarAmdMouse_OnDrop;
-    private readonly InputAction m_KeyboarAmdMouse_OnJump;
-    private readonly InputAction m_KeyboarAmdMouse_OpenMenu;
+    // GamepayKeyboard
+    private readonly InputActionMap m_GamepayKeyboard;
+    private List<IGamepayKeyboardActions> m_GamepayKeyboardActionsCallbackInterfaces = new List<IGamepayKeyboardActions>();
+    private readonly InputAction m_GamepayKeyboard_Keyboard;
+    private readonly InputAction m_GamepayKeyboard_Mouse;
+    private readonly InputAction m_GamepayKeyboard_PickUp;
+    private readonly InputAction m_GamepayKeyboard_OnDrop;
+    private readonly InputAction m_GamepayKeyboard_OnJump;
     /// <summary>
-    /// Provides access to input actions defined in input action map "KeyboarAmdMouse".
+    /// Provides access to input actions defined in input action map "GamepayKeyboard".
     /// </summary>
-    public struct KeyboarAmdMouseActions
+    public struct GamepayKeyboardActions
     {
         private @CharacterController m_Wrapper;
 
         /// <summary>
         /// Construct a new instance of the input action map wrapper class.
         /// </summary>
-        public KeyboarAmdMouseActions(@CharacterController wrapper) { m_Wrapper = wrapper; }
+        public GamepayKeyboardActions(@CharacterController wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "KeyboarAmdMouse/Keyboar".
+        /// Provides access to the underlying input action "GamepayKeyboard/Keyboard".
         /// </summary>
-        public InputAction @Keyboar => m_Wrapper.m_KeyboarAmdMouse_Keyboar;
+        public InputAction @Keyboard => m_Wrapper.m_GamepayKeyboard_Keyboard;
         /// <summary>
-        /// Provides access to the underlying input action "KeyboarAmdMouse/Mouse".
+        /// Provides access to the underlying input action "GamepayKeyboard/Mouse".
         /// </summary>
-        public InputAction @Mouse => m_Wrapper.m_KeyboarAmdMouse_Mouse;
+        public InputAction @Mouse => m_Wrapper.m_GamepayKeyboard_Mouse;
         /// <summary>
-        /// Provides access to the underlying input action "KeyboarAmdMouse/PickUp".
+        /// Provides access to the underlying input action "GamepayKeyboard/PickUp".
         /// </summary>
-        public InputAction @PickUp => m_Wrapper.m_KeyboarAmdMouse_PickUp;
+        public InputAction @PickUp => m_Wrapper.m_GamepayKeyboard_PickUp;
         /// <summary>
-        /// Provides access to the underlying input action "KeyboarAmdMouse/OnDrop".
+        /// Provides access to the underlying input action "GamepayKeyboard/OnDrop".
         /// </summary>
-        public InputAction @OnDrop => m_Wrapper.m_KeyboarAmdMouse_OnDrop;
+        public InputAction @OnDrop => m_Wrapper.m_GamepayKeyboard_OnDrop;
         /// <summary>
-        /// Provides access to the underlying input action "KeyboarAmdMouse/OnJump".
+        /// Provides access to the underlying input action "GamepayKeyboard/OnJump".
         /// </summary>
-        public InputAction @OnJump => m_Wrapper.m_KeyboarAmdMouse_OnJump;
-        /// <summary>
-        /// Provides access to the underlying input action "KeyboarAmdMouse/OpenMenu".
-        /// </summary>
-        public InputAction @OpenMenu => m_Wrapper.m_KeyboarAmdMouse_OpenMenu;
+        public InputAction @OnJump => m_Wrapper.m_GamepayKeyboard_OnJump;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
-        public InputActionMap Get() { return m_Wrapper.m_KeyboarAmdMouse; }
+        public InputActionMap Get() { return m_Wrapper.m_GamepayKeyboard; }
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
         public void Enable() { Get().Enable(); }
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
@@ -403,9 +441,9 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
         public bool enabled => Get().enabled;
         /// <summary>
-        /// Implicitly converts an <see ref="KeyboarAmdMouseActions" /> to an <see ref="InputActionMap" /> instance.
+        /// Implicitly converts an <see ref="GamepayKeyboardActions" /> to an <see ref="InputActionMap" /> instance.
         /// </summary>
-        public static implicit operator InputActionMap(KeyboarAmdMouseActions set) { return set.Get(); }
+        public static implicit operator InputActionMap(GamepayKeyboardActions set) { return set.Get(); }
         /// <summary>
         /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
         /// </summary>
@@ -413,14 +451,14 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <remarks>
         /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
         /// </remarks>
-        /// <seealso cref="KeyboarAmdMouseActions" />
-        public void AddCallbacks(IKeyboarAmdMouseActions instance)
+        /// <seealso cref="GamepayKeyboardActions" />
+        public void AddCallbacks(IGamepayKeyboardActions instance)
         {
-            if (instance == null || m_Wrapper.m_KeyboarAmdMouseActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_KeyboarAmdMouseActionsCallbackInterfaces.Add(instance);
-            @Keyboar.started += instance.OnKeyboar;
-            @Keyboar.performed += instance.OnKeyboar;
-            @Keyboar.canceled += instance.OnKeyboar;
+            if (instance == null || m_Wrapper.m_GamepayKeyboardActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_GamepayKeyboardActionsCallbackInterfaces.Add(instance);
+            @Keyboard.started += instance.OnKeyboard;
+            @Keyboard.performed += instance.OnKeyboard;
+            @Keyboard.canceled += instance.OnKeyboard;
             @Mouse.started += instance.OnMouse;
             @Mouse.performed += instance.OnMouse;
             @Mouse.canceled += instance.OnMouse;
@@ -433,9 +471,6 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
             @OnJump.started += instance.OnOnJump;
             @OnJump.performed += instance.OnOnJump;
             @OnJump.canceled += instance.OnOnJump;
-            @OpenMenu.started += instance.OnOpenMenu;
-            @OpenMenu.performed += instance.OnOpenMenu;
-            @OpenMenu.canceled += instance.OnOpenMenu;
         }
 
         /// <summary>
@@ -444,12 +479,12 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <remarks>
         /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
         /// </remarks>
-        /// <seealso cref="KeyboarAmdMouseActions" />
-        private void UnregisterCallbacks(IKeyboarAmdMouseActions instance)
+        /// <seealso cref="GamepayKeyboardActions" />
+        private void UnregisterCallbacks(IGamepayKeyboardActions instance)
         {
-            @Keyboar.started -= instance.OnKeyboar;
-            @Keyboar.performed -= instance.OnKeyboar;
-            @Keyboar.canceled -= instance.OnKeyboar;
+            @Keyboard.started -= instance.OnKeyboard;
+            @Keyboard.performed -= instance.OnKeyboard;
+            @Keyboard.canceled -= instance.OnKeyboard;
             @Mouse.started -= instance.OnMouse;
             @Mouse.performed -= instance.OnMouse;
             @Mouse.canceled -= instance.OnMouse;
@@ -462,18 +497,15 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
             @OnJump.started -= instance.OnOnJump;
             @OnJump.performed -= instance.OnOnJump;
             @OnJump.canceled -= instance.OnOnJump;
-            @OpenMenu.started -= instance.OnOpenMenu;
-            @OpenMenu.performed -= instance.OnOpenMenu;
-            @OpenMenu.canceled -= instance.OnOpenMenu;
         }
 
         /// <summary>
-        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="KeyboarAmdMouseActions.UnregisterCallbacks(IKeyboarAmdMouseActions)" />.
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="GamepayKeyboardActions.UnregisterCallbacks(IGamepayKeyboardActions)" />.
         /// </summary>
-        /// <seealso cref="KeyboarAmdMouseActions.UnregisterCallbacks(IKeyboarAmdMouseActions)" />
-        public void RemoveCallbacks(IKeyboarAmdMouseActions instance)
+        /// <seealso cref="GamepayKeyboardActions.UnregisterCallbacks(IGamepayKeyboardActions)" />
+        public void RemoveCallbacks(IGamepayKeyboardActions instance)
         {
-            if (m_Wrapper.m_KeyboarAmdMouseActionsCallbackInterfaces.Remove(instance))
+            if (m_Wrapper.m_GamepayKeyboardActionsCallbackInterfaces.Remove(instance))
                 UnregisterCallbacks(instance);
         }
 
@@ -483,35 +515,227 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <remarks>
         /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
         /// </remarks>
-        /// <seealso cref="KeyboarAmdMouseActions.AddCallbacks(IKeyboarAmdMouseActions)" />
-        /// <seealso cref="KeyboarAmdMouseActions.RemoveCallbacks(IKeyboarAmdMouseActions)" />
-        /// <seealso cref="KeyboarAmdMouseActions.UnregisterCallbacks(IKeyboarAmdMouseActions)" />
-        public void SetCallbacks(IKeyboarAmdMouseActions instance)
+        /// <seealso cref="GamepayKeyboardActions.AddCallbacks(IGamepayKeyboardActions)" />
+        /// <seealso cref="GamepayKeyboardActions.RemoveCallbacks(IGamepayKeyboardActions)" />
+        /// <seealso cref="GamepayKeyboardActions.UnregisterCallbacks(IGamepayKeyboardActions)" />
+        public void SetCallbacks(IGamepayKeyboardActions instance)
         {
-            foreach (var item in m_Wrapper.m_KeyboarAmdMouseActionsCallbackInterfaces)
+            foreach (var item in m_Wrapper.m_GamepayKeyboardActionsCallbackInterfaces)
                 UnregisterCallbacks(item);
-            m_Wrapper.m_KeyboarAmdMouseActionsCallbackInterfaces.Clear();
+            m_Wrapper.m_GamepayKeyboardActionsCallbackInterfaces.Clear();
             AddCallbacks(instance);
         }
     }
     /// <summary>
-    /// Provides a new <see cref="KeyboarAmdMouseActions" /> instance referencing this action map.
+    /// Provides a new <see cref="GamepayKeyboardActions" /> instance referencing this action map.
     /// </summary>
-    public KeyboarAmdMouseActions @KeyboarAmdMouse => new KeyboarAmdMouseActions(this);
+    public GamepayKeyboardActions @GamepayKeyboard => new GamepayKeyboardActions(this);
+
+    // UI
+    private readonly InputActionMap m_UI;
+    private List<IUIActions> m_UIActionsCallbackInterfaces = new List<IUIActions>();
+    private readonly InputAction m_UI_OpenMenu;
     /// <summary>
-    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "KeyboarAmdMouse" which allows adding and removing callbacks.
+    /// Provides access to input actions defined in input action map "UI".
     /// </summary>
-    /// <seealso cref="KeyboarAmdMouseActions.AddCallbacks(IKeyboarAmdMouseActions)" />
-    /// <seealso cref="KeyboarAmdMouseActions.RemoveCallbacks(IKeyboarAmdMouseActions)" />
-    public interface IKeyboarAmdMouseActions
+    public struct UIActions
+    {
+        private @CharacterController m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public UIActions(@CharacterController wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "UI/OpenMenu".
+        /// </summary>
+        public InputAction @OpenMenu => m_Wrapper.m_UI_OpenMenu;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_UI; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="UIActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(UIActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="UIActions" />
+        public void AddCallbacks(IUIActions instance)
+        {
+            if (instance == null || m_Wrapper.m_UIActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_UIActionsCallbackInterfaces.Add(instance);
+            @OpenMenu.started += instance.OnOpenMenu;
+            @OpenMenu.performed += instance.OnOpenMenu;
+            @OpenMenu.canceled += instance.OnOpenMenu;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="UIActions" />
+        private void UnregisterCallbacks(IUIActions instance)
+        {
+            @OpenMenu.started -= instance.OnOpenMenu;
+            @OpenMenu.performed -= instance.OnOpenMenu;
+            @OpenMenu.canceled -= instance.OnOpenMenu;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="UIActions.UnregisterCallbacks(IUIActions)" />.
+        /// </summary>
+        /// <seealso cref="UIActions.UnregisterCallbacks(IUIActions)" />
+        public void RemoveCallbacks(IUIActions instance)
+        {
+            if (m_Wrapper.m_UIActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="UIActions.AddCallbacks(IUIActions)" />
+        /// <seealso cref="UIActions.RemoveCallbacks(IUIActions)" />
+        /// <seealso cref="UIActions.UnregisterCallbacks(IUIActions)" />
+        public void SetCallbacks(IUIActions instance)
+        {
+            foreach (var item in m_Wrapper.m_UIActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_UIActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="UIActions" /> instance referencing this action map.
+    /// </summary>
+    public UIActions @UI => new UIActions(this);
+
+    // GameplayGamepad
+    private readonly InputActionMap m_GameplayGamepad;
+    private List<IGameplayGamepadActions> m_GameplayGamepadActionsCallbackInterfaces = new List<IGameplayGamepadActions>();
+    private readonly InputAction m_GameplayGamepad_Newaction;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "GameplayGamepad".
+    /// </summary>
+    public struct GameplayGamepadActions
+    {
+        private @CharacterController m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public GameplayGamepadActions(@CharacterController wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "GameplayGamepad/Newaction".
+        /// </summary>
+        public InputAction @Newaction => m_Wrapper.m_GameplayGamepad_Newaction;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_GameplayGamepad; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="GameplayGamepadActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(GameplayGamepadActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="GameplayGamepadActions" />
+        public void AddCallbacks(IGameplayGamepadActions instance)
+        {
+            if (instance == null || m_Wrapper.m_GameplayGamepadActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_GameplayGamepadActionsCallbackInterfaces.Add(instance);
+            @Newaction.started += instance.OnNewaction;
+            @Newaction.performed += instance.OnNewaction;
+            @Newaction.canceled += instance.OnNewaction;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="GameplayGamepadActions" />
+        private void UnregisterCallbacks(IGameplayGamepadActions instance)
+        {
+            @Newaction.started -= instance.OnNewaction;
+            @Newaction.performed -= instance.OnNewaction;
+            @Newaction.canceled -= instance.OnNewaction;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="GameplayGamepadActions.UnregisterCallbacks(IGameplayGamepadActions)" />.
+        /// </summary>
+        /// <seealso cref="GameplayGamepadActions.UnregisterCallbacks(IGameplayGamepadActions)" />
+        public void RemoveCallbacks(IGameplayGamepadActions instance)
+        {
+            if (m_Wrapper.m_GameplayGamepadActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="GameplayGamepadActions.AddCallbacks(IGameplayGamepadActions)" />
+        /// <seealso cref="GameplayGamepadActions.RemoveCallbacks(IGameplayGamepadActions)" />
+        /// <seealso cref="GameplayGamepadActions.UnregisterCallbacks(IGameplayGamepadActions)" />
+        public void SetCallbacks(IGameplayGamepadActions instance)
+        {
+            foreach (var item in m_Wrapper.m_GameplayGamepadActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_GameplayGamepadActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="GameplayGamepadActions" /> instance referencing this action map.
+    /// </summary>
+    public GameplayGamepadActions @GameplayGamepad => new GameplayGamepadActions(this);
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "GamepayKeyboard" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="GamepayKeyboardActions.AddCallbacks(IGamepayKeyboardActions)" />
+    /// <seealso cref="GamepayKeyboardActions.RemoveCallbacks(IGamepayKeyboardActions)" />
+    public interface IGamepayKeyboardActions
     {
         /// <summary>
-        /// Method invoked when associated input action "Keyboar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Keyboard" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnKeyboar(InputAction.CallbackContext context);
+        void OnKeyboard(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Mouse" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
@@ -540,6 +764,14 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOnJump(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="UIActions.AddCallbacks(IUIActions)" />
+    /// <seealso cref="UIActions.RemoveCallbacks(IUIActions)" />
+    public interface IUIActions
+    {
         /// <summary>
         /// Method invoked when associated input action "OpenMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
@@ -547,5 +779,20 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOpenMenu(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "GameplayGamepad" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="GameplayGamepadActions.AddCallbacks(IGameplayGamepadActions)" />
+    /// <seealso cref="GameplayGamepadActions.RemoveCallbacks(IGameplayGamepadActions)" />
+    public interface IGameplayGamepadActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "New action" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNewaction(InputAction.CallbackContext context);
     }
 }

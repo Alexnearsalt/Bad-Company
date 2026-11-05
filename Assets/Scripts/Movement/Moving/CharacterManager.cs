@@ -13,7 +13,7 @@ public class CharacterManager : NetworkBehaviour
     
 
     private CharacterController _controller;
-    private GameplayGameInput _gameplayGameInput;
+    private GameInput _gameInput;
 
 
     private void Start()
@@ -25,13 +25,12 @@ public class CharacterManager : NetworkBehaviour
 
     private void Initialize(CharacterController controller)
     {
-        _gameplayGameInput = new GameplayGameInput(controller);
-        _gameplayGameInput.KeyboardMove += OnInitMovement;
-        _gameplayGameInput.MouseRotation += OnInitMouseRotate;
-        _gameplayGameInput.KeyboardJump += OnInitJump;
-        _gameplayGameInput.PickUpKeyboard += OnInitPickUp;
-        _gameplayGameInput.DropKeyboard += OnInitDrop;
-        _gameplayGameInput.OpenMenuKeyboard += OnOpenMenu;
+        _gameInput = new GameInput(controller);
+        _gameInput.KeyboardMove += OnInitMovement;
+        _gameInput.MouseRotation += OnInitMouseRotate;
+        _gameInput.KeyboardJump += OnInitJump;
+        _gameInput.PickUpKeyboard += OnInitPickUp;
+        _gameInput.DropKeyboard += OnInitDrop;
     }
 
     private void OnInitMovement(Vector2 delta)
@@ -58,8 +57,4 @@ public class CharacterManager : NetworkBehaviour
     {
         DropKeyboard?.Invoke(value);
     }    
-    private void OnOpenMenu(bool value)
-    {
-        OpenMenuKeyboard?.Invoke(value);
-    }
 }

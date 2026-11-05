@@ -3,11 +3,11 @@
     "name": "CharacterController",
     "maps": [
         {
-            "name": "KeyboarAmdMouse",
+            "name": "GamepayKeyboard",
             "id": "e2a4e722-4d3a-43ef-83f1-9a4808fcb4d7",
             "actions": [
                 {
-                    "name": "Keyboar",
+                    "name": "Keyboard",
                     "type": "PassThrough",
                     "id": "ed575563-2017-4a87-be38-89592517b34d",
                     "expectedControlType": "Vector2",
@@ -50,15 +50,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "OpenMenu",
-                    "type": "Button",
-                    "id": "f37fe5dd-ba47-4af2-861a-aadcabe59408",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -69,7 +60,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Keyboar",
+                    "action": "Keyboard",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -80,7 +71,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Keyboar",
+                    "action": "Keyboard",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -91,7 +82,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Keyboar",
+                    "action": "Keyboard",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -102,7 +93,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Keyboar",
+                    "action": "Keyboard",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -113,7 +104,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Keyboar",
+                    "action": "Keyboard",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -160,15 +151,60 @@
                     "action": "OnJump",
                     "isComposite": false,
                     "isPartOfComposite": false
-                },
+                }
+            ]
+        },
+        {
+            "name": "UI",
+            "id": "c6e0267b-b21c-4cdc-9c78-12c929d01404",
+            "actions": [
+                {
+                    "name": "OpenMenu",
+                    "type": "Button",
+                    "id": "d75f72af-16a1-488b-a129-3d56a58ebe71",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
                 {
                     "name": "",
-                    "id": "40c4bf8e-47fc-419c-b920-f767a5471c01",
-                    "path": "<Keyboard>/escape",
-                    "interactions": "",
+                    "id": "b4d1873e-dc4f-4921-999d-76539a15df42",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "Press(behavior=2)",
                     "processors": "",
                     "groups": "",
                     "action": "OpenMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "GameplayGamepad",
+            "id": "ecee5d51-edb4-41c2-b902-ea0012ba43de",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "c0828824-8acc-4a6c-be2d-f67bb365959f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "95c08f28-45d4-46c2-bfca-0f26cf80162d",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
