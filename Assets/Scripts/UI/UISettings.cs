@@ -5,15 +5,14 @@ using UnityEngine.UI;
 public class UISettings : MonoBehaviour
 {
     [SerializeField] private Slider MouseSens;
-    
+    public static float MouseSensitivity { get; private set; }
 
     public void SaveSettings()
     {
         try
         {
-            PlayerPrefs.SetFloat("MouseSensitivity", MouseSens.value);
-            PlayerPrefs.Save(); 
-            Debug.Log($"Save, MouseSensitivity: {PlayerPrefs.GetFloat("MouseSensitivity")}");
+            MouseSensitivity = MouseSens.value;
+            SettingManager.MouseSensitivity = MouseSens.value;
         }
         catch (Exception e)
         {

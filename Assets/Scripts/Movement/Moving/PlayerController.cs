@@ -13,18 +13,15 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private float mouseSensitivity;
     [SerializeField] private float playerSpeed;
     [SerializeField] private PickUpObjects pickUpObjects;
-
-
+    
     //[SerializeField] private Animator animator;
-
     private Vector3 _moveDirection, _mouseDirection;
     private bool IsJumpValue, IsPuckUpValue, IsDropValue;
-
     private float _jumpForce = 10f;
     private float _moveSpeed = 10f;
     private float maxAngleY = 45f;
     private float minAngleY = -25f;
-    private float sensitivity = 100;
+    private float sensitivity = 100f;
     private float currenRotationAngleY;
     private float currenRotationAngleX;
 
@@ -34,9 +31,7 @@ public class PlayerController : NetworkBehaviour
         {
             characterManager = FindObjectOfType<CharacterManager>();
         }
-
-        sensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
-       //Debug.Log($"MouseSensitivity: {sensitivity}");
+        
     }
 
     private void Update()
@@ -100,10 +95,9 @@ public class PlayerController : NetworkBehaviour
 
     private void MouseRotate()
     {
-        var mouseXInput = -_mouseDirection.y * sensitivity;
-        var mouseYInput = _mouseDirection.x * sensitivity;
-        currenRotationAngleY += mouseXInput * mouseSensitivity;
-        currenRotationAngleX += mouseYInput * mouseSensitivity;
+        currenRotationAngleY += -_mouseDirection.y * SettingManager.MouseSensitivity;
+        currenRotationAngleX += _mouseDirection.x * SettingManager.MouseSensitivity;
+       
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
         player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
         headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
