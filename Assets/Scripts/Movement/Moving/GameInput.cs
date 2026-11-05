@@ -2,32 +2,33 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class GameplayGameInput
+public class GameInput
 {
     public event Action<Vector2> KeyboardMove;
     public event Action<Vector2> MouseRotation;
     public event Action<bool> KeyboardJump;
     public event Action<bool> PickUpKeyboard;
     public event Action<bool> DropKeyboard;
-    public event Action<bool> OpenMenuKeyboard;
+    
+    public event Action<bool> OpenMenuUi;
 
-    public GameplayGameInput(CharacterController controller)
+    public GameInput(CharacterController controller)
     {
-        controller.KeyboarAmdMouse.Keyboar.performed += OnMoving;
-        controller.KeyboarAmdMouse.Mouse.performed += OnMouseRotation;
+        controller.GamepayKeyboard.Keyboard.performed += OnMoving;
+        controller.GamepayKeyboard.Mouse.performed += OnMouseRotation;
         
         // для ивентов с типом bool нужна отписка
-        controller.KeyboarAmdMouse.PickUp.performed += OnPickUp;
-        controller.KeyboarAmdMouse.PickUp.canceled += OnPickUp;
+        controller.GamepayKeyboard.PickUp.performed += OnPickUp;
+        controller.GamepayKeyboard.PickUp.canceled += OnPickUp;
         
-        controller.KeyboarAmdMouse.OnDrop.performed += OnDrop;
-        controller.KeyboarAmdMouse.OnDrop.canceled += OnDrop;
+        controller.GamepayKeyboard.OnDrop.performed += OnDrop;
+        controller.GamepayKeyboard.OnDrop.canceled += OnDrop;
 
-        controller.KeyboarAmdMouse.OnJump.performed += OnKeyboardJump;
-        controller.KeyboarAmdMouse.OnJump.canceled -= OnKeyboardJump;
+        controller.GamepayKeyboard.OnJump.performed += OnKeyboardJump;
+        controller.GamepayKeyboard.OnJump.canceled -= OnKeyboardJump;
         
-        controller.KeyboarAmdMouse.OpenMenu.performed += OnOpenMenu;
-        controller.KeyboarAmdMouse.OpenMenu.canceled -= OnOpenMenu;
+        controller.UI.OpenMenu.performed += OnOpenMenu;
+        controller.UI.OpenMenu.canceled -= OnOpenMenu;
 
     }
 
@@ -57,6 +58,6 @@ public class GameplayGameInput
     }   
     private void OnOpenMenu(InputAction.CallbackContext ctx)
     {
-        OpenMenuKeyboard?.Invoke(ctx.ReadValueAsButton());
+        OpenMenuUi?.Invoke(ctx.ReadValueAsButton());
     }
 }

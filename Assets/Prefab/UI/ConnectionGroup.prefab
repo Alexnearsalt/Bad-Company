@@ -420,6 +420,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 528604585444180176}
+  - component: {fileID: -2589651308835921390}
   m_Layer: 0
   m_Name: ConnectionGroup
   m_TagString: Untagged
@@ -452,6 +453,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &-2589651308835921390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3143552942603149961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81be84431f0b4b6fbdad0b5e11b3c122, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndestructibleObject
 --- !u!1 &3258557095634683498
 GameObject:
   m_ObjectHideFlags: 0

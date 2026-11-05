@@ -18,7 +18,7 @@ public class PlayerController : NetworkBehaviour
     //[SerializeField] private Animator animator;
  
     private Vector3 _moveDirection, _mouseDirection;
-    private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenu;
+    private bool IsJumpValue, IsPuckUpValue, IsDropValue;
 
     private float _jumpForce = 10f;
     private float _moveSpeed = 10f;
@@ -51,7 +51,7 @@ public class PlayerController : NetworkBehaviour
         Move();
         Drop();
         PickUp();
-        Jump();
+       // Jump();
     }
 
     private void OnEnable()
@@ -61,7 +61,6 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardJump += OnJump;
         characterManager.PickUpKeyboard += OnPuckUp;
         characterManager.DropKeyboard += OnDrop;
-        characterManager.OpenMenuKeyboard += OnOpenMenu;
         
     }
 
@@ -72,7 +71,7 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardJump -= OnJump;
         characterManager.PickUpKeyboard -= OnPuckUp;
         characterManager.DropKeyboard -= OnDrop;
-        characterManager.OpenMenuKeyboard -= OnOpenMenu;
+        
     }
 
     private void OnDestroy()
@@ -96,12 +95,11 @@ public class PlayerController : NetworkBehaviour
 
     private void Jump()
     {
-        if (IsJumpValue)
-        {
+
             player.AddForce(new Vector3(0, _jumpForce, 0), ForceMode.VelocityChange);
             IsJumpValue = false;
            // player.linearVelocity = new Vector3(0, 1, 0) *  _jumpForce;
-        }
+        
     }
 
     private void MouseRotate()
@@ -134,15 +132,21 @@ public class PlayerController : NetworkBehaviour
         }
     }
 
-    private void OpenMenu()
-    {
-        //if (IsOpenMenu)
-    }
+
 
     private void OnMove(Vector2 delta) => _moveDirection = delta;
     private void OnMouseRotation(Vector2 delta) => _mouseDirection = delta;
-    private void OnJump(bool value) => IsJumpValue = value;
+
+    private void OnJump(bool value)
+    {
+        IsJumpValue = value;
+        if (IsJumpValue)
+        {
+            Jump();
+        }
+    }
+    
     private void OnPuckUp(bool value) => IsPuckUpValue = value;
     private void OnDrop(bool value) => IsDropValue = value;
-    private void OnOpenMenu(bool value) => IsOpenMenu = value;
+
 }
