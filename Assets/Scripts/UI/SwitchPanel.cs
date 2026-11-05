@@ -26,16 +26,7 @@ public class SwitchPanel : MonoBehaviour
             lobbyManager.LobbyEntered -= OnLobbyEntered;
     }
 
-    public void OnLobbyEntered(Steamworks.Data.Lobby lobby)
-    {
-        //mainMenuPanel.SetActive(false);
-        //settingsPanel.SetActive(false);
-        // connectionPanel.SetActive(true);
-
-        //connectionMenuCanvas.SetActive(false);
-        //settingsMenuCanvas.SetActive(false);
-        //MenuCanvas.SetActive(true);
-    }
+    public void OnLobbyEntered(Steamworks.Data.Lobby lobby) => OpenConnectionMenu();
 
     public void CloseMenu() => CloseMenu(menuCanvas);
     public void OpenMainMenu() => ShowOnly(menuCanvas);
