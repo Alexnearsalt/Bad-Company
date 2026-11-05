@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,7 +20,7 @@ public class UIManager : MonoBehaviour
 
     private void OnDisable()
     {
-        lobbyActions.SwitchScenes += SwitchScene;
+        lobbyActions.SwitchScenes -= SwitchScene;
         
     }
 
