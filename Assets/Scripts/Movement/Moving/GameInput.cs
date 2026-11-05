@@ -9,7 +9,6 @@ public class GameInput
     public event Action<bool> KeyboardJump;
     public event Action<bool> PickUpKeyboard;
     public event Action<bool> DropKeyboard;
-    
     public event Action<bool> OpenMenuUi;
 
     public GameInput(CharacterController controller)
@@ -29,7 +28,6 @@ public class GameInput
         
         controller.UI.OpenMenu.performed += OnOpenMenu;
         controller.UI.OpenMenu.canceled -= OnOpenMenu;
-
     }
 
     private void OnMoving(InputAction.CallbackContext ctx)
