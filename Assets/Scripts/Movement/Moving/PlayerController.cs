@@ -100,8 +100,8 @@ public class PlayerController : NetworkBehaviour
 
     private void MouseRotate()
     {
-        var mouseXInput = -_mouseDirection.y * sensitivity * Time.deltaTime;
-        var mouseYInput = _mouseDirection.x * sensitivity * Time.deltaTime;
+        var mouseXInput = -_mouseDirection.y * sensitivity;
+        var mouseYInput = _mouseDirection.x * sensitivity;
         currenRotationAngleY += mouseXInput * mouseSensitivity;
         currenRotationAngleX += mouseYInput * mouseSensitivity;
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
