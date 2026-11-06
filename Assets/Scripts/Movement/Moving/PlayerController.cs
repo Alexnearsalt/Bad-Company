@@ -131,7 +131,7 @@ public class PlayerController : NetworkBehaviour
         IsJumpValue = value;
         if (IsJumpValue)
         {
-            Jump();
+            //Jump();
         }
     }
 
