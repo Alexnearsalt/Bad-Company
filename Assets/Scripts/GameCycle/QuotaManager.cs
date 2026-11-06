@@ -136,6 +136,7 @@ public class QuotaManager : NetworkBehaviour
         Debug.Log("QuotaFinished");
     }
 
+    [ServerRpc(RequireOwnership = false)]
     private void ResultCheck()
     {
         _quotaUI.StopTimer();
@@ -147,7 +148,7 @@ public class QuotaManager : NetworkBehaviour
             // Debug.Log("Ass");
             loseCanvas.SetActive(true);
     }
-
+    [ServerRpc(RequireOwnership = false)]
     public void StopQuota()
     {
         if (quotaRunning)
