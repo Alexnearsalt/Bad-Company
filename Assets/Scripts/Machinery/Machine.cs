@@ -58,6 +58,6 @@ public class Machine : NetworkBehaviour, IAcceptable
         ServerManager.Spawn(itemPref);
         var itemInfo = itemPref.GetComponent<ItemInfo>();
         itemInfo.Set();
-        Debug.Log(item.itemName);
+        Debug.Log(item.itemLocName.GetLocalizedString());
     }
 }

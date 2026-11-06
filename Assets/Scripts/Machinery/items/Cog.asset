@@ -12,6 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74fd7dce39bfe8246b41f376c9233f64, type: 3}
   m_Name: Cog
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: "\u0428\u0435\u0441\u0442\u0435\u0440\u043D\u044F"
+  itemID: cog
+  itemLocName:
+    m_TableReference:
+      m_TableCollectionName: GUID:d3d8ce43b4877484fb33963d1b4ee336
+    m_TableEntryReference:
+      m_KeyId: 87952084992
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   prefab: {fileID: 424394412260585945, guid: ac667e0c0b79e8944ad65d0076012305, type: 3}
   price: 100
+  references:
+    version: 2
+    RefIds: []

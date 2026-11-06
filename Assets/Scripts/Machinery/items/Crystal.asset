@@ -12,6 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74fd7dce39bfe8246b41f376c9233f64, type: 3}
   m_Name: Crystal
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: "\u041A\u0440\u0438\u0441\u0442\u0430\u043B"
+  itemID: crystal
+  itemLocName:
+    m_TableReference:
+      m_TableCollectionName: GUID:d3d8ce43b4877484fb33963d1b4ee336
+    m_TableEntryReference:
+      m_KeyId: 82818256896
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   prefab: {fileID: 424394412260585945, guid: a23c0242ba2cad64bb8a0186fd74542d, type: 3}
   price: 10
+  references:
+    version: 2
+    RefIds: []

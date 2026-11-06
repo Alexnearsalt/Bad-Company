@@ -12,6 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74fd7dce39bfe8246b41f376c9233f64, type: 3}
   m_Name: Fuel
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: Fuel
+  itemID: fuel
+  itemLocName:
+    m_TableReference:
+      m_TableCollectionName: GUID:d3d8ce43b4877484fb33963d1b4ee336
+    m_TableEntryReference:
+      m_KeyId: 91110395904
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   prefab: {fileID: 1989959148035336389, guid: c17e7587b4b9b1347be34142b354f85b, type: 3}
   price: 10
+  references:
+    version: 2
+    RefIds: []

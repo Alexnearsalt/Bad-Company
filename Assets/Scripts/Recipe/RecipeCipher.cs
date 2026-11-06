@@ -158,7 +158,7 @@ public class RecipeCipher : NetworkBehaviour
         foreach (var dictItem in itemPict)
         {
             var itemData = dictItem.Key;
-            var text = $"{itemData.itemName} = <sprite index={itemPict[itemData]}>";
+            var text = $"{itemData.itemLocName.GetLocalizedString()} = <sprite index={itemPict[itemData]}>";
             itemsText.Add(text);
         }
     }
