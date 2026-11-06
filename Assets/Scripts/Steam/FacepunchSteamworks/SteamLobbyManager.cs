@@ -13,6 +13,7 @@ public class SteamLobbyManager : MonoBehaviour
     public event Action<Lobby> LobbyEntered;
     public event Action<Friend> MemberJoined;
     public event Action<Friend> MemberLeft;
+    
 
     public void OnEnable()
     {
@@ -104,6 +105,7 @@ public class SteamLobbyManager : MonoBehaviour
         if (lobby.Owner.Id == SteamClient.SteamId)
             return;
         InstanceFinder.ClientManager.StartConnection(lobby.Owner.Id.ToString());
+        
     }
 
     private void OnLobbyMemberJoined(Lobby lobby, Friend friend)

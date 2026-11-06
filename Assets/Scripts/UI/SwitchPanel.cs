@@ -18,15 +18,24 @@ public class SwitchPanel : MonoBehaviour
 
     [SerializeField] private SteamLobbyManager lobbyManager;
 
-    private void OnEnable() => lobbyManager.LobbyEntered += OnLobbyEntered;
+    private void OnEnable()
+    {
+        lobbyManager.LobbyEntered += OnLobbyEntered;
+    }
+
 
     private void OnDisable()
     {
         if (lobbyManager != null)
             lobbyManager.LobbyEntered -= OnLobbyEntered;
     }
+    
 
-    public void OnLobbyEntered(Steamworks.Data.Lobby lobby) => OpenConnectionMenu();
+    public void OnLobbyEntered(Steamworks.Data.Lobby lobby)
+    {
+        OpenConnectionMenu();
+    }
+
 
     public void CloseMenu() => CloseMenu(menuCanvas);
     public void OpenMainMenu() => ShowOnly(menuCanvas);

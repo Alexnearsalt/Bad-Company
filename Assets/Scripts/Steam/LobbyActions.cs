@@ -8,6 +8,7 @@ public class LobbyActions : MonoBehaviour
 {
     [SerializeField] private SteamLobbyManager lobbyManager;
     public event Action<bool> SwitchScenes;
+    public event Action<bool> SceneLoaded; 
     public void CreateLobby() => lobbyManager.CreateLobby();
     public void LeaveLobby() => lobbyManager.LeaveLobby();
 
@@ -18,7 +19,6 @@ public class LobbyActions : MonoBehaviour
             Debug.LogWarning("Лобби не создано");
             return;
         }
-
         SteamFriends.OpenGameInviteOverlay(lobbyManager.CurrentLobby.Value.Id);
     }
 

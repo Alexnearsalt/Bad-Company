@@ -7,7 +7,7 @@ using Scene = UnityEngine.SceneManagement.Scene;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private LobbyActions lobbyActions;
-   
+    [SerializeField] private SwitchPanel SwitchPanel;
     private CharacterController _controller;
     private GameInput _gameInput;
     public event Action<bool> OpenMenuUI;
@@ -16,17 +16,25 @@ public class UIManager : MonoBehaviour
     private void OnEnable()
     {
         lobbyActions.SwitchScenes += SwitchScene;
+        lobbyActions.SceneLoaded += Sceneload;
     }
+
 
     private void OnDisable()
     {
         lobbyActions.SwitchScenes -= SwitchScene;
+        lobbyActions.SceneLoaded -= Sceneload;
+    }
+
+    private void Sceneload(bool obj)
+    {
+       if (obj) SwitchPanel.CloseMenu();
     }
 
     private void SwitchScene(bool value)
     {
         IsSwichScene = value;
-       // Debug.Log($"SwitchScene : {IsSwichScene}");
+        // Debug.Log($"SwitchScene : {IsSwichScene}");
         _controller = new CharacterController();
         _controller.Enable();
         Initialize(_controller);
