@@ -22,10 +22,11 @@ MonoBehaviour:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5a8ff74c4222075418d34cbc70cd83d2
-    m_Address: Localization Table_en
+    m_Address: Menu Table_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: ac7f1c2419eb31b4f843187ecb777589, type: 2}
