@@ -1,17 +1,23 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UISettings : MonoBehaviour
 {
     [SerializeField] private Slider MouseSens;
-    public static float MouseSensitivity { get; private set; }
+    [SerializeField] private TMP_Dropdown LocalizationLanguge;
 
     public void SaveSettings()
     {
         try
         {
-            MouseSensitivity = MouseSens.value;
+            var index = LocalizationLanguge.value;
+
+            var selectedText = LocalizationLanguge.options[index].text;
+            
+            SettingManager.Language = selectedText;
+
             SettingManager.MouseSensitivity = MouseSens.value;
         }
         catch (Exception e)

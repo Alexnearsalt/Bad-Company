@@ -254,7 +254,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3084247745442865553}
-  - component: {fileID: 6258932134010843412}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -281,19 +280,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &6258932134010843412
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 843274933395955131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84d0e3a3413e2cc4d8cadce3cef6d6db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LocalizationChange
-  dropdown: {fileID: 2007415622122606585}
 --- !u!1 &2491013031985562918
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,7 +364,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5076800484781628139}
-  - component: {fileID: 8802479086257154947}
   m_Layer: 0
   m_Name: InterfacePanel
   m_TagString: Untagged
@@ -408,18 +393,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -131.37721}
   m_SizeDelta: {x: 1366, y: 504.2456}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8802479086257154947
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3311918289235917068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81be84431f0b4b6fbdad0b5e11b3c122, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IndestructibleObject
 --- !u!1 &4112428667260205980
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,7 +21,6 @@ public class UIManager : MonoBehaviour
     private void OnDisable()
     {
         lobbyActions.SwitchScenes -= SwitchScene;
-        
     }
 
     private void SwitchScene(bool value)
