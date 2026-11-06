@@ -17,7 +17,27 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 9ec43143383cd1e49b868cf463899594, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 13523111936
+    m_Localized: Take {0} and {1}. Place them into {2}, to get {3}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2128082825269248
+    m_Localized: Take {0}, {1} and {2}. Place them into {3}, to get {4}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2128374249705472
+    m_Localized: Take {0}, {1}, {2} and {3}. Place them into {4}, to get {5}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2128585961394176
+    m_Localized: '{0} = {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2160828566097920
+    m_Localized: Take {0} and plase it in {1}, to get {2}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

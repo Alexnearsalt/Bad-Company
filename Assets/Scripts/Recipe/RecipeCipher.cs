@@ -16,20 +16,22 @@ public class RecipeCipher : NetworkBehaviour
     private List<int> indexes;
     private int imagesCount = 16;//Количество спрайтов в EmojiOne
     private readonly SyncVar<bool> cipherReady = new();
+    
+    private readonly SyncList<int> syncItemIndexes = new();
+    private readonly SyncList<int> syncMachineIndexes = new();
 
-    [SerializeField] private List<string> recipesText = new List<string>();
     [SerializeField] private List<string> itemsText = new List<string>();
     [SerializeField] private List<string> machineText = new List<string>();
-    private readonly SyncList<string> syncRecipesText = new();
     private readonly SyncList<string> syncItemsText = new();
     private readonly SyncList<string> syncMachineText = new();
-    public List<string> RecipesText => recipesText;
     public List<string> ItemsText => itemsText;
     public List<string> MachineText => machineText;
 
-    public event Action<List<string>> RecipesCiphered;
+    public event Action RecipesCiphered;
     public event Action<List<string>> ItemsCiphered;
     public event Action<List<string>> MachinesCiphered;
+    
+    public List<RecipeManger> RecipeManagers => _recipeMangers;
 
     public override void OnStartServer()
     {
@@ -38,6 +40,7 @@ public class RecipeCipher : NetworkBehaviour
         BuildDicts();
         Cipher();
     }
+    
     private void OnEnable()
     {
         cipherReady.OnChange += OnCipherReady;
@@ -52,8 +55,11 @@ public class RecipeCipher : NetworkBehaviour
     {
         if (!next)
             return;
+        
+        if (!asServer)
+            BuildClientDicts();
 
-        RecipesCiphered?.Invoke(syncRecipesText.ToList());
+        RecipesCiphered?.Invoke();
         ItemsCiphered?.Invoke(syncItemsText.ToList());
         MachinesCiphered?.Invoke(syncMachineText.ToList());
     }
@@ -81,7 +87,29 @@ public class RecipeCipher : NetworkBehaviour
             indexes.Add(i);
         }
     }
+    
+    public int GetItemSpriteIndex(ItemData item)
+    {
+        return itemPict[item];
+    }
 
+    public int GetMachineSpriteIndex(RecipeManger machine)
+    {
+        return machinePict[machine];
+    }
+    
+    private void BuildClientDicts()
+    {
+        itemPict = new Dictionary<ItemData, int>();
+        machinePict = new Dictionary<RecipeManger, int>();
+
+        for (var i = 0; i < items.Count; i++)
+            itemPict.Add(items[i], syncItemIndexes[i]);
+
+        for (var i = 0; i < _recipeMangers.Count; i++)
+            machinePict.Add(_recipeMangers[i], syncMachineIndexes[i]);
+    }
+    
     private void Cipher()
     {
         ResetIndexes();
@@ -99,87 +127,34 @@ public class RecipeCipher : NetworkBehaviour
             indexes.RemoveAt(index);
         }
         Debug.Log("ciphered");
-        FormRecipeText();
+
+        syncItemIndexes.Clear();
+        syncMachineIndexes.Clear();
+
+        foreach (var item in items)
+            syncItemIndexes.Add(itemPict[item]);
+
+        foreach (var machine in _recipeMangers)
+            syncMachineIndexes.Add(machinePict[machine]);
+        
         FormItemsText();
         FormMachineText();
-
-        syncRecipesText.Clear();
+        
         syncItemsText.Clear();
         syncMachineText.Clear();
-
-        foreach (var text in recipesText)
-            syncRecipesText.Add(text);
 
         foreach (var text in itemsText)
             syncItemsText.Add(text);
 
         foreach (var text in machineText)
             syncMachineText.Add(text);
-
+        
         cipherReady.Value = true;
-    }
-
-    private void FormRecipeText()
-    {
-        foreach (var recipeManger in _recipeMangers)
-        {
-            foreach (var recipe in recipeManger.Recipes)
-            {
-                switch (recipe.itemsCount)
-                {
-                    case 2:
-                    {
-                        var firstItem = recipe.neededItems[0];
-                        var secondItem = recipe.neededItems[1];
-                        var machine = recipeManger;
-                        var result = recipe.resultItem;
-                        var text = $"Возьми <sprite index={itemPict[firstItem]}> и <sprite index={itemPict[secondItem]}>. Помести их в " +
-                                   $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
-                        recipesText.Add(text);
-                        break;
-                    }
-                    case 1:
-                    {
-                        var firstItem = recipe.neededItems[0];
-                        var machine = recipeManger;
-                        var result = recipe.resultItem;
-                        var text = $"Возьми <sprite index={itemPict[firstItem]}>. Помести это в " +
-                                   $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
-                        recipesText.Add(text);
-                        break;
-                    }
-                    case 3:
-                    {
-                        var firstItem = recipe.neededItems[0];
-                        var secondItem = recipe.neededItems[1];
-                        var thirdItem = recipe.neededItems[2];
-                        var machine = recipeManger;
-                        var result = recipe.resultItem;
-                        var text = $"Возьми <sprite index={itemPict[firstItem]}>, <sprite index={itemPict[secondItem]}> и <sprite index={itemPict[thirdItem]}>. Помести их в " +
-                                   $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
-                        recipesText.Add(text);
-                        break;
-                    }
-                    case 4:
-                    {
-                        var firstItem = recipe.neededItems[0];
-                        var secondItem = recipe.neededItems[1];
-                        var thirdItem = recipe.neededItems[2];
-                        var fourthItem = recipe.neededItems[3];
-                        var machine = recipeManger;
-                        var result = recipe.resultItem;
-                        var text = $"Возьми <sprite index={itemPict[firstItem]}>, <sprite index={itemPict[secondItem]}>, <sprite index={itemPict[thirdItem]}> и <sprite index={itemPict[fourthItem]}>. Помести их в " +
-                                   $"<sprite index={machinePict[machine]}>, чтобы получить <sprite index={itemPict[result]}>.";
-                        recipesText.Add(text);
-                        break;
-                    }
-                }
-            }
-        }
     }
 
     private void FormItemsText()
     {
+        itemsText.Clear();
         foreach (var dictItem in itemPict)
         {
             var itemData = dictItem.Key;
@@ -190,6 +165,7 @@ public class RecipeCipher : NetworkBehaviour
 
     private void FormMachineText()
     {
+        machineText.Clear();
         foreach (var dictItem in machinePict)
         {
             var machineData = dictItem.Key;
