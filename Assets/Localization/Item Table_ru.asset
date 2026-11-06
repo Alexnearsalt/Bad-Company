@@ -42,6 +42,10 @@ MonoBehaviour:
     m_Localized: "\u041C\u0443\u0441\u043E\u0440"
     m_Metadata:
       m_Items: []
+  - m_Id: 17728157667328
+    m_Localized: "\u0423\u0433\u043E\u043B\u044C"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

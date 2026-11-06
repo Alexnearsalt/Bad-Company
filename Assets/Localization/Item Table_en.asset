@@ -42,6 +42,10 @@ MonoBehaviour:
     m_Localized: Trash
     m_Metadata:
       m_Items: []
+  - m_Id: 17728157667328
+    m_Localized: Coal
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

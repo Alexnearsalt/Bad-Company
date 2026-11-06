@@ -20,6 +20,7 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5a8ff74c4222075418d34cbc70cd83d2
     m_Address: Menu Table_en
@@ -27,6 +28,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c8ac068a11df824793f2fd3a41230ee
+    m_Address: Game Table_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d15a08a00c397934ab191d60667787a8
     m_Address: Item Table_en

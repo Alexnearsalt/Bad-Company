@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Game Table_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 8229c038a5d13004d8c29415f57f1655, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 7319736320
+    m_Localized: Complete the quota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 397121572864
+    m_Localized: You can change the displayed recipe by hovering over the buttons
+      and pressing E.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 617737768960
+    m_Localized: Each sold item has a sale price. The price is preserved between
+      attempts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005631197184
+    m_Localized: Warehouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1196891459584
+    m_Localized: Workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1422373048320
+    m_Localized: Finished products are placed into this box.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652455788544
+    m_Localized: This is a machine that accepts two items.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1827807055872
+    m_Localized: 'Furnace
+
+      Provides light.
+
+      Throw in firewood to keep
+      the light on.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2052831465472
+    m_Localized: A display showing recipe codes
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -39,6 +39,10 @@ MonoBehaviour:
     m_Key: Trash
     m_Metadata:
       m_Items: []
+  - m_Id: 17728157667328
+    m_Key: Coal
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
