@@ -1,12 +1,13 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 
 public class SwitchPanel : MonoBehaviour
 {
-    [Header("Панели меню")] [SerializeField]
-    private GameObject menuCanvas;
+    [FormerlySerializedAs("menuCanvas")] [Header("Панели меню")] [SerializeField]
+    private GameObject Menu;
 
-    [SerializeField] private GameObject settingsMenuCanvas;
-    [SerializeField] private GameObject connectionMenuCanvas;
+    [FormerlySerializedAs("settingsMenuCanvas")] [SerializeField] private GameObject Settings;
+    [FormerlySerializedAs("connectionMenuCanvas")] [SerializeField] private GameObject Connection;
 
     [Header("Вкладки меню")] [SerializeField]
     private GameObject settingsPanelVideo;
@@ -37,10 +38,10 @@ public class SwitchPanel : MonoBehaviour
     }
 
 
-    public void CloseMenu() => CloseMenu(menuCanvas);
-    public void OpenMainMenu() => ShowOnly(menuCanvas);
-    public void OpenSettingsMenu() => ShowOnly(settingsMenuCanvas);
-    public void OpenConnectionMenu() => ShowOnly(connectionMenuCanvas);
+    public void CloseMenu() => CloseMenu(Menu);
+    public void OpenMainMenu() => ShowOnly(Menu);
+    public void OpenSettingsMenu() => ShowOnly(Settings);
+    public void OpenConnectionMenu() => ShowOnly(Connection);
 
     public void OpenSettingsVideo() => ShowSettingsTab(settingsPanelVideo);
     public void OpenSettingsAudio() => ShowSettingsTab(settingsPanelAudio);
@@ -57,15 +58,15 @@ public class SwitchPanel : MonoBehaviour
 
     private void ShowOnly(GameObject obj)
     {
-        menuCanvas.SetActive(obj == menuCanvas);
-        settingsMenuCanvas.SetActive(obj == settingsMenuCanvas);
-        connectionMenuCanvas.SetActive(obj == connectionMenuCanvas);
+        Menu.SetActive(obj == Menu);
+        Settings.SetActive(obj == Settings);
+        Connection.SetActive(obj == Connection);
     }
 
     private void CloseMenu(GameObject obj)
     {
-        menuCanvas.SetActive(false);
-        settingsMenuCanvas.SetActive(false);
-        connectionMenuCanvas.SetActive(false);
+        Menu.SetActive(false);
+        Settings.SetActive(false);
+        Connection.SetActive(false);
     }
 }
