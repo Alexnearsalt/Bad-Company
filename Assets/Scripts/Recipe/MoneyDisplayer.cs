@@ -10,7 +10,7 @@ public class MoneyDisplayer : NetworkBehaviour
     {
         base.OnStartServer();
     }
-    [Client]
+    
     public void DisplayText(int amount)
     {
         textField.text = amount.ToString();
