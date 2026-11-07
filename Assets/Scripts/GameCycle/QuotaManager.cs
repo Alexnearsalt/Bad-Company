@@ -108,6 +108,7 @@ public class QuotaManager : NetworkBehaviour
         }
     }
 
+    [Client]
     private void DisplayItems()
     {
         quotaDisplayer.DisplayText(reqItems);
@@ -136,12 +137,17 @@ public class QuotaManager : NetworkBehaviour
         Debug.Log("QuotaFinished");
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [Server]
     private void ResultCheck()
     {
         _quotaUI.StopTimer();
         var containsAll = reqItems.All(x =>  collectedItems.Value.Contains(x));
-        if (containsAll)
+        DisplayResult(containsAll);
+    }
+    [Client]
+    private void DisplayResult(bool res)
+    {
+        if (res)
             // Debug.Log("Succass together");
             winCanvas.SetActive(true);
         else
