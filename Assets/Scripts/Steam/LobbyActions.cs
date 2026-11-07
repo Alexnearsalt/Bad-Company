@@ -7,8 +7,8 @@ using UnityEngine;
 public class LobbyActions : MonoBehaviour
 {
     [SerializeField] private SteamLobbyManager lobbyManager;
-    public event Action<bool> SwitchScenes;
-    public event Action<bool> SceneLoaded; 
+    //public event Action<bool> SwitchScenes;
+    //public event Action<bool> SceneLoaded; 
     public void CreateLobby() => lobbyManager.CreateLobby();
     public void LeaveLobby() => lobbyManager.LeaveLobby();
 
@@ -28,6 +28,6 @@ public class LobbyActions : MonoBehaviour
             return;
         var sld = new SceneLoadData("NewWorkScene") { ReplaceScenes = ReplaceOption.All };
         InstanceFinder.SceneManager.LoadGlobalScenes(sld);
-        SwitchScenes?.Invoke(true);
+        //SwitchScenes?.Invoke(true); 
     }
 }

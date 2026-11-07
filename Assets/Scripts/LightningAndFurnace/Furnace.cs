@@ -1,4 +1,4 @@
-using FishNet.Object;
+﻿using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using System;
 using UnityEngine;
@@ -8,6 +8,7 @@ public class Furnace : NetworkBehaviour, IAcceptable
     [SerializeField] private int maxFuel = 100;
     [SerializeField] private float burnRatePerSecond = 0.3f;
     public readonly SyncVar<int> currentFuel = new();
+    private float burnAccumulator;
     public event Action OnFuelDepleted;
     public event Action OnFuelIgnited;
     public event Action<float> OnFuelRatioChanged;
@@ -19,7 +20,7 @@ public class Furnace : NetworkBehaviour, IAcceptable
     public override void OnStartServer()
     {
         currentFuel.Value = maxFuel;
-        InvokeRepeating(nameof(BurnFuel), 1f, 1f);
+        StartBurning();
     }
 
     public override void OnStopServer()
@@ -38,9 +39,30 @@ public class Furnace : NetworkBehaviour, IAcceptable
     }
 
     [Server]
+    private void StartBurning()
+    {
+        if (!IsInvoking(nameof(BurnFuel)))
+            InvokeRepeating(nameof(BurnFuel), 1f, 1f);
+    }
+
+    /*
+     * Раньше была проблема, что при флотовом значении оно кастилось до наибольшего инта
+     * Плюс срабатывали каждую секунду после выключения печки холостые вызовы на BurnFuel
+     * Теперь мы собираем значение в аккумулятор, который в дальнейшем при value >= 1 вычитает целочисленное значение
+     * и вычитает из общего топлива это значение.
+     */
+    [Server]
     private void BurnFuel()
     {
-        currentFuel.Value = Mathf.Max(0, currentFuel.Value - Mathf.CeilToInt(burnRatePerSecond));
+        burnAccumulator += burnRatePerSecond;
+        var value = Mathf.FloorToInt(burnAccumulator);
+        burnAccumulator -= value;
+        currentFuel.Value = Mathf.Max(0, currentFuel.Value - value);
+        if (currentFuel.Value <= 0)
+        {
+            burnAccumulator = 0f;
+            CancelInvoke(nameof(BurnFuel));
+        }
     }
 
     [Server]
@@ -49,10 +71,13 @@ public class Furnace : NetworkBehaviour, IAcceptable
         if (!item.TryGetComponent<FuelMarker>(out var fuelMarker))
             return;
         currentFuel.Value = Mathf.Min(currentFuel.Value + fuelMarker.FuelAmount, maxFuel);
+        StartBurning();
     }
 
     private void OnFuelChanged(int oldValue, int newValue, bool asServer)
     {
+        if (asServer != IsServerStarted)
+            return;
         UpdateFuelVisuals(newValue);
         NotifyWorkingStateChange(oldValue, newValue);
     }

@@ -1653,7 +1653,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6125323222834830873}
-  - component: {fileID: 6791985213693051623}
   m_Layer: 0
   m_Name: SettingsGroup
   m_TagString: Untagged
@@ -1686,18 +1685,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0.000061035156}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &6791985213693051623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9146993301627468300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81be84431f0b4b6fbdad0b5e11b3c122, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IndestructibleObject
 --- !u!1001 &1385387648803763859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1790,7 +1777,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -8283503410200182975, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1892,7 +1880,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: VideoPanel
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1867460198190791762, guid: bd5cabfc4495e604d85fdbde89240b5b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1994,7 +1983,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioPanel
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -5938599684949486146, guid: 044f571da9d5c724486f1fae51fd4b4d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
