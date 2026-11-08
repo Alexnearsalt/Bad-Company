@@ -1,11 +1,16 @@
 using UnityEngine;
 
-
 public class Cursor : MonoBehaviour
 {
-     private void Awake()
+    public void HideCursor()
      {
-         UnityEngine.Cursor.visible = false;
          UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+         UnityEngine.Cursor.visible = false;
+     }
+
+     public void ShowCursor()
+     {
+         UnityEngine.Cursor.lockState = CursorLockMode.None;
+         UnityEngine.Cursor.visible = true;
      }
 }

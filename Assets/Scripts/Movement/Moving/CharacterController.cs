@@ -259,7 +259,7 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""b4d1873e-dc4f-4921-999d-76539a15df42"",
                     ""path"": ""<Keyboard>/tab"",
-                    ""interactions"": ""Press(behavior=2)"",
+                    ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""OpenMenu"",

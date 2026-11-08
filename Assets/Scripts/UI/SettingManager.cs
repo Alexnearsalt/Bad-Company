@@ -18,5 +18,4 @@ public static class SettingManager
     {
         return LangCodeMap.TryGetValue(language, out var result) ? result : language;
     }
-    
 }

@@ -9,7 +9,7 @@ public class CharacterManager : NetworkBehaviour
     public event Action<bool> KeyboardJump;
     public event Action<bool> PickUpKeyboard;
     public event Action<bool> DropKeyboard;
-    public event Action<bool> OpenMenuKeyboard;
+   
     
 
     private CharacterController _controller;
@@ -31,6 +31,7 @@ public class CharacterManager : NetworkBehaviour
         _gameInput.KeyboardJump += OnInitJump;
         _gameInput.PickUpKeyboard += OnInitPickUp;
         _gameInput.DropKeyboard += OnInitDrop;
+       
     }
 
     private void OnInitMovement(Vector2 delta)
