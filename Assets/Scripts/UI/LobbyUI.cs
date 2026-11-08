@@ -5,7 +5,7 @@ using UnityEngine;
 public class LobbyUI : MonoBehaviour
 {
     [SerializeField] private PlayerSlotUI[] slots;
-
+    [SerializeField] private GameObject startButton;
     [SerializeField] private SteamLobbyManager lobbyManager;
 
     private void OnEnable()
@@ -32,21 +32,23 @@ public class LobbyUI : MonoBehaviour
     private void Refresh(ulong leaverId)
     {
         var i = 0;
+        var isHost = false;
         if (lobbyManager.CurrentLobby.HasValue)
         {
             var lobby = lobbyManager.CurrentLobby.Value;
+            isHost = lobby.Owner.Id == SteamClient.SteamId;
             foreach (var member in lobby.Members)
             {
                 if (i >= slots.Length)
                     break;
                 if (member.Id.Value == leaverId)
                     continue;
-
                 slots[i].gameObject.SetActive(true);
                 slots[i].Setup(member, member.Id == lobby.Owner.Id);
                 i++;
             }
         }
+        startButton.SetActive(isHost);
         for (; i < slots.Length; i++)
             slots[i].gameObject.SetActive(false);
     }

@@ -8,12 +8,13 @@ public class SteamLobbyManager : MonoBehaviour
 {
     [SerializeField] private int maxPlayers = 4;
     private Lobby? currentLobby;
-    public Lobby? CurrentLobby => currentLobby;
-
+    private SteamId hostId;
     public event Action<Lobby> LobbyEntered;
     public event Action<Friend> MemberJoined;
     public event Action<Friend> MemberLeft;
-    
+    public event Action LeftLobby;
+
+    public Lobby? CurrentLobby => currentLobby;
 
     public void OnEnable()
     {
@@ -55,6 +56,9 @@ public class SteamLobbyManager : MonoBehaviour
 
     public async void JoinLobby(SteamId lobbyId)
     {
+        if (currentLobby.HasValue && currentLobby.Value.Id == lobbyId)
+            return;
+        LeaveLobby();
         try
         {
             var result = await SteamMatchmaking.JoinLobbyAsync(lobbyId);
@@ -73,6 +77,7 @@ public class SteamLobbyManager : MonoBehaviour
 
     public void LeaveLobby()
     {
+        hostId = default;
         if (InstanceFinder.IsClientStarted)
         {
             InstanceFinder.ClientManager.StopConnection();
@@ -85,7 +90,8 @@ public class SteamLobbyManager : MonoBehaviour
             Debug.Log("Server stopped");
         }
 
-        if (!currentLobby.HasValue) return;
+        if (!currentLobby.HasValue)
+            return;
         currentLobby.Value.Leave();
         currentLobby = null;
     }
@@ -104,8 +110,9 @@ public class SteamLobbyManager : MonoBehaviour
         LobbyEntered?.Invoke(lobby);
         if (lobby.Owner.Id == SteamClient.SteamId)
             return;
+        hostId = lobby.Owner.Id;
         InstanceFinder.ClientManager.StartConnection(lobby.Owner.Id.ToString());
-        
+
     }
 
     private void OnLobbyMemberJoined(Lobby lobby, Friend friend)
@@ -120,6 +127,17 @@ public class SteamLobbyManager : MonoBehaviour
 
     private void OnLobbyMemberDisconnected(Lobby lobby, Friend friend)
     {
+        MemberLeft?.Invoke(friend);
+    }
+
+    private void OnMemberGone(Friend friend)
+    {
+        if (hostId.Value != 0 && friend.Id == hostId)
+        {
+            LeaveLobby();
+            LeftLobby?.Invoke();
+            return;
+        }
         MemberLeft?.Invoke(friend);
     }
 }

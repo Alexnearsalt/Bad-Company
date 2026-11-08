@@ -24,7 +24,9 @@ public class LobbyActions : MonoBehaviour
 
     public void StartGame()
     {
-        if (!InstanceFinder.IsServerStarted)
+        if (!InstanceFinder.IsServerStarted || !lobbyManager.CurrentLobby.HasValue)
+            return;
+        if (lobbyManager.CurrentLobby.Value.Owner.Id != SteamClient.SteamId)
             return;
         var sld = new SceneLoadData("NewWorkScene") { ReplaceScenes = ReplaceOption.All };
         InstanceFinder.SceneManager.LoadGlobalScenes(sld);
