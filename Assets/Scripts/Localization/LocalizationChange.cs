@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -8,15 +9,24 @@ using UnityEngine.Localization.Settings;
 public class LocalizationChange : MonoBehaviour
 {
     [SerializeField] private TMP_Dropdown dropdown;
-    
+    [SerializeField] private UISettings  uiSettings;
     private Coroutine SetLanguages;
-    
 
-    public void ChangeLanguage()
+    private void OnEnable()
+    {
+        uiSettings.ChangingSettings +=  ChangeLanguage;
+    }
+
+    private void OnDisable()
+    {
+        uiSettings.ChangingSettings -=  ChangeLanguage;
+    }
+
+    private void ChangeLanguage()
     {
         SetLanguages = StartCoroutine(SetLanguage());
     }
-
+    
     private IEnumerator SetLanguage()
     {
         LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(SettingManager.ReturnLanguage(SettingManager.Language));

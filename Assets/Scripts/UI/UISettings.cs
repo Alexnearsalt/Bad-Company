@@ -7,7 +7,8 @@ public class UISettings : MonoBehaviour
 {
     [SerializeField] private Slider MouseSens;
     [SerializeField] private TMP_Dropdown LocalizationLanguge;
-
+    public event Action ChangingSettings;
+    
     public void SaveSettings()
     {
         try
@@ -19,6 +20,7 @@ public class UISettings : MonoBehaviour
             SettingManager.Language = selectedText;
 
             SettingManager.MouseSensitivity = MouseSens.value;
+            ChangingSettings?.Invoke();
         }
         catch (Exception e)
         {
