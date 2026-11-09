@@ -83,14 +83,12 @@ public class PlayerController : NetworkBehaviour
         velocity.x = direction.x * playerSpeed;
         velocity.z = direction.z * playerSpeed;
         player.linearVelocity = velocity;
-        //playerObject.transform.Translate(new Vector3(_moveDirection.x * playerSpeed, 0, _moveDirection.y * playerSpeed), Space.Self);
     }
 
     private void Jump()
     {
         player.AddForce(new Vector3(0, _jumpForce, 0), ForceMode.VelocityChange);
         IsJumpValue = false;
-        // player.linearVelocity = new Vector3(0, 1, 0) *  _jumpForce;
     }
 
     private void MouseRotate(Vector2 delta)
@@ -123,7 +121,6 @@ public class PlayerController : NetworkBehaviour
     private void OpenMenu(bool value)
     {
         IsOpenMenuValue = value;
-        Debug.Log($"OpenMenu: {IsOpenMenuValue}" );
     }
 
     private void OnMove(Vector2 delta)

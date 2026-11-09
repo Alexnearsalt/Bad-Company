@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class MenuController : MonoBehaviour
 {
-    //[SerializeField] private UIManager UiManager;
     [SerializeField] private SwitchPanel panel;
     [SerializeField] private Cursor cursor;
 
@@ -23,8 +22,7 @@ public class MenuController : MonoBehaviour
         _gameInput = new GameInput(controller);
         _gameInput.OpenMenuUi += OnOpenMenu;
     }
-
-
+    
     private void OnEnable()
     {
         _gameInput.OpenMenuUi += OnOpenMenu;

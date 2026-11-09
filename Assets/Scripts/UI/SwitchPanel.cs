@@ -20,10 +20,9 @@ public class SwitchPanel : MonoBehaviour
     [SerializeField] private GameObject settingsPanelAudio;
     [SerializeField] private GameObject settingsPanelControl;
     [SerializeField] private GameObject settingsPanelInterface;
-
-    [SerializeField] private SteamLobbyManager lobbyManager;
+    
+    [Header("Скрипты")] [SerializeField] private SteamLobbyManager lobbyManager;
     [SerializeField] private Cursor cursor;
-
 
     private void OnEnable()
     {
@@ -50,8 +49,7 @@ public class SwitchPanel : MonoBehaviour
     {
         OpenConnectionMenu();
     }
-
-
+    
     public void CloseMenu() => CloseMenu(Menu);
     public void OpenMainMenu() => ShowOnly(Menu);
     public void OpenSettingsMenu() => ShowOnly(Settings);

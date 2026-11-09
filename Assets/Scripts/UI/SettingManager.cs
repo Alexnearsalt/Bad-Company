@@ -16,6 +16,6 @@ public static class SettingManager
 
     public static string ReturnLanguage(string language)
     {
-        return LangCodeMap.TryGetValue(language, out var result) ? result : language;
+        return LangCodeMap.GetValueOrDefault(language, language);
     }
 }
