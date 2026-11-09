@@ -14,11 +14,8 @@ public class UISettings : MonoBehaviour
         try
         {
             var index = LocalizationLanguge.value;
-
             var selectedText = LocalizationLanguge.options[index].text;
-            
             SettingManager.Language = selectedText;
-
             SettingManager.MouseSensitivity = MouseSens.value;
             ChangingSettings?.Invoke();
         }

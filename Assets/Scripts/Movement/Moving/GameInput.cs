@@ -16,7 +16,7 @@ public class GameInput
         controller.GamepayKeyboard.Keyboard.performed += OnMoving;
         controller.GamepayKeyboard.Mouse.performed += OnMouseRotation;
         
-        // для ивентов с типом bool нужна отписка
+        // для ивентов с типом bool нужна отписка, на canceled нужен +
         controller.GamepayKeyboard.PickUp.performed += OnPickUp;
         controller.GamepayKeyboard.PickUp.canceled += OnPickUp;
         
@@ -24,10 +24,10 @@ public class GameInput
         controller.GamepayKeyboard.OnDrop.canceled += OnDrop;
 
         controller.GamepayKeyboard.OnJump.performed += OnKeyboardJump;
-        controller.GamepayKeyboard.OnJump.canceled -= OnKeyboardJump;
+        controller.GamepayKeyboard.OnJump.canceled += OnKeyboardJump;
         
         controller.UI.OpenMenu.performed += OnOpenMenu;
-        controller.UI.OpenMenu.canceled -= OnOpenMenu;
+        controller.UI.OpenMenu.canceled += OnOpenMenu;
     }
 
     private void OnMoving(InputAction.CallbackContext ctx)
