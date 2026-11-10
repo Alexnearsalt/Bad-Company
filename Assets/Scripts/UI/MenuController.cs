@@ -10,26 +10,21 @@ public class MenuController : MonoBehaviour
     private GameInput _gameInput;
     private CharacterController _controller;
 
-    private void Start()
+    private void Awake()
     {
         _controller = new CharacterController();
-        _controller.Enable();
-        Initialize(_controller);
-    }
-
-    private void Initialize(CharacterController controller)
-    {
-        _gameInput = new GameInput(controller);
-        _gameInput.OpenMenuUi += OnOpenMenu;
+        _gameInput = new GameInput(_controller);
     }
     
     private void OnEnable()
     {
+        _controller.Enable();
         _gameInput.OpenMenuUi += OnOpenMenu;
     }
 
     private void OnDisable()
     {
+        _controller.Disable();
         _gameInput.OpenMenuUi -= OnOpenMenu;
     }
 
