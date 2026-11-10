@@ -36,6 +36,8 @@ public class SteamLobbyManager : MonoBehaviour
 
     public async void CreateLobby()
     {
+        if (currentLobby.HasValue)
+            return;
         try
         {
             var result = await SteamMatchmaking.CreateLobbyAsync(maxPlayers);

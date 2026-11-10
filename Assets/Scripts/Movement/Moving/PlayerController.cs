@@ -1,8 +1,9 @@
-using System;
+﻿using System;
 using UnityEngine;
 using FishNet.Object;
 using Steamworks;
 using UnityEngine.Serialization;
+using UnityEngine.Rendering;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -13,19 +14,25 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private float mouseSensitivity;
     [SerializeField] private float playerSpeed;
     [SerializeField] private PickUpObjects pickUpObjects;
-
-
-    //[SerializeField] private Animator animator;
+    [SerializeField] private Animator animator;
+    [SerializeField] private float jumpSpeed = 2f;
     private Vector3 _moveDirection, _mouseDirection;
     private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenuValue;
-    private float _jumpForce = 10f;
-    private float _moveSpeed = 10f;
     private float maxAngleY = 45f;
     private float minAngleY = -25f;
     private float sensitivity = 100f;
     private float currenRotationAngleY;
     private float currenRotationAngleX;
     private GameInput _gameInput;
+    private Collider _collider;
+
+
+    public bool IsGrounded { get; private set; }
+
+    private void Awake()
+    {
+        _collider = player.GetComponent<Collider>();
+    }
 
     private void Start()
     {
@@ -35,19 +42,34 @@ public class PlayerController : NetworkBehaviour
         }
     }
 
+    public override void OnStartClient()
+    {
+        //В старте запрещает
+        if (IsOwner)
+            HideOwnBody();
+    }
+
+    //Пришлось закомментить и вернуть большую часть старой логики, т.к сейчас работа с событиями доведена не до конца.
+    //В противном случае я не могу работать с анимациями
+    //Имеется ввиду, что опрос идет единожды и при зажатой клавише сила по новой не прикладывалась к игроку и мы стоппались.
+
+
     private void Update()
     {
-        // SteamClient.RunCallbacks();
-        // MouseRotate();
+        //MouseRotate();
     }
 
     private void FixedUpdate()
     {
-        //if (!IsOwner) return;
-        //Move();
-        //Drop();
-        //PickUp();
-        // Jump();
+        if (!IsOwner) return;
+        IsGrounded = CheckGrounded();
+        animator.SetFloat("Speed", _moveDirection.sqrMagnitude > 0.01f ? playerSpeed : 0f);
+        animator.SetBool("isGrounded", IsGrounded);
+        animator.SetBool("isJumping", player.linearVelocity.y > 0.1f);
+        Move();
+        Drop();
+        PickUp();
+        Jump();
     }
 
     private void OnEnable()
@@ -75,9 +97,10 @@ public class PlayerController : NetworkBehaviour
         //SteamClient.Shutdown();
     }
 
-    private void Move(Vector2 dir)
+    private void Move()  //(Vector2 dir)
     {
-        var direction = new Vector3(dir.x, 0, dir.y).normalized;
+        //var direction = new Vector3(dir.x, 0, dir.y).normalized;
+        var direction = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
         direction = transform.TransformDirection(direction);
         var velocity = player.linearVelocity;
         velocity.x = direction.x * playerSpeed;
@@ -85,10 +108,23 @@ public class PlayerController : NetworkBehaviour
         player.linearVelocity = velocity;
     }
 
+    private bool CheckGrounded()
+    {
+        var b = _collider.bounds;
+        return Physics.Raycast(b.center, Vector3.down, b.extents.y + 0.1f, 
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+    }
+
     private void Jump()
     {
-        player.AddForce(new Vector3(0, _jumpForce, 0), ForceMode.VelocityChange);
+        if (!IsJumpValue) 
+            return;
         IsJumpValue = false;
+        if (!IsGrounded) 
+            return;
+        var velocity = player.linearVelocity;
+        velocity.y = jumpSpeed;
+        player.linearVelocity = velocity;
     }
 
     private void MouseRotate(Vector2 delta)
@@ -98,6 +134,12 @@ public class PlayerController : NetworkBehaviour
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
         player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
         headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
+    }
+
+    private void HideOwnBody()
+    {
+        foreach (var r in GetComponentsInChildren<SkinnedMeshRenderer>())
+            r.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
     }
 
     private void PickUp()
@@ -126,7 +168,8 @@ public class PlayerController : NetworkBehaviour
     private void OnMove(Vector2 delta)
     {
         if (IsOpenMenuValue) return;
-        Move(delta);
+        _moveDirection = IsOpenMenuValue ? Vector3.zero : (Vector3)delta;
+        //Move(delta);
     }
 
     private void OnMouseRotation(Vector2 delta)
@@ -137,11 +180,10 @@ public class PlayerController : NetworkBehaviour
 
     private void OnJump(bool value)
     {
-        IsJumpValue = value;
-        if (IsJumpValue)
-        {
-            //Jump();
-        }
+        if (IsOpenMenuValue) 
+            return;
+        if (value)
+            IsJumpValue = true;
     }
 
     private void OnPuckUp(bool value) => IsPuckUpValue = value;
