@@ -120,6 +120,7 @@ public class RcipeDisplayer : NetworkBehaviour
         else
             syncIndex.Value += 1;
     }
+    
     [ServerRpc(RequireOwnership = false)]
     public void LastText()
     {

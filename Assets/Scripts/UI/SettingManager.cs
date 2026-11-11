@@ -5,7 +5,7 @@ using UnityEngine;
 public static class SettingManager
 {
     public static float MouseSensitivity { get; set; } = 0.1f;
-    public static string Language { get; set; } = "en";
+    public static string Language { get; set; } = "ru";
     
     private static readonly Dictionary<string, string> LangCodeMap = new()
     {

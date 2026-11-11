@@ -196,7 +196,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584073068040046529
+  _initializedTimestamp: -8584072033556377167
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -217,7 +217,7 @@ MonoBehaviour:
   _teleportThreshold: 1
   <PrefabId>k__BackingField: 26
   <SpawnableCollectionId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 18106995188649435215
+  <AssetPathHash>k__BackingField: 689861851047094426
   SceneId: 0
   SerializedTransformProperties:
     Position: {x: 18.4276, y: 0.92, z: 6.61}

@@ -70,6 +70,7 @@ public class PlayerController : NetworkBehaviour
         Drop();
         PickUp();
         Jump();
+        Gravitation();
     }
 
     private void OnEnable()
@@ -125,6 +126,10 @@ public class PlayerController : NetworkBehaviour
         var velocity = player.linearVelocity;
         velocity.y = jumpSpeed;
         player.linearVelocity = velocity;
+    }
+    private void Gravitation()
+    {
+        player.AddForce(Physics.gravity * player.mass);
     }
 
     private void MouseRotate(Vector2 delta)
