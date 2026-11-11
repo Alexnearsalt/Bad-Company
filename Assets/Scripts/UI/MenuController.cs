@@ -6,7 +6,7 @@ public class MenuController : MonoBehaviour
     [SerializeField] private SwitchPanel panel;
     [SerializeField] private Cursor cursor;
 
-    private bool IsOpenMenuUI;
+    private bool IsOpenMenu;
     private GameInput _gameInput;
     private CharacterController _controller;
 
@@ -42,9 +42,15 @@ public class MenuController : MonoBehaviour
 
     private void OnOpenMenu(bool value)
     {
-        if (value)
+        if (!IsOpenMenu)
+        {
             OpenMenu();
+            IsOpenMenu = true;
+        }
         else
+        {
             CloseMenu();
+           IsOpenMenu = false;
+        }
     }
 }

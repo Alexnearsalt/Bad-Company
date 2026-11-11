@@ -17,7 +17,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private float jumpSpeed = 2f;
     private Vector3 _moveDirection, _mouseDirection;
-    private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenuValue;
+    private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenu, IsOpenMenuValue;
     private float maxAngleY = 45f;
     private float minAngleY = -25f;
     private float sensitivity = 100f;
@@ -129,8 +129,8 @@ public class PlayerController : NetworkBehaviour
 
     private void MouseRotate(Vector2 delta)
     {
-        currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity;
-        currenRotationAngleX += delta.x * SettingManager.MouseSensitivity;
+        currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity * 0.1f;
+        currenRotationAngleX += delta.x * SettingManager.MouseSensitivity * 0.1f;
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
         player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
         headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
@@ -162,25 +162,24 @@ public class PlayerController : NetworkBehaviour
 
     private void OpenMenu(bool value)
     {
-        IsOpenMenuValue = value;
+        IsOpenMenu = value;
     }
 
     private void OnMove(Vector2 delta)
     {
-        if (IsOpenMenuValue) return;
-        _moveDirection = IsOpenMenuValue ? Vector3.zero : (Vector3)delta;
-        //Move(delta);
+        if (IsOpenMenu) return;
+        _moveDirection = IsOpenMenu ? Vector3.zero : (Vector3)delta;
     }
 
     private void OnMouseRotation(Vector2 delta)
     {
-        if (IsOpenMenuValue) return;
+        if (IsOpenMenu) return;
         MouseRotate(delta);
     }
 
     private void OnJump(bool value)
     {
-        if (IsOpenMenuValue) 
+        if (IsOpenMenu) 
             return;
         if (value)
             IsJumpValue = true;

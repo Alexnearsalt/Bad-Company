@@ -70,15 +70,16 @@ public class SwitchPanel : MonoBehaviour
 
     private void ShowOnly(GameObject obj)
     {
-        Menu.SetActive(obj == Menu);
-        Settings.SetActive(obj == Settings);
-        Connection.SetActive(obj == Connection);
+        if (Menu != null) Menu.SetActive(obj == Menu);
+        if (Settings != null) Settings.SetActive(obj == Settings);
+        if (Connection != null) Connection.SetActive(obj == Connection);
+        Debug.Log(obj);
     }
 
     private void CloseMenu(GameObject obj)
     {
-        Menu.SetActive(false);
-        Settings.SetActive(false);
-        Connection.SetActive(false);
+        if (Menu != null) Menu.SetActive(false);
+        if (Settings != null)Settings.SetActive(false);
+        if (Connection != null)Connection.SetActive(false);
     }
 }
