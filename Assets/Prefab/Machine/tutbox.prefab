@@ -65,13 +65,13 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 208a57731d5a7c1418376562bec18d51, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6551716129300390673}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 208a57731d5a7c1418376562bec18d51, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 3537449926581257876}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 208a57731d5a7c1418376562bec18d51, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7205717373120212252}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 208a57731d5a7c1418376562bec18d51, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6500041138649083200}
   m_SourcePrefab: {fileID: 100100000, guid: 208a57731d5a7c1418376562bec18d51, type: 3}
 --- !u!4 &298191964755596660 stripped
 Transform:
@@ -83,23 +83,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 208a57731d5a7c1418376562bec18d51, type: 3}
   m_PrefabInstance: {fileID: 263985588168782495}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6551716129300390673
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1110335974217502670}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95b429794f90c854082a33f423ec2f95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemExit
-  _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 7205717373120212252}
-  _networkObjectCache: {fileID: 0}
-  quotaManager: {fileID: 0}
-  progressManager: {fileID: 0}
 --- !u!65 &3537449926581257876
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -139,7 +122,8 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   <PredictedOwner>k__BackingField: {fileID: 0}
-  NetworkBehaviours: []
+  NetworkBehaviours:
+  - {fileID: 6500041138649083200}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -150,7 +134,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: 0
+  _initializedTimestamp: -8584071816759949953
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -169,15 +153,30 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 65535
+  <PrefabId>k__BackingField: 9
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 6156279572138513125
   SceneId: 0
   SerializedTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    Scale: {x: 0, y: 0, z: 0}
-    IsValid: 0
+    Position: {x: 23.176, y: 1.8043189, z: 2.871006}
+    Rotation: {x: -0.5, y: 0.5, z: 0.49999997, w: 0.50000006}
+    Scale: {x: 1, y: 1, z: 1}
+    IsValid: 1
+--- !u!114 &6500041138649083200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1110335974217502670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6a39c46bf52104ba8efe3100bce3f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.EmptyNetworkBehaviour
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 7205717373120212252}
+  _networkObjectCache: {fileID: 7205717373120212252}
 --- !u!1001 &3510022160546301599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -201,6 +200,10 @@ PrefabInstance:
       value: 44.15
       objectReference: {fileID: 0}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_fontColor.b
       value: 1
       objectReference: {fileID: 0}
@@ -212,6 +215,10 @@ PrefabInstance:
       propertyPath: m_fontColor.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 5560466829546972753, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295

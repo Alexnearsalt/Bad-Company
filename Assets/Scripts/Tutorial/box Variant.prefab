@@ -118,6 +118,10 @@ PrefabInstance:
       propertyPath: <AssetPathHash>k__BackingField
       value: 16836224687650971130
       objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: 'NetworkBehaviours.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6551716129300390673, guid: baae330438067e0419d7a407b1736ee2, type: 3}
     m_RemovedGameObjects: []

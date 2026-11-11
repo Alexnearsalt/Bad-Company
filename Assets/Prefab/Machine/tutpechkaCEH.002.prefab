@@ -111,7 +111,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 8997669747139026679}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 8997669747139026679}
   currentItems: []
   maxItems: 2
   _recipeManger: {fileID: 0}
@@ -184,7 +184,8 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   <PredictedOwner>k__BackingField: {fileID: 0}
-  NetworkBehaviours: []
+  NetworkBehaviours:
+  - {fileID: 7473838088311295650}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -195,7 +196,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: 0
+  _initializedTimestamp: -8584071817817519329
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -214,15 +215,15 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 65535
+  <PrefabId>k__BackingField: 19
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 11378039532426382455
   SceneId: 0
   SerializedTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    Scale: {x: 0, y: 0, z: 0}
-    IsValid: 0
+    Position: {x: 20.561558, y: -10.683934, z: 16.01}
+    Rotation: {x: -0, y: 1, z: -0, w: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    IsValid: 1
 --- !u!1 &6299426308243745346
 GameObject:
   m_ObjectHideFlags: 0
@@ -276,6 +277,10 @@ PrefabInstance:
       propertyPath: m_fontSize
       value: 36.6
       objectReference: {fileID: 0}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_fontColor.b
       value: 1

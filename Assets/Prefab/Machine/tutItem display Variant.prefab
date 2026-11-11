@@ -149,6 +149,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 493998169176879354, guid: 315112158e54f69428c8330418ec1cd2, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 2733968613475812546, guid: 315112158e54f69428c8330418ec1cd2, type: 3}
       propertyPath: m_Name
       value: tutItem display Variant
@@ -157,6 +161,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3326363974408150270, guid: 315112158e54f69428c8330418ec1cd2, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 3528117309179731320, guid: 315112158e54f69428c8330418ec1cd2, type: 3}
       propertyPath: SceneId
       value: 2608430591
@@ -213,6 +221,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3684222935351849714, guid: 315112158e54f69428c8330418ec1cd2, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 4296730679041988242, guid: 315112158e54f69428c8330418ec1cd2, type: 3}
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -280,7 +292,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemsDisplayer
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 2220549970530287261}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 2220549970530287261}
   textField: {fileID: 4186638268190230101}
   _recipeCipher: {fileID: 0}
 --- !u!114 &2220549970530287261
@@ -301,7 +313,8 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   <PredictedOwner>k__BackingField: {fileID: 0}
-  NetworkBehaviours: []
+  NetworkBehaviours:
+  - {fileID: 1855826530083873563}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -312,7 +325,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: 0
+  _initializedTimestamp: -8584071817817519329
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -331,15 +344,15 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 65535
+  <PrefabId>k__BackingField: 22
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 13272107369136290563
   SceneId: 0
   SerializedTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    Scale: {x: 0, y: 0, z: 0}
-    IsValid: 0
+    Position: {x: -24.9891, y: 5.4246845, z: 11.02}
+    Rotation: {x: 0, y: 0, z: 0, w: 1}
+    Scale: {x: 1, y: 1, z: 1}
+    IsValid: 1
 --- !u!114 &4186638268190230101 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3326363974408150270, guid: 315112158e54f69428c8330418ec1cd2, type: 3}
@@ -393,6 +406,10 @@ PrefabInstance:
       propertyPath: m_fontSize
       value: 52.9
       objectReference: {fileID: 0}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_fontColor.b
       value: 1

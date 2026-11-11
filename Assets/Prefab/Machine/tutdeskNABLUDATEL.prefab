@@ -197,7 +197,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.EmptyNetworkBehaviour
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 4420175533409494448}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 4420175533409494448}
 --- !u!114 &4420175533409494448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,7 +216,10 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   <PredictedOwner>k__BackingField: {fileID: 0}
-  NetworkBehaviours: []
+  NetworkBehaviours:
+  - {fileID: 4727780902526504279}
+  - {fileID: 9101340710963799719}
+  - {fileID: 5045925400887480260}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -227,7 +230,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: 0
+  _initializedTimestamp: -8584071817817519329
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -246,15 +249,15 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 65535
+  <PrefabId>k__BackingField: 3
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 1422420451238763945
   SceneId: 0
   SerializedTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    Scale: {x: 0, y: 0, z: 0}
-    IsValid: 0
+    Position: {x: -0.971, y: -1.7091703, z: -2.215}
+    Rotation: {x: -0, y: -0.026357587, z: -0, w: -0.99965256}
+    Scale: {x: 1, y: 1, z: 1}
+    IsValid: 1
 --- !u!1 &8984629377870248222
 GameObject:
   m_ObjectHideFlags: 0
@@ -458,6 +461,10 @@ PrefabInstance:
       propertyPath: m_margin.z
       value: -132.97916
       objectReference: {fileID: 0}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_fontColor.b
       value: 1
@@ -733,6 +740,10 @@ PrefabInstance:
       value: -10.887825
       objectReference: {fileID: 0}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
       objectReference: {fileID: 0}
@@ -875,7 +886,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RcipeDisplayer
   _componentIndexCache: 1
   _addedNetworkObject: {fileID: 4420175533409494448}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 4420175533409494448}
   textField: {fileID: 7374565406096264361}
   _recipeCipher: {fileID: 0}
 --- !u!114 &7374565406096264361 stripped
@@ -930,6 +941,10 @@ PrefabInstance:
       propertyPath: m_margin.x
       value: 0.3122139
       objectReference: {fileID: 0}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
@@ -1084,7 +1099,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MoneyDisplayer
   _componentIndexCache: 2
   _addedNetworkObject: {fileID: 4420175533409494448}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 4420175533409494448}
   textField: {fileID: 7123946597402343407}
 --- !u!224 &7876883080722142010 stripped
 RectTransform:
@@ -1179,6 +1194,10 @@ PrefabInstance:
       propertyPath: m_margin.z
       value: -132.97916
       objectReference: {fileID: 0}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_fontColor.b
       value: 1
@@ -1417,6 +1436,10 @@ PrefabInstance:
       propertyPath: m_margin.x
       value: 0.3122139
       objectReference: {fileID: 0}
+    - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
     - target: {fileID: 3996979562714437528, guid: 8b55fce0c8a7d9740b639aa298a2bc04, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
