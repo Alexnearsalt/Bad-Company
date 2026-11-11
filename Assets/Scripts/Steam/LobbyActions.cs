@@ -32,4 +32,10 @@ public class LobbyActions : MonoBehaviour
         InstanceFinder.SceneManager.LoadGlobalScenes(sld);
         //SwitchScenes?.Invoke(true); 
     }
+    public void OpenTutorial()
+    {
+        // if (!InstanceFinder.IsServerStarted || !lobbyManager.CurrentLobby.HasValue) return;
+        var sld = new SceneLoadData("TutorialScene") { ReplaceScenes = ReplaceOption.All };
+        InstanceFinder.SceneManager.LoadGlobalScenes(sld);
+    }
 }
