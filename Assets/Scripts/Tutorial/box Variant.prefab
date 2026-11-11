@@ -114,6 +114,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: <AssetPathHash>k__BackingField
+      value: 16836224687650971130
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6551716129300390673, guid: baae330438067e0419d7a407b1736ee2, type: 3}
     m_RemovedGameObjects: []
@@ -126,17 +130,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: -1609706981067943639}
   m_SourcePrefab: {fileID: 100100000, guid: baae330438067e0419d7a407b1736ee2, type: 3}
---- !u!114 &1351471379304861198 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4170094710774927793, guid: baae330438067e0419d7a407b1736ee2, type: 3}
-  m_PrefabInstance: {fileID: 3106994479621169087}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2627559746570883185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
 --- !u!1 &2627559746570883185 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1110335974217502670, guid: baae330438067e0419d7a407b1736ee2, type: 3}
@@ -168,5 +161,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.EmptyNetworkBehaviour
   _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 1351471379304861198}
-  _networkObjectCache: {fileID: 1351471379304861198}
+  _addedNetworkObject: {fileID: 5251648796296458915}
+  _networkObjectCache: {fileID: 0}
+--- !u!114 &5251648796296458915 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+  m_PrefabInstance: {fileID: 3106994479621169087}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2627559746570883185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
