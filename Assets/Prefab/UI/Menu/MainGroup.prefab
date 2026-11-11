@@ -68,8 +68,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Exit
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
-  m_sharedMaterial: {fileID: 5560466829546972753, guid: d74984ad96b792540928d934d97131a1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
+  m_sharedMaterial: {fileID: 5560466829546972753, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -246,8 +246,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Settings
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
-  m_sharedMaterial: {fileID: 5560466829546972753, guid: d74984ad96b792540928d934d97131a1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
+  m_sharedMaterial: {fileID: 5560466829546972753, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -424,8 +424,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Play
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
-  m_sharedMaterial: {fileID: 5560466829546972753, guid: d74984ad96b792540928d934d97131a1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
+  m_sharedMaterial: {fileID: 5560466829546972753, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -638,8 +638,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Bad Company
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
-  m_sharedMaterial: {fileID: 5560466829546972753, guid: d74984ad96b792540928d934d97131a1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
+  m_sharedMaterial: {fileID: 5560466829546972753, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -815,8 +815,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u0421ontinue"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d74984ad96b792540928d934d97131a1, type: 2}
-  m_sharedMaterial: {fileID: 5560466829546972753, guid: d74984ad96b792540928d934d97131a1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
+  m_sharedMaterial: {fileID: 5560466829546972753, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1414,7 +1414,6 @@ GameObject:
   - component: {fileID: 6645193088024281779}
   - component: {fileID: 8865571141524114397}
   - component: {fileID: 2514984252551765551}
-  - component: {fileID: 8076710568212570500}
   m_Layer: 0
   m_Name: "\u0421ontinueButton"
   m_TagString: Untagged
@@ -1524,43 +1523,3 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &8076710568212570500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8938182753746362539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
-  m_StringReference:
-    m_TableReference:
-      m_TableCollectionName: GUID:8c375c045b85b5d4b850bc76ba1e3c2f
-    m_TableEntryReference:
-      m_KeyId: 1124069953536
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  m_FormatArguments: []
-  m_UpdateString:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2512056752688987039}
-        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
-        m_MethodName: set_text
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
-  references:
-    version: 2
-    RefIds: []

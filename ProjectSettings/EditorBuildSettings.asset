@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/NewWorkScene.unity
     guid: c7265f8e7af259a479d4e42736a0d661
+  - enabled: 1
+    path: Assets/Scenes/TutorialScene.unity
+    guid: 0f530693d08279a429a208e56393b55b
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 4c9f990dd8f724643bccfd4b008f6c21, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

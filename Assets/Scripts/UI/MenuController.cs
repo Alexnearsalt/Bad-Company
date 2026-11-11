@@ -5,8 +5,9 @@ public class MenuController : MonoBehaviour
 {
     [SerializeField] private SwitchPanel panel;
     [SerializeField] private Cursor cursor;
+    [SerializeField] private LobbyActions  lobby;
 
-    private bool IsOpenMenu;
+    private bool IsOpenMenu, IsSceneLoaded;
     private GameInput _gameInput;
     private CharacterController _controller;
 
@@ -20,12 +21,14 @@ public class MenuController : MonoBehaviour
     {
         _controller.Enable();
         _gameInput.OpenMenuUi += OnOpenMenu;
+        lobby.SwitchScenes += LobbyOnSceneLoaded;
     }
 
     private void OnDisable()
     {
         _controller.Disable();
         _gameInput.OpenMenuUi -= OnOpenMenu;
+        lobby.SwitchScenes -= LobbyOnSceneLoaded;
     }
 
     private void OpenMenu()
@@ -39,9 +42,16 @@ public class MenuController : MonoBehaviour
         panel.CloseMenu();
         cursor.HideCursor();
     }
-
+    
+    private void LobbyOnSceneLoaded(bool value)
+    {
+        IsSceneLoaded = value;
+    }
+    
     private void OnOpenMenu(bool value)
     {
+        if (!IsSceneLoaded) return;
+        if (!value) return;     
         if (!IsOpenMenu)
         {
             OpenMenu();
@@ -50,7 +60,7 @@ public class MenuController : MonoBehaviour
         else
         {
             CloseMenu();
-           IsOpenMenu = false;
+            IsOpenMenu = false;
         }
     }
 }
