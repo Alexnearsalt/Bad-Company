@@ -12,6 +12,8 @@ public class ItemSpawner : NetworkBehaviour
     [SerializeField] private Transform outputPoint;
     [SerializeField] private float spawnDelay = 1f;
 
+    public Action fuelDepleted;
+
     public override void OnStartServer()
     {
         base.OnStartServer();
@@ -27,9 +29,18 @@ public class ItemSpawner : NetworkBehaviour
     
     private void OnTriggerExit(Collider other)
     {
-        if (_amount.Value <= 0) return;
+        if (_amount.Value <= 0)
+        {
+            ItemDepleted();
+            return;
+        }
         SpawnItem();
         _amount.Value -= 1;
+    }
+
+    private void ItemDepleted()
+    {
+        fuelDepleted?.Invoke();
     }
     
     private IEnumerator SpawnItems()
