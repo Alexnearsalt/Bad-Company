@@ -11,7 +11,7 @@ public class ItemInfo : NetworkBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        renderer = GetComponent<MeshRenderer>();
+        renderer = GetComponentInChildren<MeshRenderer>();
     }
 
     public void Set()
