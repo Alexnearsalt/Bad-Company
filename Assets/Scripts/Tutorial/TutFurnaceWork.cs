@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using FishNet.Object;
 using UnityEngine;
 
@@ -8,17 +8,7 @@ public class TutFurnaceWork : NetworkBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        DepleteFuel();
-    }
-
-    public void DepleteFuel()
-    {
-        DepleteFuelRPC();
-    }
-    
-    [Server]
-    public void DepleteFuelRPC()
-    {
-        _furnace.currentFuel.Value = 0;
+        _furnace.SetFuel(0);
+        GetComponent<Collider>().enabled = false;
     }
 }

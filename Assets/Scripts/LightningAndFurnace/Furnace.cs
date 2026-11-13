@@ -13,6 +13,8 @@ public class Furnace : NetworkBehaviour, IAcceptable
     public event Action OnFuelIgnited;
     public event Action<float> OnFuelRatioChanged;
 
+    public void SetFuel(int value) => currentFuel.Value = value;
+
     public bool IsWorking => currentFuel.Value > 0;
 
     public bool CanAccept(ItemInfo item) => item.TryGetComponent<FuelMarker>(out _);
