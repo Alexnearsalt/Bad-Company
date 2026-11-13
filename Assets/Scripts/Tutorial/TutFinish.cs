@@ -6,6 +6,7 @@ public class TutFinish : MonoBehaviour
 {
     [SerializeField] private ItemSpawner _itemSpawner;
     [SerializeField] private GameObject finalCanvas;
+    [SerializeField] private Cursor _cursor;
 
     private void OnEnable()
     {
@@ -25,7 +26,7 @@ public class TutFinish : MonoBehaviour
     private IEnumerator ShowFinalCanvas()
     {
         yield return new WaitForSeconds(5f);
-
+        _cursor.ShowCursor();
         finalCanvas.SetActive(true);
     }
 }

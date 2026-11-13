@@ -1,9 +1,11 @@
+using System;
 using FishNet;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
@@ -20,6 +22,15 @@ public class PickUpObjects : NetworkBehaviour
     private float maxQuantityObjectsPool = 3;
     private bool _canClick = true;
 
+    // private void CheckOutObject()
+    // {
+    //
+    // }
+    //
+    // private void Update()
+    // {
+    //     CheckOutObject();
+    // }
 
     // ReSharper disable Unity.PerformanceAnalysis
     public void OnPickedUp()
