@@ -326,6 +326,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7708399684300566550}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4002139610818864704}
   m_SourcePrefab: {fileID: 100100000, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
 --- !u!4 &39146410543206036 stripped
 Transform:
@@ -421,7 +424,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584071817817519329
+  _initializedTimestamp: -8584070378769347390
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -636,3 +639,11 @@ CapsuleCollider:
   m_Height: 1.9
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!81 &-4002139610818864704
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902039000556811400}
+  m_Enabled: 1

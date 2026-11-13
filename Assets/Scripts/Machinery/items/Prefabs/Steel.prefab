@@ -70,7 +70,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 1
-  _initializedTimestamp: -8584071817817519329
+  _initializedTimestamp: -8584070378769347390
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -96,7 +96,7 @@ MonoBehaviour:
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
-    Scale: {x: 2, y: 2, z: 2}
+    Scale: {x: 1, y: 1, z: 1}
     IsValid: 1
 --- !u!114 &-2561712677823895991
 MonoBehaviour:

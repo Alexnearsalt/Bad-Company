@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class TutFinish : MonoBehaviour
@@ -8,16 +9,23 @@ public class TutFinish : MonoBehaviour
 
     private void OnEnable()
     {
-        _itemSpawner.fuelDepleted += Depleted;
+        _itemSpawner.itemDepleted += Depleted;
     }
 
     private void OnDisable()
     {
-        _itemSpawner.fuelDepleted -= Depleted;
+        _itemSpawner.itemDepleted -= Depleted;
     }
 
     private void Depleted()
     {
-        finalCanvas.gameObject.SetActive(true);
+        StartCoroutine(ShowFinalCanvas());
+    }
+    
+    private IEnumerator ShowFinalCanvas()
+    {
+        yield return new WaitForSeconds(5f);
+
+        finalCanvas.SetActive(true);
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 public class TPManager : MonoBehaviour
 {
     [SerializeField] private Teleport[] platforms;
+    [SerializeField] private AudioSource _clip;
     
     private void Update()
     {
@@ -26,6 +27,7 @@ public class TPManager : MonoBehaviour
             return;
 
         platforms[index].gameObject.SetActive(true);
+        platforms[index].GetComponent<AudioSource>().Play();
     }
     
     private void EnableAllPlatforms()

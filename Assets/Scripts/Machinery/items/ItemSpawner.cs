@@ -12,7 +12,7 @@ public class ItemSpawner : NetworkBehaviour
     [SerializeField] private Transform outputPoint;
     [SerializeField] private float spawnDelay = 1f;
 
-    public Action fuelDepleted;
+    public Action itemDepleted;
 
     public override void OnStartServer()
     {
@@ -40,7 +40,7 @@ public class ItemSpawner : NetworkBehaviour
 
     private void ItemDepleted()
     {
-        fuelDepleted?.Invoke();
+        itemDepleted?.Invoke();
     }
     
     private IEnumerator SpawnItems()
