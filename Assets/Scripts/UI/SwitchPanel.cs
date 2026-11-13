@@ -21,8 +21,9 @@ public class SwitchPanel : MonoBehaviour
     [SerializeField] private GameObject settingsPanelControl;
     [SerializeField] private GameObject settingsPanelInterface;
     
-    [Header("Скрипты")] [SerializeField] private SteamLobbyManager lobbyManager;
+    [Header("Скрипты")]
     [SerializeField] private Cursor cursor;
+    private static SteamLobbyManager lobbyManager => SteamLobbyManager.Instance;
 
     private void OnEnable()
     {
@@ -38,7 +39,7 @@ public class SwitchPanel : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode sceneMode)
     {
-        if (!scene.name.Equals("ConnectionSceneSteam"))
+        if (scene.name != SceneLoader.Instance.MenuScene)
         {
             CloseMenu();
             cursor.HideCursor();

@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MenuController : MonoBehaviour
 {
     [SerializeField] private SwitchPanel panel;
     [SerializeField] private Cursor cursor;
-    [SerializeField] private LobbyActions  lobby;
 
-    private bool IsOpenMenu, IsSceneLoaded;
+    private bool IsOpenMenu, IsSceneLoaded, IsOpen;
     private GameInput _gameInput;
     private CharacterController _controller;
 
@@ -21,46 +21,38 @@ public class MenuController : MonoBehaviour
     {
         _controller.Enable();
         _gameInput.OpenMenuUi += OnOpenMenu;
-        lobby.SwitchScenes += LobbyOnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void OnDisable()
     {
         _controller.Disable();
         _gameInput.OpenMenuUi -= OnOpenMenu;
-        lobby.SwitchScenes -= LobbyOnSceneLoaded;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    private void OpenMenu()
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => IsOpen = false;
+
+    private static bool InGame()
     {
-        panel.OpenSettingsMenu();
-        cursor.ShowCursor();
+        return SceneLoader.Instance != null
+               && SceneManager.GetActiveScene().name != SceneLoader.Instance.MenuScene;
     }
 
-    private void CloseMenu()
-    {
-        panel.CloseMenu();
-        cursor.HideCursor();
-    }
-    
-    private void LobbyOnSceneLoaded(bool value)
-    {
-        IsSceneLoaded = value;
-    }
-    
     private void OnOpenMenu(bool value)
     {
-        if (!IsSceneLoaded) return;
-        if (!value) return;     
-        if (!IsOpenMenu)
+        if (!value || !InGame()) 
+            return;
+        if (IsOpen)
         {
-            OpenMenu();
-            IsOpenMenu = true;
+            panel.OpenSettingsMenu();
+            cursor.ShowCursor();
         }
         else
         {
-            CloseMenu();
-            IsOpenMenu = false;
+            panel.CloseMenu();
+            cursor.HideCursor();
         }
+        IsOpen = !IsOpen;
     }
 }

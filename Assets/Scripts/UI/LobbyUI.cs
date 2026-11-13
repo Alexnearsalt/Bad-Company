@@ -6,7 +6,8 @@ public class LobbyUI : MonoBehaviour
 {
     [SerializeField] private PlayerSlotUI[] slots;
     [SerializeField] private GameObject startButton;
-    [SerializeField] private SteamLobbyManager lobbyManager;
+
+    private static SteamLobbyManager lobbyManager => SteamLobbyManager.Instance;
 
     private void OnEnable()
     {

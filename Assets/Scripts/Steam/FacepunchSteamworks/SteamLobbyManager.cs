@@ -4,6 +4,7 @@ using Steamworks.Data;
 using System;
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class SteamLobbyManager : MonoBehaviour
 {
     [SerializeField] private int maxPlayers = 4;
@@ -15,6 +16,15 @@ public class SteamLobbyManager : MonoBehaviour
     public event Action LeftLobby;
 
     public Lobby? CurrentLobby => currentLobby;
+
+    public static SteamLobbyManager Instance { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance != null) 
+            return;
+        Instance = this;
+    }
 
     public void OnEnable()
     {
@@ -100,7 +110,8 @@ public class SteamLobbyManager : MonoBehaviour
 
     private void OnLobbyCreated(Result result, Lobby lobby)
     {
-        if (result != Result.OK) return;
+        if (result != Result.OK) 
+            return;
         Debug.Log("Запускаем сервер");
         InstanceFinder.ServerManager.StartConnection();
         InstanceFinder.ClientManager.StartConnection(SteamClient.SteamId.ToString());
@@ -124,12 +135,12 @@ public class SteamLobbyManager : MonoBehaviour
 
     private void OnLobbyMemberLeave(Lobby lobby, Friend friend)
     {
-        MemberLeft?.Invoke(friend);
+        OnMemberGone(friend);
     }
 
     private void OnLobbyMemberDisconnected(Lobby lobby, Friend friend)
     {
-        MemberLeft?.Invoke(friend);
+        OnMemberGone(friend);
     }
 
     private void OnMemberGone(Friend friend)

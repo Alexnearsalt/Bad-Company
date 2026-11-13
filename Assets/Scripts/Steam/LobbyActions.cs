@@ -6,36 +6,37 @@ using UnityEngine;
 
 public class LobbyActions : MonoBehaviour
 {
-    [SerializeField] private SteamLobbyManager lobbyManager;
+    private const string GameScene = "NewWorkScene";
+    private const string TutorialScene = "TutorialScene";
+    private static SteamLobbyManager Lobby => SteamLobbyManager.Instance;
     public event Action<bool> SwitchScenes;
-    public void CreateLobby() => lobbyManager.CreateLobby();
-    public void LeaveLobby() => lobbyManager.LeaveLobby();
+    public void CreateLobby() => Lobby.CreateLobby();
+    public void LeaveLobby() => Lobby.LeaveLobby();
+    public void BackToMenu() => SceneLoader.Instance.GoToMenu();
 
     public void OpenInviteOverlay()
     {
-        if (!lobbyManager.CurrentLobby.HasValue)
+        if (!Lobby.CurrentLobby.HasValue)
         {
             Debug.LogWarning("Лобби не создано");
             return;
         }
-        SteamFriends.OpenGameInviteOverlay(lobbyManager.CurrentLobby.Value.Id);
+        SteamFriends.OpenGameInviteOverlay(Lobby.CurrentLobby.Value.Id);
     }
 
     public void StartGame()
     {
-        if (!InstanceFinder.IsServerStarted || !lobbyManager.CurrentLobby.HasValue)
+        if (!InstanceFinder.IsServerStarted || !Lobby.CurrentLobby.HasValue)
             return;
-        if (lobbyManager.CurrentLobby.Value.Owner.Id != SteamClient.SteamId)
+        if (Lobby.CurrentLobby.Value.Owner.Id != SteamClient.SteamId)
             return;
-        var sld = new SceneLoadData("NewWorkScene") { ReplaceScenes = ReplaceOption.All };
-        SwitchScenes?.Invoke(true); 
-        InstanceFinder.SceneManager.LoadGlobalScenes(sld);
+        SceneLoader.Instance.Load(GameScene);
     }
     
     public void OpenTutorial()
     {
-        // if (!InstanceFinder.IsServerStarted || !lobbyManager.CurrentLobby.HasValue) return;
-        var sld = new SceneLoadData("TutorialScene") { ReplaceScenes = ReplaceOption.All };
-        InstanceFinder.SceneManager.LoadGlobalScenes(sld);
+        if (Lobby.CurrentLobby.HasValue) 
+            return;
+        SceneLoader.Instance.Load(TutorialScene);
     }
 }
