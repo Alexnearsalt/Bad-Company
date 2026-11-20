@@ -75,7 +75,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d70054d8573be75468aa401ab661ef1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterManager
-  _componentIndexCache: 5
+  _componentIndexCache: 6
   _addedNetworkObject: {fileID: 5938440945833305512}
   _networkObjectCache: {fileID: 5938440945833305512}
 --- !u!1 &4874333854567924313
@@ -313,10 +313,13 @@ PrefabInstance:
       addedObject: {fileID: -2773531209550081351}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5831339371668534214}
+      addedObject: {fileID: 7708399684300566550}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       insertIndex: -1
       addedObject: {fileID: 568785096351438369}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5831339371668534214}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       insertIndex: -1
       addedObject: {fileID: -933887944705954206}
@@ -325,7 +328,7 @@ PrefabInstance:
       addedObject: {fileID: 5039215742444465165}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7708399684300566550}
+      addedObject: {fileID: 723298339482991460}
   m_SourcePrefab: {fileID: 100100000, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
 --- !u!4 &39146410543206036 stripped
 Transform:
@@ -350,7 +353,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902039000556811400}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 9000000, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
   m_Controller: {fileID: 9100000, guid: dacaf177252833340ab9dd8376e87c87, type: 2}
   m_CullingMode: 0
@@ -410,6 +413,7 @@ MonoBehaviour:
   - {fileID: 5831339371668534214}
   - {fileID: -933887944705954206}
   - {fileID: 5039215742444465165}
+  - {fileID: 723298339482991460}
   - {fileID: 7077090345598274056}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
@@ -421,7 +425,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584071817817519329
+  _initializedTimestamp: -8584064091479089386
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -525,6 +529,56 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
+--- !u!136 &7708399684300566550
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902039000556811400}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.45
+  m_Height: 1.9
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!54 &568785096351438369
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902039000556811400}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 10
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
 --- !u!114 &5831339371668534214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -549,33 +603,6 @@ MonoBehaviour:
   pickUpObjects: {fileID: 5039215742444465165}
   animator: {fileID: -3129829059913968826}
   jumpSpeed: 5
---- !u!54 &568785096351438369
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1902039000556811400}
-  serializedVersion: 5
-  m_Mass: 70
-  m_LinearDamping: 0
-  m_AngularDamping: 10
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 112
-  m_CollisionDetection: 0
 --- !u!114 &-933887944705954206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -609,30 +636,23 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 5938440945833305512}
   Camera: {fileID: 7090252689607396691}
   pickupDistance: 15
-  forceDrop: 25
+  forceDrop: 1
   listObjectsPosition:
   - {fileID: 1312077499599952943}
   - {fileID: 6911190599134555415}
---- !u!136 &7708399684300566550
-CapsuleCollider:
+--- !u!114 &723298339482991460
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902039000556811400}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.45
-  m_Height: 1.9
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.9, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea74c3020cff4e59ae9c63c6330e85dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomGravityPlayer
+  _componentIndexCache: 5
+  _addedNetworkObject: {fileID: 5938440945833305512}
+  _networkObjectCache: {fileID: 5938440945833305512}
+  player: {fileID: 568785096351438369}

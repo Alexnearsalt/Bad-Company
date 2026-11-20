@@ -18,8 +18,8 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private float jumpSpeed = 2f;
     private Vector3 _moveDirection, _mouseDirection;
     private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenu, IsOpenMenuValue;
-    private float maxAngleY = 45f;
-    private float minAngleY = -25f;
+    private float positiveAngleY = -125f;
+    private float negativeAngleY = 45f;
     private float sensitivity = 100f;
     private float currenRotationAngleY;
     private float currenRotationAngleX;
@@ -70,7 +70,7 @@ public class PlayerController : NetworkBehaviour
         Drop();
         PickUp();
         Jump();
-        Gravitation();
+        //Gravitation();
     }
 
     private void OnEnable()
@@ -136,8 +136,8 @@ public class PlayerController : NetworkBehaviour
     {
         currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity * 0.1f;
         currenRotationAngleX += delta.x * SettingManager.MouseSensitivity * 0.1f;
-        currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
-        player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
+        currenRotationAngleY = Math.Clamp(currenRotationAngleY, positiveAngleY, negativeAngleY);
+        player.transform.Rotate(Vector3.up, delta.x * SettingManager.MouseSensitivity * 0.1f, Space.Self);
         headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
     }
 

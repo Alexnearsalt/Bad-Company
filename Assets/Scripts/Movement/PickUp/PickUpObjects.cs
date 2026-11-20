@@ -10,7 +10,7 @@ public class PickUpObjects : NetworkBehaviour
 {
     [FormerlySerializedAs("cinemachineCamera")] [SerializeField] GameObject Camera;
     [SerializeField] private float pickupDistance = 15;
-    [SerializeField] private float forceDrop = 10f;
+    [SerializeField] private float forceDrop = 1f;
     [SerializeField] private List<GameObject> listObjectsPosition;
 
     private GameObject selectObject;

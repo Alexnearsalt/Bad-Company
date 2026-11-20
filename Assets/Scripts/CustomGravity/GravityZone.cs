@@ -9,19 +9,30 @@ public class GravityZone : NetworkBehaviour
 
     private void OnTriggerEnter(Collider obj)
     {
-        if (obj.TryGetComponent(out CustomGravity customGravity))
+        if (!IsServer) return;
+        Debug.Log($"Вошел: {obj.name}");
+        if (obj.TryGetComponent(out CustomGravity modifiedObj))
         {
-            customGravity.SetGravity(defaultGravity.transform.up);   
+            modifiedObj.SetGravity(-defaultGravity.transform.up);
         }
-        //Debug.Log($"Вошел{obj.name}");
+        
+        if (obj.TryGetComponent(out CustomGravityPlayer modifiedPlayer))
+        {
+            modifiedPlayer.SetGravity(-defaultGravity.transform.up);
+        }
     }
 
     private void OnTriggerExit(Collider obj)
     {
-        if (obj.TryGetComponent(out CustomGravity customGravity))
+        if (!IsServer) return;
+        Debug.Log($"Вышел: {obj.name}");
+        if (obj.TryGetComponent(out CustomGravity customGravity) )
         {
             customGravity.ResetGravity();
         }
-        //Debug.Log($"Вышел{obj.name}");
+        if (obj.TryGetComponent(out CustomGravityPlayer player))
+        {
+            player.ResetGravity();
+        }
     }
 }
