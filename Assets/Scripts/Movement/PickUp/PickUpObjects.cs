@@ -4,6 +4,7 @@ using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
@@ -14,6 +15,7 @@ public class PickUpObjects : NetworkBehaviour
     [SerializeField] private float pickupDistance = 15;
     [SerializeField] private float forceDrop = 10f;
     [SerializeField] private List<GameObject> listObjectsPosition;
+    [SerializeField] private TMP_Text _text;
 
     private GameObject selectObject;
     private Queue<GameObject> objectsPool = new Queue<GameObject>();
@@ -21,6 +23,9 @@ public class PickUpObjects : NetworkBehaviour
     private RaycastHit hitRay;
     private float maxQuantityObjectsPool = 3;
     private bool _canClick = true;
+    private Transform _currentTarget;
+    private ItemInfo _currentItemInfo;
+    private ItemData _currentItemData;
 
     // private void CheckOutObject()
     // {
@@ -33,6 +38,11 @@ public class PickUpObjects : NetworkBehaviour
     // }
 
     // ReSharper disable Unity.PerformanceAnalysis
+    private void Update()
+    {
+        CheckObjectInfo();
+    }
+    
     public void OnPickedUp()
     {
         if (_canClick)
@@ -140,5 +150,64 @@ public class PickUpObjects : NetworkBehaviour
             return;
         acceptor.AcceptItem(itemInfo);
         InstanceFinder.ServerManager.Despawn(item);
+    }
+    
+    private void CheckObjectInfo()
+    {
+        if (Physics.Raycast(Camera.transform.position, 
+                Camera.transform.forward, 
+                out var hit, 
+                pickupDistance))
+        {
+            var tag = hit.transform.tag;
+            
+            if (tag is "PickedUp" or "Button" or "Machine" or "ItemExit" or "Furnace")
+            {
+                if (_currentTarget != hit.transform)
+                {
+                    _currentTarget = hit.transform;
+
+                    if (tag == "PickedUp")
+                    {
+                        _currentItemInfo = hit.transform.GetComponent<ItemInfo>();
+                        _currentItemData = _currentItemInfo != null ? _currentItemInfo.Info : null;
+                        UpdateItemText();
+                    }
+                    else
+                    {
+                        _currentItemInfo = null;
+                        _currentItemData = null;
+                        _text.text = "E";
+                    }
+                }
+                return; 
+            }
+        }
+        ClearItemInfo();
+    }
+    private void UpdateItemText()
+    {
+        if (_currentItemData == null)
+            return;
+
+        _currentItemData.itemLocName.GetLocalizedStringAsync()
+            .Completed += handle =>
+        {
+            if (_currentTarget == null)
+                return;
+
+            _text.text = "E \n" + handle.Result;
+        };
+    }
+    private void ClearItemInfo()
+    {
+        if (_currentTarget == null)
+            return;
+
+        _currentTarget = null;
+        _currentItemInfo = null;
+        _currentItemData = null;
+
+        _text.text = "";
     }
 }
