@@ -115,12 +115,56 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: <PrefabId>k__BackingField
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: NetworkBehaviours.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
       propertyPath: <AssetPathHash>k__BackingField
       value: 16836224687650971130
       objectReference: {fileID: 0}
     - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
       propertyPath: 'NetworkBehaviours.Array.data[0]'
       value: 
+      objectReference: {fileID: 8154484000802599679}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: 'NetworkBehaviours.Array.data[1]'
+      value: 
+      objectReference: {fileID: 837354768102787257}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: 'NetworkBehaviours.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1609706981067943639}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: SerializedTransformProperties.Position.x
+      value: -0.77000046
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: SerializedTransformProperties.Position.y
+      value: 1.3211745
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: SerializedTransformProperties.Position.z
+      value: 8.549999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: SerializedTransformProperties.Rotation.w
+      value: 0.70709866
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: SerializedTransformProperties.Rotation.x
+      value: -0.70709866
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: SerializedTransformProperties.Rotation.y
+      value: -0.003399733
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+      propertyPath: SerializedTransformProperties.Rotation.z
+      value: -0.0033997756
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6551716129300390673, guid: baae330438067e0419d7a407b1736ee2, type: 3}
@@ -151,9 +195,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccc5988f07fcd384aae50fc750275d64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutItemTake
-  _componentIndexCache: 255
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: 5251648796296458915}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 5251648796296458915}
   _tpManager: {fileID: 0}
   stage: 0
   flagCog: 0
@@ -170,9 +214,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a6a39c46bf52104ba8efe3100bce3f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.EmptyNetworkBehaviour
-  _componentIndexCache: 0
+  _componentIndexCache: 2
   _addedNetworkObject: {fileID: 5251648796296458915}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 5251648796296458915}
 --- !u!114 &5251648796296458915 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7205717373120212252, guid: baae330438067e0419d7a407b1736ee2, type: 3}
@@ -184,3 +228,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
+--- !u!114 &8154484000802599679 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6500041138649083200, guid: baae330438067e0419d7a407b1736ee2, type: 3}
+  m_PrefabInstance: {fileID: 3106994479621169087}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2627559746570883185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6a39c46bf52104ba8efe3100bce3f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.EmptyNetworkBehaviour

@@ -309,7 +309,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584070378769347390
+  _initializedTimestamp: -8584063364679076393
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -425,6 +425,7 @@ MonoBehaviour:
   listObjectsPosition:
   - {fileID: 8893406334983583051}
   - {fileID: 4906336848633628195}
+  _text: {fileID: 0}
 --- !u!1 &3824517178065019543
 GameObject:
   m_ObjectHideFlags: 0
@@ -824,7 +825,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584070378769347390
+  _initializedTimestamp: -8584063364679076393
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
