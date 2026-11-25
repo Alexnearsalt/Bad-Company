@@ -3,34 +3,31 @@ using FishNet.Object;
 
 public class CustomGravity : NetworkBehaviour
 {
-    [SerializeField] private Vector3 gravityDirection = new Vector3(0, -9.81f, 0);
-    private Rigidbody obj;
-    private Vector3 defaultGravity;
-    private float massObject; 
+    [SerializeField] private float forceGravity = 1.5f;
+    private Vector3 _gravityDirection;
+    private Rigidbody _obj;
+    private readonly Vector3 _zeroGravity;
 
     private void Start()
     {
-        obj = this.GetComponent<Rigidbody>();
-        obj.useGravity = false;
-        defaultGravity = gravityDirection;
-        massObject = obj.mass;
+        _obj = GetComponent<Rigidbody>();
+        _obj.useGravity = false;
     }
 
     private void FixedUpdate()
     {
-        obj.AddForce(gravityDirection * massObject, ForceMode.Force);
+        _obj.AddForce(_gravityDirection * forceGravity, ForceMode.Force);
     }
 
     public void SetGravity(Vector3 newGravity)
     {
-        obj.useGravity = false;
-        gravityDirection = newGravity;
-        //Debug.Log($"gravityDirection {gravityDirection} ");
+        _obj.useGravity = false;
+        _gravityDirection = newGravity;
     }
 
     public void ResetGravity()
     {
-        gravityDirection = new Vector3(0, 0, 0);
-        obj.useGravity = true;
+        _gravityDirection = _zeroGravity;
+        _obj.useGravity = true;
     }
 }
