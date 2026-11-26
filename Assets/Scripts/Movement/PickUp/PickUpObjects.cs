@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using FishNet;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
@@ -16,6 +16,7 @@ public class PickUpObjects : NetworkBehaviour
     [SerializeField] private float forceDrop = 10f;
     [SerializeField] private List<GameObject> listObjectsPosition;
     [SerializeField] private TMP_Text _text;
+    [SerializeField] private TargetBracket bracket;
 
     private GameObject selectObject;
     private Queue<GameObject> objectsPool = new Queue<GameObject>();
@@ -162,7 +163,7 @@ public class PickUpObjects : NetworkBehaviour
                 if (_currentTarget != hit.transform)
                 {
                     _currentTarget = hit.transform;
-
+                    bracket.SetTarget(hit.transform.gameObject);
                     if (tag == "PickedUp")
                     {
                         _currentItemInfo = hit.transform.GetComponent<ItemInfo>();
@@ -203,7 +204,7 @@ public class PickUpObjects : NetworkBehaviour
         _currentTarget = null;
         _currentItemInfo = null;
         _currentItemData = null;
-
+        bracket.SetTarget(null);
         _text.text = "";
     }
 }

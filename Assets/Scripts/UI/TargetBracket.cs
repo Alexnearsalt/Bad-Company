@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class TargetBracket : MonoBehaviour
 {
     [SerializeField] private RectTransform frame;
-    [SerializeField] private Camera cam;
+    [SerializeField] private CinemachineCamera vcam;
     [SerializeField] private float padding = 8f;
     [SerializeField] private Vector2 minSize = new Vector2(24f, 40f);
     [SerializeField] private bool clampToScreen = true;
@@ -18,7 +19,6 @@ public class TargetBracket : MonoBehaviour
 
     private void Awake()
     {
-        if (cam == null) cam = Camera.main;
         rootCanvas = frame.GetComponentInParent<Canvas>().rootCanvas;
         frame.gameObject.SetActive(false);
     }
@@ -34,20 +34,34 @@ public class TargetBracket : MonoBehaviour
         }
         hasTarget = targets.Count > 0;
         snap = true;
-        if (!hasTarget) frame.gameObject.SetActive(false);
+        if (!hasTarget) 
+            frame.gameObject.SetActive(false);
     }
 
     private void LateUpdate()
     {
-        if (!hasTarget) return;
+        if (!hasTarget) 
+            return;
+        if (vcam == null) 
+            vcam = transform.root.GetComponentInChildren<CinemachineCamera>(true);
+        if (vcam == null) 
+        {
+            frame.gameObject.SetActive(false); 
+            return; 
+        }
+        var lens = vcam.Lens;
+        float aspect = (float)Screen.width / Screen.height;
+        var view = Matrix4x4.Scale(new Vector3(1f, 1f, -1f)) * vcam.transform.worldToLocalMatrix;
+        var proj = Matrix4x4.Perspective(lens.FieldOfView, aspect, lens.NearClipPlane, lens.FarClipPlane);
+        var vp = proj * view;
         var min = new Vector2(float.MaxValue, float.MaxValue);
         var max = new Vector2(float.MinValue, float.MinValue);
         foreach (var r in targets)
         {
-            if (r == null) 
-            { 
-                SetTarget(null); 
-                return; 
+            if (r == null)
+            {
+                SetTarget(null);
+                return;
             }
             var b = r.localBounds;
             var t = r.transform;
@@ -57,12 +71,16 @@ public class TargetBracket : MonoBehaviour
                     (i & 1) == 0 ? -1 : 1,
                     (i & 2) == 0 ? -1 : 1,
                     (i & 4) == 0 ? -1 : 1));
-                var sp = cam.WorldToScreenPoint(t.TransformPoint(corner));
-                if (sp.z <= 0f) 
-                { 
-                    frame.gameObject.SetActive(false); 
-                    return; 
+                var w = t.TransformPoint(corner);
+                var clip = vp * new Vector4(w.x, w.y, w.z, 1f);
+                if (clip.w <= 0f)
+                {
+                    frame.gameObject.SetActive(false);
+                    return;
                 }
+                var sp = new Vector2(
+                    (clip.x / clip.w * 0.5f + 0.5f) * Screen.width,
+                    (clip.y / clip.w * 0.5f + 0.5f) * Screen.height);
                 min = Vector2.Min(min, sp);
                 max = Vector2.Max(max, sp);
             }
@@ -79,8 +97,8 @@ public class TargetBracket : MonoBehaviour
         var pos = center - size * 0.5f;
         if (snap || smooth <= 0f)
         {
-            curPos = pos; 
-            curSize = size; 
+            curPos = pos;
+            curSize = size;
             snap = false;
         }
         else
@@ -94,7 +112,7 @@ public class TargetBracket : MonoBehaviour
         var scale = rootCanvas.scaleFactor;
         frame.anchoredPosition = p / scale;
         frame.sizeDelta = s / scale;
-        if (!frame.gameObject.activeSelf) 
+        if (!frame.gameObject.activeSelf)
             frame.gameObject.SetActive(true);
     }
 }
