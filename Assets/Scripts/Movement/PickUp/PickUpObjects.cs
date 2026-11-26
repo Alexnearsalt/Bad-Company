@@ -1,12 +1,9 @@
-﻿using System;
-using FishNet;
+﻿using FishNet;
 using FishNet.Object;
-using FishNet.Object.Synchronizing;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
 
 public class PickUpObjects : NetworkBehaviour
@@ -163,9 +160,9 @@ public class PickUpObjects : NetworkBehaviour
                 if (_currentTarget != hit.transform)
                 {
                     _currentTarget = hit.transform;
-                    bracket.SetTarget(hit.transform.gameObject);
                     if (tag == "PickedUp")
                     {
+                        bracket.SetTarget(hit.transform.gameObject);
                         _currentItemInfo = hit.transform.GetComponent<ItemInfo>();
                         _currentItemData = _currentItemInfo != null ? _currentItemInfo.Info : null;
                         UpdateItemText();
