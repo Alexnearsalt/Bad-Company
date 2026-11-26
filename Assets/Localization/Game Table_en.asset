@@ -53,8 +53,8 @@ MonoBehaviour:
 
       Provides light.
 
-      Throw in firewood to keep
-      the light on.'
+      Throw in fuel to keep the
+      light on.'
     m_Metadata:
       m_Items: []
   - m_Id: 2052831465472

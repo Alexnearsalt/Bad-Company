@@ -27,16 +27,6 @@ public class PickUpObjects : NetworkBehaviour
     private ItemInfo _currentItemInfo;
     private ItemData _currentItemData;
 
-    // private void CheckOutObject()
-    // {
-    //
-    // }
-    //
-    // private void Update()
-    // {
-    //     CheckOutObject();
-    // }
-
     // ReSharper disable Unity.PerformanceAnalysis
     private void Update()
     {
@@ -130,20 +120,26 @@ public class PickUpObjects : NetworkBehaviour
         if (objectsPool.Count == 0)
             return;
         var obj = objectsPool.Peek();
+        var netObj = obj.GetComponent <NetworkObject>();
         var itemInfo = obj.GetComponent<ItemInfo>();
         if (itemInfo == null || !acceptor.CanAccept(itemInfo))
             return;
-        AcceptorRPC(acceptorBehaviour, obj);
+        AcceptorRPC(acceptorBehaviour, netObj);
         objectsPool.Dequeue();
         StartCoroutine(ClickCooldown());
     }
 
     [ServerRpc]
-    private void AcceptorRPC(NetworkBehaviour acceptorBehaviour, GameObject item)
+    private void AcceptorRPC(NetworkBehaviour acceptorBehaviour, NetworkObject item)
     {
         if (acceptorBehaviour is not IAcceptable acceptor)
             return;
         var itemInfo = item.GetComponent<ItemInfo>();
+        if (itemInfo == null) 
+        {
+            Debug.LogWarning($"AcceptorRPC: ItemInfo is missing on object {item.name}");
+            return;
+        }
         if (itemInfo == null || itemInfo.Info == null)
             return;
         if (!acceptor.CanAccept(itemInfo))
