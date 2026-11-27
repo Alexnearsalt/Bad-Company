@@ -4,7 +4,6 @@ using UnityEngine;
 public class ItemExit : NetworkBehaviour, IAcceptable
 {
     [SerializeField] private QuotaManager quotaManager;
-    [SerializeField] private ProgressManager progressManager;
 
     public bool CanAccept(ItemInfo item) => true;
     
@@ -18,6 +17,6 @@ public class ItemExit : NetworkBehaviour, IAcceptable
         }
 
         quotaManager.AddItem(info.Info);
-        progressManager.AddMoney(info.Info.price);
+        ProgressManager.Instance.AddMoney(info.Info.price);
     }
 }

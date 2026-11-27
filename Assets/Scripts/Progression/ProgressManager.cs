@@ -1,3 +1,4 @@
+using System;
 using FishNet;
 using FishNet.Managing;
 using FishNet.Object;
@@ -5,10 +6,11 @@ using UnityEngine;
 
 public class ProgressManager :NetworkBehaviour
 {
-    [SerializeField] private MoneyDisplayer _moneyDisplayer;
+    // [SerializeField] private MoneyDisplayer _moneyDisplayer;
     public static ProgressManager Instance { get; private set; }
     public GameProgress Data { get; private set; }
     private ProgressSave _save;
+    public Action DataChanged;
     
     private void Awake()
     {
@@ -29,8 +31,9 @@ public class ProgressManager :NetworkBehaviour
         //Подумать о реализации несеольких слотов, хз нужно или нет и как реализовать, но я подумаю
         _save = new ProgressSave("save.json");
         Data = _save.Load();
+        DataChanged?.Invoke();
         // Debug.Log(Data.money);
-        _moneyDisplayer.DisplayText(Data.money);
+        // _moneyDisplayer.DisplayText(Data.money);
     }
 
     public override void OnStopServer()
@@ -47,7 +50,8 @@ public class ProgressManager :NetworkBehaviour
 
         Data.money += amount;
         Save();
-        _moneyDisplayer.DisplayText(Data.money);
+        DataChanged?.Invoke();
+        // _moneyDisplayer.DisplayText(Data.money);
     }
 
     [Server]
@@ -57,6 +61,7 @@ public class ProgressManager :NetworkBehaviour
             return false;
 
         Data.money -= amount;
+        DataChanged?.Invoke();
         return true;
     }
 
