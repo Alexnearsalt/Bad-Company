@@ -425,7 +425,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584059850032955935
+  _initializedTimestamp: -8584058203878216440
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -656,4 +656,4 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 5938440945833305512}
   _networkObjectCache: {fileID: 5938440945833305512}
   player: {fileID: 568785096351438369}
-  forceGravity: 1
+  forceGravity: 10
