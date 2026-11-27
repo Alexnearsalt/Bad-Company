@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TargetBracket : MonoBehaviour
 {
@@ -10,6 +11,13 @@ public class TargetBracket : MonoBehaviour
     [SerializeField] private Vector2 minSize = new Vector2(24f, 40f);
     [SerializeField] private bool clampToScreen = true;
     [SerializeField] private float smooth = 25f;
+    [SerializeField] private Color color = new Color32(235, 240, 245, 220);
+    [SerializeField] private float thickness = 2f;
+    [SerializeField] private float armRatio = 0.4f;
+    [SerializeField] private float armMin = 30f;
+    [SerializeField] private float armMax = 220f;
+    [SerializeField, Range(0.1f, 0.5f)] private float maxArmFraction = 0.45f;
+    private readonly RectTransform[] lines = new RectTransform[8];
 
     private readonly List<Renderer> targets = new();
     private Canvas rootCanvas;
@@ -20,7 +28,47 @@ public class TargetBracket : MonoBehaviour
     private void Awake()
     {
         rootCanvas = frame.GetComponentInParent<Canvas>().rootCanvas;
+        var img = frame.GetComponent<Image>();
+        if (img != null) 
+            img.enabled = false;
+        BuildLines();
         frame.gameObject.SetActive(false);
+    }
+
+    private void BuildLines()
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            var a = new Vector2(i & 1, i >> 1);
+            lines[i * 2] = CreateLine("H" + i, a);
+            lines[i * 2 + 1] = CreateLine("V" + i, a);
+        }
+    }
+
+    private RectTransform CreateLine(string n, Vector2 anchor)
+    {
+        var go = new GameObject(n, typeof(RectTransform), typeof(Image));
+        var rt = (RectTransform)go.transform;
+        rt.SetParent(frame, false);
+        rt.SetAsFirstSibling();
+        rt.anchorMin = rt.anchorMax = rt.pivot = anchor;
+        rt.anchoredPosition = Vector2.zero;
+        var im = go.GetComponent<Image>();
+        im.color = color;
+        im.raycastTarget = false;
+        return rt;
+    }
+
+    private void UpdateLines(Vector2 sizePx, float scale)
+    {
+        var armX = Mathf.Round(Mathf.Min(Mathf.Clamp(sizePx.x * armRatio, armMin, armMax), sizePx.x * maxArmFraction));
+        var armY = Mathf.Round(Mathf.Min(Mathf.Clamp(sizePx.y * armRatio, armMin, armMax), sizePx.y * maxArmFraction));
+        var th = Mathf.Max(1f, Mathf.Round(thickness));
+        for (int i = 0; i < 4; i++)
+        {
+            lines[i * 2].sizeDelta = new Vector2(armX / scale, th / scale);
+            lines[i * 2 + 1].sizeDelta = new Vector2(th / scale, armY / scale);
+        }
     }
 
     public void SetTarget(GameObject go)
@@ -50,7 +98,7 @@ public class TargetBracket : MonoBehaviour
             return; 
         }
         var lens = vcam.Lens;
-        float aspect = (float)Screen.width / Screen.height;
+        var aspect = (float)Screen.width / Screen.height;
         var view = Matrix4x4.Scale(new Vector3(1f, 1f, -1f)) * vcam.transform.worldToLocalMatrix;
         var proj = Matrix4x4.Perspective(lens.FieldOfView, aspect, lens.NearClipPlane, lens.FarClipPlane);
         var vp = proj * view;
@@ -112,6 +160,7 @@ public class TargetBracket : MonoBehaviour
         var scale = rootCanvas.scaleFactor;
         frame.anchoredPosition = p / scale;
         frame.sizeDelta = s / scale;
+        UpdateLines(s, scale);
         if (!frame.gameObject.activeSelf)
             frame.gameObject.SetActive(true);
     }

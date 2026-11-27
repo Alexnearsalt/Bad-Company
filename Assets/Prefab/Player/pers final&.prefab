@@ -821,7 +821,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584058908632086719
+  _initializedTimestamp: -8584058068363477392
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -1064,3 +1064,9 @@ MonoBehaviour:
   minSize: {x: 24, y: 40}
   clampToScreen: 1
   smooth: 25
+  color: {r: 0.92156863, g: 0.9411765, b: 0.9607843, a: 0.8627451}
+  thickness: 2
+  armRatio: 0.2
+  armMin: 30
+  armMax: 220
+  maxArmFraction: 0.45
