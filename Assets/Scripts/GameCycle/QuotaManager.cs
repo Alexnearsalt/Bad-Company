@@ -150,10 +150,17 @@ public class QuotaManager : NetworkBehaviour
     {
         if (res)
             // Debug.Log("Succass together");
+        {
+            ProgressManager.Instance.Data.finishedQuota += 1;
             winCanvas.SetActive(true);
+        }
+            
         else
+        {
             // Debug.Log("Ass");
+            ProgressManager.Instance.Data.finishedQuota = 0;
             loseCanvas.SetActive(true);
+        }
     }
 
     private IEnumerator QuotaEndLogic()
