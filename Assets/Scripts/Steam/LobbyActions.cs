@@ -8,11 +8,27 @@ public class LobbyActions : MonoBehaviour
 {
     private const string GameScene = "NewWorkScene";
     private const string TutorialScene = "TutorialScene";
+    private const string HubScene = "HubScene";
     private static SteamLobbyManager Lobby => SteamLobbyManager.Instance;
     public event Action<bool> SwitchScenes;
     public void CreateLobby() => Lobby.CreateLobby();
     public void LeaveLobby() => Lobby.LeaveLobby();
     public void BackToMenu() => SceneLoader.Instance.GoToMenu();
+    public void GoToFactory() => SceneLoader.Instance.Load(GameScene);
+    public void GoToHub() => SceneLoader.Instance.Load(HubScene);
+    
+    public static LobbyActions Instance { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
 
     public void OpenInviteOverlay()
     {
@@ -30,7 +46,7 @@ public class LobbyActions : MonoBehaviour
             return;
         if (Lobby.CurrentLobby.Value.Owner.Id != SteamClient.SteamId)
             return;
-        SceneLoader.Instance.Load(GameScene);
+        SceneLoader.Instance.Load(HubScene);
     }
     
     public void OpenTutorial()

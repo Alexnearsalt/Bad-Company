@@ -11,7 +11,7 @@ public class MoneyDisplayer : NetworkBehaviour
 
     private void Awake() => amount.OnChange += OnAmountChanged;
 
-    public override void OnStartServer() => amount.Value = pending;
+    public override void OnStartServer() => amount.Value = ProgressManager.Instance.Data.money;
 
     public override void OnStartClient() => textField.SetText(amount.Value.ToString());
 

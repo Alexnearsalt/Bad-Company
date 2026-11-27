@@ -143,6 +143,7 @@ public class QuotaManager : NetworkBehaviour
         _quotaUI.StopTimer();
         var containsAll = reqItems.All(x =>  collectedItems.Value.Contains(x));
         DisplayResult(containsAll);
+        StartCoroutine(QuotaEndLogic());
     }
     [Client]
     private void DisplayResult(bool res)
@@ -154,6 +155,13 @@ public class QuotaManager : NetworkBehaviour
             // Debug.Log("Ass");
             loseCanvas.SetActive(true);
     }
+
+    private IEnumerator QuotaEndLogic()
+    {
+        yield return new WaitForSeconds(10f);
+        LobbyActions.Instance.GoToHub();
+    }
+    
     [ServerRpc(RequireOwnership = false)]
     public void StopQuota()
     {
