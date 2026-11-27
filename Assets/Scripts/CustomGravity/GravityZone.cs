@@ -4,7 +4,6 @@ using FishNet.Object;
 public class GravityZone : NetworkBehaviour
 {
     [SerializeField] private GameObject defaultGravity;
-    private float alignSpeed = 5f;
     private void OnTriggerEnter(Collider obj)
     {
         if (obj.TryGetComponent(out CustomGravity objCustomGravity))

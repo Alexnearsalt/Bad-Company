@@ -4,53 +4,41 @@ using FishNet.Object;
 public class CustomGravityPlayer : NetworkBehaviour
 {
     [SerializeField] private Rigidbody player;
-    [SerializeField] private float forceGravity = 2f;
-    private Vector3 gravityDirection;
-    private Vector3 defaultGravity = new Vector3(0, -9.81f, 0);
-    private float massObject;
-    private Coroutine flipPlayerCoroutine;
+    [SerializeField] private float forceGravity = 9.81f;
     private float alignSpeed = 10f;
+    private Vector3 gravityDirection;
+    private Vector3 _zeroGravity;
+    
 
     private void Start()
     {
-        defaultGravity = gravityDirection;
-        massObject = player.mass;
+        _zeroGravity = -player.transform.up;
     }
 
     private void FixedUpdate()
     {
-        player.AddForce(gravityDirection * forceGravity, ForceMode.Force);
+        player.AddForce(gravityDirection.normalized * forceGravity, ForceMode.Acceleration);
     }
 
-    [ServerRpc]
+    //[ServerRpc]
     public void SetGravity(Vector3 newGravity)
     {
         player.useGravity = false;
-        FlipPlayer(newGravity);
         gravityDirection = -newGravity;
+        FlipPlayer(gravityDirection);
     }
 
     public void ResetGravity()
     {
-        gravityDirection = defaultGravity;
+        gravityDirection = _zeroGravity;
         FlipPlayer(gravityDirection);
         player.useGravity = true;
     }
 
     private void FlipPlayer(Vector3 flipDirection)
     {
-        var targetUp = flipDirection.normalized;
-        var targetForward = Vector3.ProjectOnPlane(player.transform.forward, targetUp);
-
-        if (targetForward.sqrMagnitude < 0.0001f)
-        {
-            targetForward = Vector3.ProjectOnPlane(player.transform.right, targetUp);
-            if (targetForward.sqrMagnitude < 0.0001f)
-                targetForward = Vector3.ProjectOnPlane(Vector3.forward, targetUp);
-        }
-
-        targetForward.Normalize();
-        var targetRotation = Quaternion.LookRotation(targetForward, targetUp);
-        player.MoveRotation(Quaternion.Slerp(player.rotation, targetRotation, alignSpeed));
+        var targetUp = -flipDirection.normalized;
+        var targetRotation = Quaternion.FromToRotation(player.transform.up, targetUp);
+        player.MoveRotation(targetRotation * player.transform.rotation);
     }
 }

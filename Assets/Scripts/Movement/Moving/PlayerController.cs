@@ -100,13 +100,14 @@ public class PlayerController : NetworkBehaviour
 
     private void Move()  //(Vector2 dir)
     {
-        //var direction = new Vector3(dir.x, 0, dir.y).normalized;
         var direction = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
         direction = transform.TransformDirection(direction);
         var velocity = player.linearVelocity;
-        velocity.x = direction.x * playerSpeed;
-        velocity.z = direction.z * playerSpeed;
-        player.linearVelocity = velocity;
+        var targetMoveVelocity = direction * playerSpeed;
+        var gravityDir = -player.transform.up; 
+        var currentGravityVel = Vector3.Project(velocity, gravityDir);
+        targetMoveVelocity = Vector3.ProjectOnPlane(targetMoveVelocity, gravityDir);
+        player.linearVelocity = currentGravityVel + targetMoveVelocity;
     }
 
     private bool CheckGrounded()
