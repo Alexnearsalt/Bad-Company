@@ -425,7 +425,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584058203878216440
+  _initializedTimestamp: -8584058069310053829
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -635,8 +635,8 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 5938440945833305512}
   _networkObjectCache: {fileID: 5938440945833305512}
   Camera: {fileID: 7090252689607396691}
-  pickupDistance: 15
-  forceDrop: 3
+  pickupDistance: 25
+  forceDrop: 15
   listObjectsPosition:
   - {fileID: 1312077499599952943}
   - {fileID: 6911190599134555415}
@@ -656,4 +656,5 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 5938440945833305512}
   _networkObjectCache: {fileID: 5938440945833305512}
   player: {fileID: 568785096351438369}
-  forceGravity: 10
+  playerBody: {fileID: 39146410543206036}
+  forceGravity: 9.81
