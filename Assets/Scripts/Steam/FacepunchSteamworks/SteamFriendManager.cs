@@ -20,7 +20,8 @@ public class SteamFriendManager : MonoBehaviour
 
     private void OnGameLobbyJoinRequested(Lobby lobby, SteamId steamId)
     {
-        lobbyManager.JoinLobby(lobby.Id);
+        SteamLobbyManager.Instance.JoinLobby(lobby.Id);
+
     }
 
     private void OnLobbyInvite(Friend friend, Lobby lobby)
