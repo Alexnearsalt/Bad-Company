@@ -130,7 +130,6 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 6594778305973964426}
   _networkObjectCache: {fileID: 0}
-  zoneGravity: {x: 0, y: 9.81, z: 0}
   defaultGravity: {fileID: 4861742721318031491}
 --- !u!114 &6594778305973964426
 MonoBehaviour:

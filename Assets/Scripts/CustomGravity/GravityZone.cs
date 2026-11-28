@@ -4,8 +4,10 @@ using FishNet.Object;
 public class GravityZone : NetworkBehaviour
 {
     [SerializeField] private GameObject defaultGravity;
+    
     private void OnTriggerEnter(Collider obj)
     {
+        
         if (obj.TryGetComponent(out CustomGravity objCustomGravity))
         {
             objCustomGravity.SetGravity(-defaultGravity.transform.up);
@@ -13,11 +15,19 @@ public class GravityZone : NetworkBehaviour
 
         if (obj.TryGetComponent(out CustomGravityPlayer objCustomGravityPlayer))
         { 
-
             objCustomGravityPlayer.SetGravity(defaultGravity.transform.up);
         }
     }
 
+    private void OnTriggerStay(Collider obj)
+    {
+        if (obj.TryGetComponent(out CustomGravityPlayer objCustomGravityPlayer))
+        { 
+
+            //objCustomGravityPlayer.SetGravity(defaultGravity.transform.up);
+        }
+    }
+    
     private void OnTriggerExit(Collider obj)
     {
         if (obj.TryGetComponent(out CustomGravity customGravity))
