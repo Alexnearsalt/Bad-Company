@@ -31,12 +31,19 @@ public class SceneLoader : MonoBehaviour
         if (Instance != this) 
             return;
         InstanceFinder.ClientManager.OnClientConnectionState += OnClientState;
+        InstanceFinder.SceneManager.OnLoadEnd += OnSceneLoadEnd;
     }
 
     private void OnDestroy()
     {
         if (Instance == this && InstanceFinder.NetworkManager != null)
             InstanceFinder.ClientManager.OnClientConnectionState -= OnClientState;
+    }
+
+    private void OnSceneLoadEnd(SceneLoadEndEventArgs args)
+    {
+        if (!InGame && args.LoadedScenes.Length > 0) 
+            SetInGame(true);
     }
 
     public void Load(string sceneName)
