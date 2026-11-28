@@ -105,6 +105,15 @@ public class PlayerController : NetworkBehaviour
         targetMoveVelocity = Vector3.ProjectOnPlane(targetMoveVelocity, gravityDir);
         player.linearVelocity = currentGravityVel + targetMoveVelocity;
     }
+    
+    private void MouseRotate(Vector2 delta)
+    {
+        currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity * MouseSensitivityConst;
+        currenRotationAngleX += delta.x * SettingManager.MouseSensitivity * MouseSensitivityConst;
+        currenRotationAngleY = Math.Clamp(currenRotationAngleY, positiveAngleY, negativeAngleY);
+        player.transform.Rotate(Vector3.up, delta.x * SettingManager.MouseSensitivity * MouseSensitivityConst, Space.Self);
+        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
+    }
 
     private bool CheckGrounded()
     {
@@ -129,14 +138,6 @@ public class PlayerController : NetworkBehaviour
         player.AddForce(Physics.gravity * player.mass);
     }
 
-    private void MouseRotate(Vector2 delta)
-    {
-        currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity * MouseSensitivityConst;
-        currenRotationAngleX += delta.x * SettingManager.MouseSensitivity * MouseSensitivityConst;
-        currenRotationAngleY = Math.Clamp(currenRotationAngleY, positiveAngleY, negativeAngleY);
-        player.transform.Rotate(Vector3.up, delta.x * SettingManager.MouseSensitivity * MouseSensitivityConst, Space.Self);
-        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
-    }
 
     private void HideOwnBody()
     {
