@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -5825387952741474321}
   - component: {fileID: 1254962477519028929}
   - component: {fileID: 7937238146506809334}
+  - component: {fileID: -5325079432166883506}
   m_Layer: 0
   m_Name: Steel
   m_TagString: PickedUp
@@ -60,6 +61,7 @@ MonoBehaviour:
   - {fileID: -2561712677823895991}
   - {fileID: 3593936040741005529}
   - {fileID: -5825387952741474321}
+  - {fileID: -5325079432166883506}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -70,7 +72,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 1
-  _initializedTimestamp: -8584071817817519329
+  _initializedTimestamp: -8584056488490997332
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -96,7 +98,7 @@ MonoBehaviour:
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
-    Scale: {x: 2, y: 2, z: 2}
+    Scale: {x: 1, y: 1, z: 1}
     IsValid: 1
 --- !u!114 &-2561712677823895991
 MonoBehaviour:
@@ -218,11 +220,28 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-5325079432166883506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424394412260585945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 396c11ce0b20550409497ac9d514d2a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomGravity
+  _componentIndexCache: 3
+  _addedNetworkObject: {fileID: 914028940548652106}
+  _networkObjectCache: {fileID: 914028940548652106}
+  forceGravity: 9.81
+  obj: {fileID: 0}
 --- !u!1001 &3486805792115293751
 PrefabInstance:
   m_ObjectHideFlags: 0
