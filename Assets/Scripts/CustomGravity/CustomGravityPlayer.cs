@@ -7,7 +7,7 @@ public class CustomGravityPlayer : NetworkBehaviour
 {
     [SerializeField] private Rigidbody player;
     [SerializeField] private float forceGravity = 9.81f;
-    private readonly float AlignSpeed = 40f;
+    private readonly float AlignSpeed = 2.5f;
     private Vector3 _gravityDirection;
     private Vector3 _zeroGravity;
     private Coroutine _rotateCoroutine;
@@ -32,9 +32,8 @@ public class CustomGravityPlayer : NetworkBehaviour
 
     public void ResetGravity()
     {
-        _gravityDirection = _zeroGravity;
         StopCoroutine(_rotateCoroutine);
-        player.useGravity = true;
+        //player.useGravity = true;
     }
 
     private IEnumerator RotatePlayer(Vector3 flipDirection)
@@ -45,7 +44,7 @@ public class CustomGravityPlayer : NetworkBehaviour
         while (Quaternion.Angle(player.transform.rotation, targetRotation) > 0.1f)
         {
             var angleRotate =
-                Quaternion.RotateTowards(player.rotation, targetRotation, AlignSpeed * Time.deltaTime);
+                Quaternion.RotateTowards(player.rotation, targetRotation, AlignSpeed );
             player.MoveRotation(angleRotate);
             yield return new WaitForFixedUpdate();
         }
