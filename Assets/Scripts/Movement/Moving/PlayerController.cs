@@ -134,6 +134,8 @@ public class PlayerController : NetworkBehaviour
 
     private void MouseRotate(Vector2 delta)
     {
+        if(!IsOwner)
+            return;
         currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity * 0.1f;
         currenRotationAngleX += delta.x * SettingManager.MouseSensitivity * 0.1f;
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
