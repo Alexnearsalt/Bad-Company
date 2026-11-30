@@ -4,6 +4,8 @@ using UnityEngine;
 [DefaultExecutionOrder(-32000)]
 public class IndestructibleObject : MonoBehaviour
 {
+
+    //Под вопросом для UI элементов
     private static readonly HashSet<string> Alive = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
