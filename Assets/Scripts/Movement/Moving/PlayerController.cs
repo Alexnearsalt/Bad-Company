@@ -18,13 +18,14 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private float jumpSpeed = 2f;
     private Vector3 _moveDirection, _mouseDirection;
     private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenu, IsOpenMenuValue;
-    private float maxAngleY = 45f;
-    private float minAngleY = -25f;
+    private float positiveAngleY = -125f;
+    private float negativeAngleY = 45f;
     private float sensitivity = 100f;
     private float currenRotationAngleY;
     private float currenRotationAngleX;
     private GameInput _gameInput;
     private Collider _collider;
+    private const float MouseSensitivityConst = 0.1f;
 
 
     public bool IsGrounded { get; private set; }
@@ -52,12 +53,7 @@ public class PlayerController : NetworkBehaviour
     //Пришлось закомментить и вернуть большую часть старой логики, т.к сейчас работа с событиями доведена не до конца.
     //В противном случае я не могу работать с анимациями
     //Имеется ввиду, что опрос идет единожды и при зажатой клавише сила по новой не прикладывалась к игроку и мы стоппались.
-
-
-    private void Update()
-    {
-        //MouseRotate();
-    }
+    
 
     private void FixedUpdate()
     {
@@ -69,8 +65,8 @@ public class PlayerController : NetworkBehaviour
         Move();
         Drop();
         PickUp();
-        Jump();
-        Gravitation();
+        //Jump();
+        //Gravitation();
     }
 
     private void OnEnable()
@@ -100,19 +96,29 @@ public class PlayerController : NetworkBehaviour
 
     private void Move()  //(Vector2 dir)
     {
-        //var direction = new Vector3(dir.x, 0, dir.y).normalized;
-        var direction = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
-        direction = transform.TransformDirection(direction);
+        var directionPlayer = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
+        directionPlayer = transform.TransformDirection(directionPlayer);
         var velocity = player.linearVelocity;
-        velocity.x = direction.x * playerSpeed;
-        velocity.z = direction.z * playerSpeed;
-        player.linearVelocity = velocity;
+        var targetMoveVelocity = directionPlayer * playerSpeed;
+        var gravityDir = -player.transform.up; 
+        var currentGravityVel = Vector3.Project(velocity, gravityDir);
+        targetMoveVelocity = Vector3.ProjectOnPlane(targetMoveVelocity, gravityDir);
+        player.linearVelocity = currentGravityVel + targetMoveVelocity;
+    }
+    
+    private void MouseRotate(Vector2 delta)
+    {
+        currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity * MouseSensitivityConst;
+        currenRotationAngleX += delta.x * SettingManager.MouseSensitivity * MouseSensitivityConst;
+        currenRotationAngleY = Math.Clamp(currenRotationAngleY, positiveAngleY, negativeAngleY);
+        player.transform.Rotate(Vector3.up, delta.x * SettingManager.MouseSensitivity * MouseSensitivityConst, Space.Self);
+        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
     }
 
     private bool CheckGrounded()
     {
-        var b = _collider.bounds;
-        return Physics.Raycast(b.center, Vector3.down, b.extents.y + 0.1f, 
+        var bound = _collider.bounds;
+        return Physics.Raycast(bound.center, Vector3.down, bound.extents.y + 0.1f, 
             Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
     }
 
@@ -132,16 +138,6 @@ public class PlayerController : NetworkBehaviour
         player.AddForce(Physics.gravity * player.mass);
     }
 
-    private void MouseRotate(Vector2 delta)
-    {
-        if(!IsOwner)
-            return;
-        currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity * 0.1f;
-        currenRotationAngleX += delta.x * SettingManager.MouseSensitivity * 0.1f;
-        currenRotationAngleY = Math.Clamp(currenRotationAngleY, minAngleY, maxAngleY);
-        player.transform.localRotation = Quaternion.Euler(0, currenRotationAngleX, 0);
-        headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
-    }
 
     private void HideOwnBody()
     {

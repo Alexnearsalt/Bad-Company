@@ -10,7 +10,7 @@ public class PickUpObjects : NetworkBehaviour
 {
     [FormerlySerializedAs("cinemachineCamera")] [SerializeField] GameObject Camera;
     [SerializeField] private float pickupDistance = 15;
-    [SerializeField] private float forceDrop = 10f;
+    [SerializeField] private float forceDrop = 1f;
     [SerializeField] private List<GameObject> listObjectsPosition;
     [SerializeField] private TMP_Text _text;
     [SerializeField] private TargetBracket bracket;
@@ -62,10 +62,13 @@ public class PickUpObjects : NetworkBehaviour
     public void Drop()
     {
         if (objectsPool.Count == 0) return;
-
         var obj = objectsPool.Dequeue();
-        obj.GetComponent<Rigidbody>().isKinematic = false;
-        obj.GetComponent<Rigidbody>().AddForce(Camera.transform.forward * forceDrop, ForceMode.Impulse);
+        var rb = obj.GetComponent<Rigidbody>();
+        var cg = obj.GetComponent<CustomGravity>();
+        rb.isKinematic = false;
+        if (cg != null) cg.ResetGravity();
+        var direction = (Camera.transform.forward + Vector3.up * 0.15f).normalized;
+        rb.AddForce(direction * forceDrop, ForceMode.VelocityChange);
         obj.transform.parent = null;
         obj = null;
         isPickedUp = false;
