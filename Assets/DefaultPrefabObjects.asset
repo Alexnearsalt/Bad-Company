@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Managing.Object.DefaultPrefabObjects
   _prefabs:
   - {fileID: 5774166845426902069, guid: 5c6b8115395bac641972707d56f70c80, type: 3}
+  - {fileID: 6507115681922027435, guid: 8dced4894f3a2cc49b51fb269d106279, type: 3}
   - {fileID: 4420175533409494448, guid: bdd6d7c51b4dd294c9bc2968b6567d5a, type: 3}
   - {fileID: 62531499081355930, guid: bc7547c547c2b004f94d58c01b6c89aa, type: 3}
   - {fileID: 9210107260283426162, guid: cfa2e1f801cf59245bebd8be0df68607, type: 3}

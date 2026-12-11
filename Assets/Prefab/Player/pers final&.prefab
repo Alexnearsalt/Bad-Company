@@ -640,6 +640,8 @@ MonoBehaviour:
   listObjectsPosition:
   - {fileID: 1312077499599952943}
   - {fileID: 6911190599134555415}
+  _text: {fileID: 0}
+  bracket: {fileID: 0}
 --- !u!114 &723298339482991460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,5 +658,4 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 5938440945833305512}
   _networkObjectCache: {fileID: 5938440945833305512}
   player: {fileID: 568785096351438369}
-  playerBody: {fileID: 39146410543206036}
   forceGravity: 9.81

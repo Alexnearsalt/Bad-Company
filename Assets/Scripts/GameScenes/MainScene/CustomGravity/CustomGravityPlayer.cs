@@ -32,8 +32,7 @@ public class CustomGravityPlayer : NetworkBehaviour
 
     public void ResetGravity()
     {
-        StopCoroutine(_rotateCoroutine);
-        //player.useGravity = true;
+        if (_rotateCoroutine != null) StopCoroutine(_rotateCoroutine);
     }
 
     private IEnumerator RotatePlayer(Vector3 flipDirection)
