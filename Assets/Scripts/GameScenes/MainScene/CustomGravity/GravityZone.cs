@@ -7,7 +7,7 @@ public class GravityZone : NetworkBehaviour
     [SerializeField] private GameObject defaultGravity;
     private Collider _currentZone;
     private float timeCounter = 1f;
-    public float timeInside { get; private set; }
+    public float timeInside;
     private bool isInside;
     
     private void OnTriggerEnter(Collider other)
