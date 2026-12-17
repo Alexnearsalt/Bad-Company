@@ -5,41 +5,51 @@ using FishNet.Object;
 public class GravityZone : NetworkBehaviour
 {
     [SerializeField] private GameObject defaultGravity;
+    private Collider _currentZone;
+    private float timeCounter = 1f;
+    public float timeInside { get; private set; }
+    private bool isInside;
     
-    private void OnTriggerEnter(Collider obj)
+    private void OnTriggerEnter(Collider other)
     {
-        
-        if (obj.TryGetComponent(out CustomGravity objCustomGravity))
+        _currentZone = other;
+        if (other.TryGetComponent(out CustomGravity objCustomGravity))
         {
             objCustomGravity.SetGravity(-defaultGravity.transform.up);
         }
 
-        if (obj.TryGetComponent(out CustomGravityPlayer objCustomGravityPlayer))
+        if (other.TryGetComponent(out CustomGravityPlayer objCustomGravityPlayer))
         { 
             objCustomGravityPlayer.SetGravity(defaultGravity.transform.up);
+            timeInside = 0f;
+            isInside = true;
         }
     }
-    /// 
-    /// Если использовать OnTriggerStay, то нужно в CustomGravityPlayer сделать флаги,
-    /// чтобы скрипт не пылтался все время поворачивать перса
-    /// 
-     
-    //private void OnTriggerStay(Collider obj)
-    //{
-   //     if (obj.TryGetComponent(out CustomGravityPlayer objCustomGravityPlayer))
-   //     { 
-    //        //objCustomGravityPlayer.SetGravity(defaultGravity.transform.up);
-    //    }
-   // }
     
-    private void OnTriggerExit(Collider obj)
+    private void OnTriggerStay(Collider other)
     {
-        if (obj.TryGetComponent(out CustomGravity customGravity))
+        if (other.TryGetComponent(out CustomGravityPlayer objCustomGravityPlayer))
+        { 
+            timeInside += Time.deltaTime;
+            if (timeInside > timeCounter)
+            {
+                objCustomGravityPlayer.RotationPlayer();
+                timeInside = 0;
+            }
+        }
+    }
+    
+    private void OnTriggerExit(Collider other)
+    {
+        if (other != _currentZone) return;
+        _currentZone = null;
+        if (other.TryGetComponent(out CustomGravity customGravity))
         {
+            isInside = false;
             customGravity.ResetGravity();
         }
 
-        if (obj.TryGetComponent(out CustomGravityPlayer player))
+        if (other.TryGetComponent(out CustomGravityPlayer player))
         {
             player.ResetGravity();
         }

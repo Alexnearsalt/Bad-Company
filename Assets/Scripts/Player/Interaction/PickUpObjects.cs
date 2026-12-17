@@ -30,7 +30,7 @@ public class PickUpObjects : NetworkBehaviour
     {
         CheckObjectInfo();
     }
-    
+    //Сделать игнорирование для зоны гравитации через Raycast
     public void OnPickedUp()
     {
         if (_canClick)

@@ -46,8 +46,7 @@ public class PlayerController : NetworkBehaviour
     public override void OnStartClient()
     {
         //В старте запрещает
-        if (IsOwner)
-            HideOwnBody();
+        if (IsOwner) HideOwnBody();
     }
 
     //Пришлось закомментить и вернуть большую часть старой логики, т.к сейчас работа с событиями доведена не до конца.
@@ -94,7 +93,7 @@ public class PlayerController : NetworkBehaviour
         //SteamClient.Shutdown();
     }
 
-    private void Move()  //(Vector2 dir)
+    private void Move()
     {
         var directionPlayer = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
         directionPlayer = transform.TransformDirection(directionPlayer);

@@ -7,14 +7,17 @@ public class CustomGravityPlayer : NetworkBehaviour
 {
     [SerializeField] private Rigidbody player;
     [SerializeField] private float forceGravity = 9.81f;
+    private float forceGravityDefault;
     private readonly float AlignSpeed = 2.5f;
     private Vector3 _gravityDirection;
     private Vector3 _zeroGravity;
     private Coroutine _rotateCoroutine;
 
+
     private void Start()
     {
         _zeroGravity = -player.transform.up;
+        forceGravityDefault = forceGravity;
     }
 
     private void FixedUpdate()
@@ -27,7 +30,7 @@ public class CustomGravityPlayer : NetworkBehaviour
     {
         player.useGravity = false;
         _gravityDirection = -newGravity;
-        _rotateCoroutine = StartCoroutine(RotatePlayer(_gravityDirection));
+        _rotateCoroutine = StartCoroutine(RotatePlayer());
     }
 
     public void ResetGravity()
@@ -35,18 +38,22 @@ public class CustomGravityPlayer : NetworkBehaviour
         if (_rotateCoroutine != null) StopCoroutine(_rotateCoroutine);
     }
 
-    private IEnumerator RotatePlayer(Vector3 flipDirection)
+    public IEnumerator RotatePlayer()
     {
-        var delta = Quaternion.FromToRotation(player.transform.up, -flipDirection.normalized);
+        var delta = Quaternion.FromToRotation(player.transform.up, -_gravityDirection.normalized);
         var targetRotation = delta * player.transform.rotation;
-
-        while (Quaternion.Angle(player.transform.rotation, targetRotation) > 0.1f)
+        if (Quaternion.Angle(player.transform.rotation, targetRotation) > 0.1f)
         {
-            var angleRotate =
-                Quaternion.RotateTowards(player.rotation, targetRotation, AlignSpeed );
-            player.MoveRotation(angleRotate);
-            yield return new WaitForFixedUpdate();
+            while (Quaternion.Angle(player.transform.rotation, targetRotation) > 0.1f)
+            {
+                var angleRotate = Quaternion.RotateTowards(player.rotation, targetRotation, AlignSpeed);
+                player.MoveRotation(angleRotate);
+                yield return new WaitForFixedUpdate();
+            }
+            player.MoveRotation(targetRotation);
         }
-        player.MoveRotation(targetRotation);
+
+        StopCoroutine(RotatePlayer());
     }
+    public void RotationPlayer() => StartCoroutine(RotatePlayer());
 }
