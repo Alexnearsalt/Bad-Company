@@ -8,10 +8,11 @@ public class CustomGravityPlayer : NetworkBehaviour
     [SerializeField] private Rigidbody player;
     [SerializeField] private float forceGravity = 9.81f;
     private float forceGravityDefault;
-    private readonly float AlignSpeed = 2.5f;
+    private readonly float AlignSpeed = 1.5f;
     private Vector3 _gravityDirection;
     private Vector3 _zeroGravity;
     private Coroutine _rotateCoroutine;
+    private float groundCheckDistance = 4f;
 
 
     private void Start()
@@ -22,8 +23,14 @@ public class CustomGravityPlayer : NetworkBehaviour
 
     private void FixedUpdate()
     {
-        player.AddForce(_gravityDirection.normalized * forceGravity, ForceMode.Acceleration);
+        var gravityDir = _gravityDirection.normalized;
+        if (Physics.Raycast(player.position, gravityDir, out RaycastHit hit, groundCheckDistance))
+        {
+            var forceDir = -hit.normal;
+            player.AddForce(forceDir * forceGravity, ForceMode.Acceleration);
+        }
     }
+    
 
     //[ServerRpc]
     public void SetGravity(Vector3 newGravity)
@@ -33,9 +40,10 @@ public class CustomGravityPlayer : NetworkBehaviour
         _rotateCoroutine = StartCoroutine(RotatePlayer());
     }
 
-    public void ResetGravity()
+    public void ResetGravityPlayer()
     {
         if (_rotateCoroutine != null) StopCoroutine(_rotateCoroutine);
+        player.useGravity = true;
     }
 
     private IEnumerator RotatePlayer()
