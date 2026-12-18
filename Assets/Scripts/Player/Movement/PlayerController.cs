@@ -65,7 +65,6 @@ public class PlayerController : NetworkBehaviour
         Drop();
         PickUp();
         //Jump();
-        //Gravitation();
     }
 
     private void OnEnable()
@@ -95,13 +94,13 @@ public class PlayerController : NetworkBehaviour
 
     private void Move()
     {
+        if (!Physics.Raycast(transform.position, -player.transform.up, out RaycastHit hit, 1.5f)) return;
         var directionPlayer = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
         directionPlayer = transform.TransformDirection(directionPlayer);
         var velocity = player.linearVelocity;
-        var targetMoveVelocity = directionPlayer * playerSpeed;
         var gravityDir = -player.transform.up; 
+        var targetMoveVelocity = Vector3.ProjectOnPlane(directionPlayer , gravityDir).normalized * playerSpeed;
         var currentGravityVel = Vector3.Project(velocity, gravityDir);
-        targetMoveVelocity = Vector3.ProjectOnPlane(targetMoveVelocity, gravityDir);
         player.linearVelocity = currentGravityVel + targetMoveVelocity;
     }
     
@@ -132,12 +131,8 @@ public class PlayerController : NetworkBehaviour
         velocity.y = jumpSpeed;
         player.linearVelocity = velocity;
     }
-    private void Gravitation()
-    {
-        player.AddForce(Physics.gravity * player.mass);
-    }
 
-
+    
     private void HideOwnBody()
     {
         foreach (var r in GetComponentsInChildren<SkinnedMeshRenderer>())
