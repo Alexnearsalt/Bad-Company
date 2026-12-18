@@ -6,8 +6,8 @@ public class GravityZone : NetworkBehaviour
 {
     [SerializeField] private GameObject defaultGravity;
     private Collider _currentZone;
-    private float timeCounter = 2f;
-    public float timeInside;
+    private float timeCoup = 6f;
+    private float timeInside;
     private bool isInside;
     
     private void OnTriggerEnter(Collider other)
@@ -31,7 +31,7 @@ public class GravityZone : NetworkBehaviour
         if (other.TryGetComponent(out CustomGravityPlayer objCustomGravityPlayer))
         { 
             timeInside += Time.deltaTime;
-            if (timeInside > timeCounter)
+            if (timeInside > timeCoup)
             {
                 objCustomGravityPlayer.RotationPlayer();
                 timeInside = 0;
@@ -42,16 +42,16 @@ public class GravityZone : NetworkBehaviour
     private void OnTriggerExit(Collider other)
     {
         if (other != _currentZone) return;
-        _currentZone = null;
         if (other.TryGetComponent(out CustomGravity customGravity))
         {
+            _currentZone = null;
             isInside = false;
             customGravity.ResetGravity();
         }
 
         if (other.TryGetComponent(out CustomGravityPlayer player))
         {
-            player.ResetGravity();
+            player.ResetGravityPlayer();
         }
     }
 }
