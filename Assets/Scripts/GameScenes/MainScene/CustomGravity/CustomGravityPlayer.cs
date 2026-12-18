@@ -38,22 +38,38 @@ public class CustomGravityPlayer : NetworkBehaviour
         if (_rotateCoroutine != null) StopCoroutine(_rotateCoroutine);
     }
 
-    public IEnumerator RotatePlayer()
+    private IEnumerator RotatePlayer()
     {
         var delta = Quaternion.FromToRotation(player.transform.up, -_gravityDirection.normalized);
         var targetRotation = delta * player.transform.rotation;
-        if (Quaternion.Angle(player.transform.rotation, targetRotation) > 0.1f)
+
+        if (AngleY(player.transform.rotation, targetRotation) < 0.1f)
         {
-            while (Quaternion.Angle(player.transform.rotation, targetRotation) > 0.1f)
-            {
-                var angleRotate = Quaternion.RotateTowards(player.rotation, targetRotation, AlignSpeed);
-                player.MoveRotation(angleRotate);
-                yield return new WaitForFixedUpdate();
-            }
-            player.MoveRotation(targetRotation);
+            yield return null;
+            yield break;
         }
 
-        StopCoroutine(RotatePlayer());
+        while (AngleY(player.transform.rotation, targetRotation) > 0.1f)
+        {
+            var angleRotate = Quaternion.RotateTowards(player.rotation, targetRotation, AlignSpeed);
+            player.MoveRotation(angleRotate);
+            yield return new WaitForFixedUpdate();
+        }
+
+        player.MoveRotation(targetRotation);
     }
+
+    private float GetYaw(Quaternion rotation)
+    {
+        var forward = rotation * Vector3.forward;
+        forward.y = 0;
+        return Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
+    }
+
+    private float AngleY(Quaternion a, Quaternion b)
+    {
+        return Mathf.Abs(Mathf.DeltaAngle(GetYaw(a), GetYaw(b)));
+    }
+
     public void RotationPlayer() => StartCoroutine(RotatePlayer());
 }
