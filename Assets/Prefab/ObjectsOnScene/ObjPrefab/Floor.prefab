@@ -25,6 +25,10 @@ PrefabInstance:
       value: 49.503994
       objectReference: {fileID: 0}
     - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
+      propertyPath: m_Size.y
+      value: 0.2956705
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: m_Size.z
       value: 49.867004
       objectReference: {fileID: 0}
@@ -33,8 +37,12 @@ PrefabInstance:
       value: 0.0061244965
       objectReference: {fileID: 0}
     - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
+      propertyPath: m_Center.y
+      value: -0.35216475
+      objectReference: {fileID: 0}
+    - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: m_Center.z
-      value: 0.003037478
+      value: 0.0030384385
       objectReference: {fileID: 0}
     - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: m_IsTrigger
