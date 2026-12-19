@@ -5,13 +5,14 @@ using UnityEngine;
 
 public class MoneyDisplayer : NetworkBehaviour
 {
+    [Zenject.Inject] private ProgressManager progress;
     [SerializeField] private TMP_Text textField;
     private readonly SyncVar<int> amount = new();
     private int pending;
 
     private void Awake() => amount.OnChange += OnAmountChanged;
 
-    public override void OnStartServer() => amount.Value = ProgressManager.Instance.Data.money;
+    public override void OnStartServer() => amount.Value = progress.Data.money;
 
     public override void OnStartClient() => textField.SetText(amount.Value.ToString());
 

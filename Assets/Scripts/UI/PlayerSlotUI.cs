@@ -11,13 +11,46 @@ public class PlayerSlotUI : MonoBehaviour
     [SerializeField] private RawImage avatar;
     [SerializeField] private GameObject hostBadge;
 
+    private Texture2D avatarTexture;
+    private ulong memberId;
+    private int requestVersion;
+
     public async void Setup(Friend friend, bool isHost)
     {
         nickname.text = friend.Name;
         hostBadge.SetActive(isHost);
+        if (memberId == friend.Id.Value)
+            return;
+
+        ClearAvatar();
+        memberId = friend.Id.Value;
+        var version = requestVersion;
         var image = await GetAvatar(friend.Id);
-        if (image.HasValue)
-            avatar.texture = image.Value.Covert();
+        if (this == null || version != requestVersion)
+            return;
+        if (!image.HasValue)
+        {
+            memberId = 0;
+            return;
+        }
+
+        avatarTexture = image.Value.Covert();
+        avatar.texture = avatarTexture;
+    }
+
+    private void OnDisable() => ClearAvatar();
+
+    private void ClearAvatar()
+    {
+        requestVersion++;
+        memberId = 0;
+        if (avatarTexture == null)
+            return;
+
+        if (avatar != null)
+            avatar.texture = null;
+        Destroy(avatarTexture);
+        avatarTexture = null;
     }
 
     private static async Task<Steamworks.Data.Image?> GetAvatar(SteamId id)

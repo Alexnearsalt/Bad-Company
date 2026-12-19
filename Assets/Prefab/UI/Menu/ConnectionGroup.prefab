@@ -296,7 +296,6 @@ MonoBehaviour:
   - {fileID: 7934953671898769095}
   - {fileID: 6481758938206154534}
   startButton: {fileID: 7179903422315108830}
-  lobbyManager: {fileID: 0}
 --- !u!1 &5249175124812330946
 GameObject:
   m_ObjectHideFlags: 0

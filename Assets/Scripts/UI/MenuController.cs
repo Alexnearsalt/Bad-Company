@@ -1,58 +1,41 @@
-﻿using System;
+﻿using Steamworks.Data;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using Zenject;
 
 public class MenuController : MonoBehaviour
 {
+    private const int MainScreen = 0;
+    private const int LobbyScreen = 1;
+
     [SerializeField] private SwitchPanel panel;
-    [SerializeField] private Cursor cursor;
+    [Inject] private SteamLobbyManager lobby;
+    [Inject] private PauseMenu settings;
 
-    private bool IsOpenMenu, IsSceneLoaded, IsOpen;
-    private GameInput _gameInput;
-    private CharacterController _controller;
-
-    private void Awake()
-    {
-        _controller = new CharacterController();
-        _gameInput = new GameInput(_controller);
-    }
-    
     private void OnEnable()
     {
-        _controller.Enable();
-        _gameInput.OpenMenuUi += OnOpenMenu;
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        lobby.LobbyEntered += OnLobbyEntered;
+        lobby.LeftLobby += ShowMainMenu;
+        settings.Closed += ShowMainMenu;
     }
 
     private void OnDisable()
     {
-        _controller.Disable();
-        _gameInput.OpenMenuUi -= OnOpenMenu;
-        SceneManager.sceneLoaded -= OnSceneLoaded;
+        lobby.LobbyEntered -= OnLobbyEntered;
+        lobby.LeftLobby -= ShowMainMenu;
+        settings.Closed -= ShowMainMenu;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => IsOpen = false;
-
-    private static bool InGame()
+    private void OnLobbyEntered(Lobby _)
     {
-        return SceneLoader.Instance != null
-               && SceneManager.GetActiveScene().name != SceneLoader.Instance.MenuScene;
+        settings.Hide();
+        panel.OpenPanel(LobbyScreen);
     }
 
-    private void OnOpenMenu(bool value)
+    private void ShowMainMenu() => panel.OpenPanel(MainScreen);
+
+    public void OpenSettings()
     {
-        if (!value || !InGame()) 
-            return;
-        if (IsOpen)
-        {
-            panel.OpenSettingsMenu();
-            cursor.ShowCursor();
-        }
-        else
-        {
-            panel.CloseMenu();
-            cursor.HideCursor();
-        }
-        IsOpen = !IsOpen;
+        panel.HideAll();
+        settings.Show();
     }
 }

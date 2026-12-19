@@ -1,10 +1,11 @@
 ﻿using Steamworks;
 using Steamworks.Data;
 using UnityEngine;
+using Zenject;
 
 public class SteamFriendManager : MonoBehaviour
 {
-    [SerializeField] private SteamLobbyManager lobbyManager;
+    [Inject] private NetworkSession session;
 
     public void OnEnable()
     {
@@ -20,8 +21,7 @@ public class SteamFriendManager : MonoBehaviour
 
     private void OnGameLobbyJoinRequested(Lobby lobby, SteamId steamId)
     {
-        SteamLobbyManager.Instance.JoinLobby(lobby.Id);
-
+        session?.JoinLobby(lobby);
     }
 
     private void OnLobbyInvite(Friend friend, Lobby lobby)

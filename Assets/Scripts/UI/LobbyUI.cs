@@ -1,20 +1,25 @@
 ﻿using Steamworks;
 using Steamworks.Data;
 using UnityEngine;
+using Zenject;
 
 public class LobbyUI : MonoBehaviour
 {
     [SerializeField] private PlayerSlotUI[] slots;
     [SerializeField] private GameObject startButton;
 
-    private static SteamLobbyManager lobbyManager => SteamLobbyManager.Instance;
+    [Inject] private SteamLobbyManager lobbyManager;
 
     private void OnEnable()
     {
+        if (lobbyManager == null)
+            return;
         lobbyManager.LobbyEntered += OnLobbyEntered;
         lobbyManager.MemberJoined += OnMemberJoined;
         lobbyManager.MemberLeft += OnMemberLeft;
-        Refresh(0);
+        lobbyManager.OwnerChanged += Refresh;
+        lobbyManager.LeftLobby += Refresh;
+        Refresh();
     }
 
     private void OnDisable()
@@ -24,11 +29,14 @@ public class LobbyUI : MonoBehaviour
         lobbyManager.LobbyEntered -= OnLobbyEntered;
         lobbyManager.MemberJoined -= OnMemberJoined;
         lobbyManager.MemberLeft -= OnMemberLeft;
+        lobbyManager.OwnerChanged -= Refresh;
+        lobbyManager.LeftLobby -= Refresh;
     }
 
-    private void OnLobbyEntered(Lobby lobby) => Refresh(0);
-    private void OnMemberJoined(Friend friend) => Refresh(0);
+    private void OnLobbyEntered(Lobby lobby) => Refresh();
+    private void OnMemberJoined(Friend friend) => Refresh();
     private void OnMemberLeft(Friend friend) => Refresh(friend.Id.Value);
+    private void Refresh() => Refresh(0);
 
     private void Refresh(ulong leaverId)
     {
@@ -37,7 +45,7 @@ public class LobbyUI : MonoBehaviour
         if (lobbyManager.CurrentLobby.HasValue)
         {
             var lobby = lobbyManager.CurrentLobby.Value;
-            isHost = lobby.Owner.Id == SteamClient.SteamId;
+            isHost = lobbyManager.IsOwner;
             foreach (var member in lobby.Members)
             {
                 if (i >= slots.Length)

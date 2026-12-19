@@ -72,7 +72,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 1
-  _initializedTimestamp: -8584050527763228606
+  _initializedTimestamp: -8584038993894583893
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -91,7 +91,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 1
+  <PrefabId>k__BackingField: 10
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 5933953747499557038
   SceneId: 0
@@ -241,7 +241,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 914028940548652106}
   _networkObjectCache: {fileID: 914028940548652106}
   forceGravity: 9.81
-  obj: {fileID: 0}
+  obj: {fileID: 7937238146506809334}
 --- !u!1001 &3486805792115293751
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,96 +1,69 @@
-﻿using System;
-using FishNet;
+﻿using FishNet.Managing;
 using FishNet.Managing.Scened;
-using FishNet.Transporting;
-using Steamworks;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using Zenject;
 using UnitySceneManager = UnityEngine.SceneManagement.SceneManager;
 
 [DefaultExecutionOrder(-100)]
 public class SceneLoader : MonoBehaviour
 {
-    public static SceneLoader Instance { get; private set; }
+    private const string HubScene = "HubScene";
+    private const string FactoryScene = "NewWorkScene";
+    private const string TutorialScene = "TutorialScene";
 
-    [SerializeField] private SteamLobbyManager lobbyManager;
+    [Inject] private NetworkManager network;
     [SerializeField] private string menuScene = "ConnectionSceneSteam";
-    private SceneLoadData pendingLoad;
 
-    public string MenuScene => menuScene;
     public bool InGame { get; private set; }
-    public event Action<bool> InGameChanged;
+    public bool IsLoading { get; private set; }
 
-    private void Awake()
+    private void OnEnable()
     {
-        if (Instance != null) 
-            return;
-        Instance = this;
-    }
-
-    private void Start()
-    {
-        if (Instance != this) 
-            return;
-        InstanceFinder.ClientManager.OnClientConnectionState += OnClientState;
-        InstanceFinder.SceneManager.OnLoadEnd += OnSceneLoadEnd;
-    }
-
-    private void OnDestroy()
-    {
-        if (Instance == this && InstanceFinder.NetworkManager != null)
-            InstanceFinder.ClientManager.OnClientConnectionState -= OnClientState;
-    }
-
-    private void OnSceneLoadEnd(SceneLoadEndEventArgs args)
-    {
-        if (!InGame && args.LoadedScenes.Length > 0) 
-            SetInGame(true);
-    }
-
-    public void Load(string sceneName)
-    {
-        var nm = InstanceFinder.NetworkManager;
-        var sld = new SceneLoadData(sceneName) { ReplaceScenes = ReplaceOption.All };
-        SetInGame(true);
-        if (nm.IsServerStarted)
+        if (network == null || network.SceneManager == null)
         {
-            nm.SceneManager.LoadGlobalScenes(sld);
+            Debug.LogError("SceneLoader не получил NetworkManager из GameInstaller.", this);
             return;
         }
-        pendingLoad = sld;
-        nm.ClientManager.OnAuthenticated += OnClientAuthenticated;
-        nm.ServerManager.StartConnection();
-        nm.ClientManager.StartConnection(SteamClient.SteamId.ToString());
+
+        network.SceneManager.OnLoadStart += OnLoadStart;
+        network.SceneManager.OnQueueEnd += OnQueueEnd;
     }
 
-    private void OnClientAuthenticated()
+    private void OnDisable()
     {
-        var nm = InstanceFinder.NetworkManager;
-        nm.ClientManager.OnAuthenticated -= OnClientAuthenticated;
-        if (pendingLoad == null) 
+        if (network == null || network.SceneManager == null)
             return;
-        var sld = pendingLoad;
-        pendingLoad = null;
-        nm.SceneManager.LoadGlobalScenes(sld);
+        network.SceneManager.OnLoadStart -= OnLoadStart;
+        network.SceneManager.OnQueueEnd -= OnQueueEnd;
     }
 
-    public void GoToMenu()
+    private void OnLoadStart(SceneLoadStartEventArgs args)
     {
-        if (!InGame) 
+        IsLoading = true;
+        foreach (var target in args.QueueData.SceneLoadData.SceneLookupDatas)
+        {
+            if (target.NameOnly == HubScene || target.NameOnly == FactoryScene || target.NameOnly == TutorialScene)
+                InGame = true;
+        }
+    }
+
+    private void OnQueueEnd() => IsLoading = false;
+
+    public void GoToHub() => Load(HubScene);
+    public void GoToFactory() => Load(FactoryScene);
+    public void OpenTutorial() => Load(TutorialScene);
+
+    private void Load(string sceneName)
+    {
+        if (!network.IsServerStarted || IsLoading)
             return;
-        SetInGame(false);
-        lobbyManager.LeaveLobby();
-        UnitySceneManager.LoadScene(menuScene);
+        network.SceneManager.LoadGlobalScenes(new SceneLoadData(sceneName) { ReplaceScenes = ReplaceOption.All });
     }
 
-    private void OnClientState(ClientConnectionStateArgs args)
+    public AsyncOperation ReturnToMenu()
     {
-        if (args.ConnectionState == LocalConnectionState.Stopped)
-            GoToMenu();
-    }
-
-    private void SetInGame(bool value)
-    {
-        InGame = value;
-        InGameChanged?.Invoke(value);
+        InGame = false;
+        return UnitySceneManager.LoadSceneAsync(menuScene, LoadSceneMode.Single);
     }
 }

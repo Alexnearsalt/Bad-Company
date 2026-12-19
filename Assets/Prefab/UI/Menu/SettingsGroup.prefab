@@ -704,19 +704,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1128689437788177496}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SwitchPanel, Assembly-CSharp
-        m_MethodName: OpenSettingsControl
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &4649446390619925526
 GameObject:
   m_ObjectHideFlags: 0
@@ -958,19 +946,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8843537151296017690}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SwitchPanel, Assembly-CSharp
-        m_MethodName: OpenSettingsVideo
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
+      m_Calls: []
 --- !u!1 &5710582716285592079
 GameObject:
   m_ObjectHideFlags: 0
@@ -1091,19 +1067,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6995442824328779532}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SwitchPanel, Assembly-CSharp
-        m_MethodName: OpenSettingsAudio
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: AudioPanel
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &6397176218483673895
 GameObject:
   m_ObjectHideFlags: 0
@@ -1361,19 +1325,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4494116729635143046}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SwitchPanel, Assembly-CSharp
-        m_MethodName: OpenMainMenu
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
+      m_Calls: []
 --- !u!1 &7357879673845584715
 GameObject:
   m_ObjectHideFlags: 0
@@ -1737,19 +1689,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3094758360708684101}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SwitchPanel, Assembly-CSharp
-        m_MethodName: OpenSettingsInterface
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &9136930838643425249
 GameObject:
   m_ObjectHideFlags: 0
@@ -2005,8 +1945,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioPanel
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: -5938599684949486146, guid: 044f571da9d5c724486f1fae51fd4b4d, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2128,8 +2067,7 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: -8283503410200182975, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2243,8 +2181,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: VideoPanel
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 1867460198190791762, guid: bd5cabfc4495e604d85fdbde89240b5b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

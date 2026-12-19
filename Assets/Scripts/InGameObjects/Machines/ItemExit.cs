@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class ItemExit : NetworkBehaviour, IAcceptable
 {
+    [Zenject.Inject] private ProgressManager progress;
     [SerializeField] private QuotaManager quotaManager;
 
     public bool CanAccept(ItemInfo item) => true;
@@ -17,6 +18,6 @@ public class ItemExit : NetworkBehaviour, IAcceptable
         }
 
         quotaManager.AddItem(info.Info);
-        ProgressManager.Instance.AddMoney(info.Info.price);
+        progress.AddMoney(info.Info.price);
     }
 }

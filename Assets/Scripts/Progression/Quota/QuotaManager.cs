@@ -7,10 +7,13 @@ using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using UnityEngine;
+using Zenject;
 using Random = UnityEngine.Random;
 
 public class QuotaManager : NetworkBehaviour
 {
+    [Inject] private NetworkSession session;
+    [Inject] private ProgressManager progress;
     [SerializeField] private float quotaTimer = 30f;
     [SerializeField] private List<ItemData> itemsList = new();
     [SerializeField] private int itemsCount = 3;
@@ -151,14 +154,14 @@ public class QuotaManager : NetworkBehaviour
         if (res)
             // Debug.Log("Succass together");
         {
-            ProgressManager.Instance.Data.finishedQuota += 1;
+            progress.Data.finishedQuota += 1;
             winCanvas.SetActive(true);
         }
             
         else
         {
             // Debug.Log("Ass");
-            ProgressManager.Instance.Data.finishedQuota = 0;
+            progress.Data.finishedQuota = 0;
             loseCanvas.SetActive(true);
         }
     }
@@ -166,7 +169,7 @@ public class QuotaManager : NetworkBehaviour
     private IEnumerator QuotaEndLogic()
     {
         yield return new WaitForSeconds(10f);
-        LobbyActions.Instance.GoToHub();
+        session.GoToHub();
     }
     
     [ServerRpc(RequireOwnership = false)]

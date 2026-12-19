@@ -1,156 +1,154 @@
-﻿using FishNet;
+﻿using System;
 using Steamworks;
 using Steamworks.Data;
-using System;
 using UnityEngine;
 
 [DefaultExecutionOrder(-100)]
 public class SteamLobbyManager : MonoBehaviour
 {
+    private const string GameHostKey = "game_host";
     [SerializeField] private int maxPlayers = 4;
-    private Lobby? currentLobby;
-    private SteamId hostId;
+    private SteamId owner;
+    private bool cancelEntry;
+
+    public Lobby? CurrentLobby { get; private set; }
+    public bool IsEntering { get; private set; }
+    public bool IsOwner => CurrentLobby.HasValue && CurrentLobby.Value.Owner.Id == SteamClient.SteamId;
+
     public event Action<Lobby> LobbyEntered;
     public event Action<Friend> MemberJoined;
     public event Action<Friend> MemberLeft;
+    public event Action OwnerChanged;
+    public event Action<SteamId> GameStarted;
     public event Action LeftLobby;
 
-    public Lobby? CurrentLobby => currentLobby;
-
-    public static SteamLobbyManager Instance { get; private set; }
-
-    private void Awake()
+    private void OnEnable()
     {
-        if (Instance != null) 
-            return;
-        Instance = this;
-    }
-
-    public void OnEnable()
-    {
-        SteamMatchmaking.OnLobbyCreated += OnLobbyCreated;
-        SteamMatchmaking.OnLobbyEntered += OnLobbyEntered;
         SteamMatchmaking.OnLobbyMemberJoined += OnLobbyMemberJoined;
-        SteamMatchmaking.OnLobbyMemberLeave += OnLobbyMemberLeave;
-        SteamMatchmaking.OnLobbyMemberDisconnected += OnLobbyMemberDisconnected;
+        SteamMatchmaking.OnLobbyMemberLeave += OnMemberGone;
+        SteamMatchmaking.OnLobbyMemberDisconnected += OnMemberGone;
+        SteamMatchmaking.OnLobbyDataChanged += OnLobbyDataChanged;
     }
 
-    public void OnDisable()
+    private void OnDisable()
     {
-        SteamMatchmaking.OnLobbyCreated -= OnLobbyCreated;
-        SteamMatchmaking.OnLobbyEntered -= OnLobbyEntered;
         SteamMatchmaking.OnLobbyMemberJoined -= OnLobbyMemberJoined;
-        SteamMatchmaking.OnLobbyMemberLeave -= OnLobbyMemberLeave;
-        SteamMatchmaking.OnLobbyMemberDisconnected -= OnLobbyMemberDisconnected;
+        SteamMatchmaking.OnLobbyMemberLeave -= OnMemberGone;
+        SteamMatchmaking.OnLobbyMemberDisconnected -= OnMemberGone;
+        SteamMatchmaking.OnLobbyDataChanged -= OnLobbyDataChanged;
+        cancelEntry = true;
     }
 
-    public async void CreateLobby()
+    public void CreateLobby() => EnterLobby(null);
+    public void JoinLobby(Lobby invitation) => EnterLobby(invitation);
+
+    private async void EnterLobby(Lobby? invitation)
     {
-        if (currentLobby.HasValue)
+        if (IsEntering || CurrentLobby.HasValue || !SteamClient.IsValid)
             return;
+
+        IsEntering = true;
+        cancelEntry = false;
+        Lobby? result = null;
         try
         {
-            var result = await SteamMatchmaking.CreateLobbyAsync(maxPlayers);
-            if (!result.HasValue)
+            if (invitation.HasValue)
             {
-                Debug.Log("Не удалось создать лобби");
-                return;
+                var status = await invitation.Value.Join();
+                if (status != RoomEnter.Success)
+                {
+                    Debug.LogWarning($"Steam отказал во входе в лобби ({status})");
+                    return;
+                }
+                result = invitation;
             }
-            currentLobby = result.Value;
-            currentLobby.Value.SetFriendsOnly();
-            currentLobby.Value.SetJoinable(true);
+            else
+            {
+                result = await SteamMatchmaking.CreateLobbyAsync(maxPlayers);
+                if (!result.HasValue)
+                {
+                    Debug.LogWarning("Не удалось создать лобби Steam");
+                    return;
+                }
+            }
+
+            if (cancelEntry || !SteamClient.IsValid)
+                return;
+
+            var lobby = result.Value;
+            if (!invitation.HasValue)
+            {
+                lobby.SetFriendsOnly();
+                lobby.SetJoinable(true);
+            }
+            owner = lobby.Owner.Id;
+            CurrentLobby = lobby;
+            result = null;
+            LobbyEntered?.Invoke(lobby);
+            OnLobbyDataChanged(lobby);
         }
         catch (Exception e)
         {
-            Debug.Log(e.Message);
+            Debug.LogException(e);
+        }
+        finally
+        {
+            IsEntering = false;
+            if (result.HasValue && SteamClient.IsValid)
+                result.Value.Leave();
         }
     }
 
-    public async void JoinLobby(SteamId lobbyId)
+    public bool PublishGameHost()
     {
-        if (currentLobby.HasValue && currentLobby.Value.Id == lobbyId)
-            return;
-        LeaveLobby();
-        try
-        {
-            var result = await SteamMatchmaking.JoinLobbyAsync(lobbyId);
-            if (!result.HasValue)
-            {
-                Debug.Log("Не удалось присоединиться");
-                return;
-            }
-            currentLobby = result.Value;
-        }
-        catch (Exception e)
-        {
-            Debug.Log(e.Message);
-        }
+        return IsOwner && CurrentLobby.Value.SetData(GameHostKey, SteamClient.SteamId.ToString());
     }
 
     public void LeaveLobby()
     {
-        hostId = default;
-        if (InstanceFinder.IsClientStarted)
-        {
-            InstanceFinder.ClientManager.StopConnection();
-            Debug.Log("Client stopped");
-        }
-
-        if (InstanceFinder.IsServerStarted)
-        {
-            InstanceFinder.ServerManager.StopConnection(true);
-            Debug.Log("Server stopped");
-        }
-
-        if (!currentLobby.HasValue)
+        cancelEntry = true;
+        if (!CurrentLobby.HasValue)
             return;
-        currentLobby.Value.Leave();
-        currentLobby = null;
+
+        var lobby = CurrentLobby.Value;
+        CurrentLobby = null;
+        owner = default;
+        if (SteamClient.IsValid)
+            lobby.Leave();
+        LeftLobby?.Invoke();
     }
 
-    private void OnLobbyCreated(Result result, Lobby lobby)
-    {
-        if (result != Result.OK) 
-            return;
-        Debug.Log("Запускаем сервер");
-        InstanceFinder.ServerManager.StartConnection();
-        InstanceFinder.ClientManager.StartConnection(SteamClient.SteamId.ToString());
-    }
+    private bool IsCurrent(Lobby lobby) => CurrentLobby.HasValue && CurrentLobby.Value.Id == lobby.Id;
 
-    private void OnLobbyEntered(Lobby lobby)
+    private void OnLobbyDataChanged(Lobby lobby)
     {
-        currentLobby = lobby;
-        LobbyEntered?.Invoke(lobby);
-        if (lobby.Owner.Id == SteamClient.SteamId)
+        if (!IsCurrent(lobby))
             return;
-        hostId = lobby.Owner.Id;
-        InstanceFinder.ClientManager.StartConnection(lobby.Owner.Id.ToString());
 
+        if (owner != lobby.Owner.Id)
+        {
+            owner = lobby.Owner.Id;
+            OwnerChanged?.Invoke();
+        }
+
+        // После передачи лобби Steam может ещё хранить ID прежнего хоста.
+        if (owner.Value != 0 && owner != SteamClient.SteamId && lobby.GetData(GameHostKey) == owner.ToString())
+            GameStarted?.Invoke(owner);
     }
 
     private void OnLobbyMemberJoined(Lobby lobby, Friend friend)
     {
-        MemberJoined?.Invoke(friend);
+        if (IsCurrent(lobby))
+            MemberJoined?.Invoke(friend);
     }
 
-    private void OnLobbyMemberLeave(Lobby lobby, Friend friend)
+    private void OnMemberGone(Lobby lobby, Friend friend)
     {
-        OnMemberGone(friend);
-    }
-
-    private void OnLobbyMemberDisconnected(Lobby lobby, Friend friend)
-    {
-        OnMemberGone(friend);
-    }
-
-    private void OnMemberGone(Friend friend)
-    {
-        if (hostId.Value != 0 && friend.Id == hostId)
-        {
-            LeaveLobby();
-            LeftLobby?.Invoke();
+        if (!IsCurrent(lobby))
             return;
-        }
-        MemberLeft?.Invoke(friend);
+        if (friend.Id == SteamClient.SteamId)
+            LeaveLobby();
+        else
+            MemberLeft?.Invoke(friend);
     }
 }

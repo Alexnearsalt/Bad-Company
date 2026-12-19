@@ -1,14 +1,11 @@
-using System;
 using System.Collections.Generic;
-using UnityEngine;
 
-public static class SettingManager
+public sealed class SettingManager
 {
-    
-    public static float MouseSensitivity { get; set; } = 0.5f;
-    public static string Language { get; set; } = "en";
+    public const float DefaultMouseSensitivity = 0.5f;
+    public float MouseSensitivity { get; set; } = DefaultMouseSensitivity;
+    public string Language { get; set; } = "en";
 
-    
     private static readonly Dictionary<string, string> LangCodeMap = new()
     {
         { "Russian", "ru" },
@@ -16,8 +13,5 @@ public static class SettingManager
         { "German",  "de" },
     };
 
-    public static string ReturnLanguage(string language)
-    {
-        return LangCodeMap.GetValueOrDefault(language, language);
-    }
+    public string LanguageCode => LangCodeMap.GetValueOrDefault(Language, Language);
 }

@@ -7,6 +7,8 @@ using UnityEngine.Rendering;
 
 public class PlayerController : NetworkBehaviour
 {
+    [Zenject.Inject(Optional = true)] private SettingManager settings;
+    [Zenject.Inject(Optional = true)] private PauseMenu pauseMenu;
     [SerializeField] private Rigidbody player;
     [SerializeField] private GameObject playerObject;
     [SerializeField] private GameObject headPlayer;
@@ -17,7 +19,8 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private float jumpSpeed = 2f;
     private Vector3 _moveDirection, _mouseDirection;
-    private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenu, IsOpenMenuValue;
+    private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenuValue;
+    private bool IsOpenMenu => pauseMenu != null ? pauseMenu.IsOpen : IsOpenMenuValue;
     private float positiveAngleY = -125f;
     private float negativeAngleY = 45f;
     private float sensitivity = 100f;
@@ -33,14 +36,8 @@ public class PlayerController : NetworkBehaviour
     private void Awake()
     {
         _collider = player.GetComponent<Collider>();
-    }
-
-    private void Start()
-    {
         if (characterManager == null)
-        {
-            characterManager = FindObjectOfType<CharacterManager>();
-        }
+            characterManager = GetComponentInChildren<CharacterManager>(true);
     }
 
     public override void OnStartClient()
@@ -58,10 +55,16 @@ public class PlayerController : NetworkBehaviour
     {
         if (!IsOwner) return;
         IsGrounded = CheckGrounded();
-        animator.SetFloat("Speed", _moveDirection.sqrMagnitude > 0.01f ? playerSpeed : 0f);
+        var movement = IsOpenMenu ? Vector3.zero : _moveDirection;
+        animator.SetFloat("Speed", movement.sqrMagnitude > 0.01f ? playerSpeed : 0f);
         animator.SetBool("isGrounded", IsGrounded);
         animator.SetBool("isJumping", player.linearVelocity.y > 0.1f);
-        Move();
+        Move(movement);
+        if (IsOpenMenu)
+        {
+            IsJumpValue = IsDropValue = IsPuckUpValue = false;
+            return;
+        }
         Drop();
         PickUp();
         //Jump();
@@ -92,10 +95,10 @@ public class PlayerController : NetworkBehaviour
         //SteamClient.Shutdown();
     }
 
-    private void Move()
+    private void Move(Vector3 movement)
     {
         if (!Physics.Raycast(transform.position, -player.transform.up, out RaycastHit hit, 1.5f)) return;
-        var directionPlayer = new Vector3(_moveDirection.x, 0, _moveDirection.y).normalized;
+        var directionPlayer = new Vector3(movement.x, 0, movement.y).normalized;
         directionPlayer = transform.TransformDirection(directionPlayer);
         var velocity = player.linearVelocity;
         var gravityDir = -player.transform.up; 
@@ -106,10 +109,12 @@ public class PlayerController : NetworkBehaviour
     
     private void MouseRotate(Vector2 delta)
     {
-        currenRotationAngleY += -delta.y * SettingManager.MouseSensitivity * MouseSensitivityConst;
-        currenRotationAngleX += delta.x * SettingManager.MouseSensitivity * MouseSensitivityConst;
+        // В отдельной тестовой сцене можно запустить игрока без стартового меню.
+        var mouseScale = (settings?.MouseSensitivity ?? SettingManager.DefaultMouseSensitivity) * MouseSensitivityConst;
+        currenRotationAngleY += -delta.y * mouseScale;
+        currenRotationAngleX += delta.x * mouseScale;
         currenRotationAngleY = Math.Clamp(currenRotationAngleY, positiveAngleY, negativeAngleY);
-        player.transform.Rotate(Vector3.up, delta.x * SettingManager.MouseSensitivity * MouseSensitivityConst, Space.Self);
+        player.transform.Rotate(Vector3.up, delta.x * mouseScale, Space.Self);
         headPlayer.transform.localRotation = Quaternion.Euler(currenRotationAngleY, 0, 0);
     }
 
@@ -159,13 +164,12 @@ public class PlayerController : NetworkBehaviour
 
     private void OpenMenu(bool value)
     {
-        IsOpenMenu = value;
+        IsOpenMenuValue = value;
     }
 
     private void OnMove(Vector2 delta)
     {
-        if (IsOpenMenu) return;
-        _moveDirection = IsOpenMenu ? Vector3.zero : (Vector3)delta;
+        _moveDirection = delta;
     }
 
     private void OnMouseRotation(Vector2 delta)
@@ -182,6 +186,6 @@ public class PlayerController : NetworkBehaviour
             IsJumpValue = true;
     }
 
-    private void OnPuckUp(bool value) => IsPuckUpValue = value;
-    private void OnDrop(bool value) => IsDropValue = value;
+    private void OnPuckUp(bool value) => IsPuckUpValue = value && !IsOpenMenu;
+    private void OnDrop(bool value) => IsDropValue = value && !IsOpenMenu;
 }

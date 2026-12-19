@@ -1,5 +1,4 @@
-﻿using FishNet;
-using FishNet.Object;
+﻿using FishNet.Object;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -146,7 +145,7 @@ public class PickUpObjects : NetworkBehaviour
         if (!acceptor.CanAccept(itemInfo))
             return;
         acceptor.AcceptItem(itemInfo);
-        InstanceFinder.ServerManager.Despawn(item);
+        ServerManager.Despawn(item);
     }
     
     private void CheckObjectInfo()

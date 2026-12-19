@@ -1,12 +1,9 @@
 ﻿using UnityEngine;
-using FishNet;
+using Zenject;
 
 public class HubButton : MonoBehaviour
 {
-    public void GoToFactory()
-    {
-        if (!InstanceFinder.IsServerStarted)
-            return;
-        LobbyActions.Instance.GoToFactory();
-    }
+    [Inject] private NetworkSession session;
+
+    public void GoToFactory() => session.GoToFactory();
 }

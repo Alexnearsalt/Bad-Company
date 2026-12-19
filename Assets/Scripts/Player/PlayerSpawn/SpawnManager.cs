@@ -1,7 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using FishNet;
+﻿using System.Collections.Generic;
 using FishNet.Connection;
 using FishNet.Managing;
 using FishNet.Managing.Scened;
@@ -12,24 +9,17 @@ public class SpawnManager : MonoBehaviour
 {
     [SerializeField] private NetworkObject playerPrefab;
 
-    private Transform[] spawnPoints;
-    private NetworkManager nm;
+    [Zenject.Inject] private NetworkManager nm;
+    [Zenject.Inject] private List<SpawnPoint> spawnPoints;
     private readonly HashSet<NetworkConnection> spawned = new();
 
-    private IEnumerator Start()
+    private void Start()
     {
-        yield return new WaitUntil(() => InstanceFinder.NetworkManager != null);
-        nm = InstanceFinder.NetworkManager;
+        if (nm == null || !nm.IsServerStarted)
+            return;
 
-        // на чистом клиенте спавнить нечего
-        if (!nm.IsServerStarted) yield break;
-
-        // точки спавна берём из этой же сцены, вручную назначать не нужно
-        spawnPoints = FindObjectsByType<SpawnPoint>(FindObjectsSortMode.None)
-            .Where(p => p.gameObject.scene == gameObject.scene)
-            .OrderBy(p => p.name)
-            .Select(p => p.transform)
-            .ToArray();
+        spawnPoints.RemoveAll(point => !point.gameObject.activeInHierarchy);
+        spawnPoints.Sort((a, b) => string.Compare(a.name, b.name, System.StringComparison.CurrentCulture));
 
         nm.SceneManager.OnClientPresenceChangeEnd += OnPresenceChanged;
 
@@ -63,9 +53,9 @@ public class SpawnManager : MonoBehaviour
 
         Vector3 pos;
         Quaternion rot;
-        if (spawnPoints.Length > 0)
+        if (spawnPoints.Count > 0)
         {
-            var point = spawnPoints[(spawned.Count - 1) % spawnPoints.Length];
+            var point = spawnPoints[(spawned.Count - 1) % spawnPoints.Count].transform;
             pos = point.position;
             rot = point.rotation;
         }
@@ -76,7 +66,7 @@ public class SpawnManager : MonoBehaviour
             rot = Quaternion.identity;
         }
 
-        Debug.Log($"[Spawn] points={spawnPoints.Length}, pos={pos}");
+        Debug.Log($"[Spawn] points={spawnPoints.Count}, pos={pos}");
 
         var nob = Instantiate(playerPrefab, pos, rot);
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(nob.gameObject, gameObject.scene);
