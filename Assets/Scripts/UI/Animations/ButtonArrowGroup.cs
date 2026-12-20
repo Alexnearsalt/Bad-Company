@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class ButtonArrowGroup : MonoBehaviour
 {
     [SerializeField] private RectTransform arrowPrefab;
+    [Tooltip("Horizontal travel towards the label. Gap is the starting distance.")]
     [SerializeField] private Vector2 shift = new Vector2(14f, 0f);
     [SerializeField] private float gap = 12f;
     [SerializeField] private bool arrowOnRight;
@@ -20,16 +21,25 @@ public class ButtonArrowGroup : MonoBehaviour
         public RectTransform Root;
         public CanvasGroup Group;
         public TMP_Text Label;
-        public Vector2 BasePos;
+        public Action<bool> HoverHandler;
+        public Action<TMP_TextInfo> TextHandler;
+        public Vector3 BasePos;
+        public Vector3 Offset;
+        public bool Hovered;
         public Tween Move;
         public Tween Fade;
     }
 
     private readonly Dictionary<HoverArrow, Arrow> arrows = new();
-    private readonly Dictionary<HoverArrow, System.Action<bool>> handlers = new();
 
     private void Awake()
     {
+        if (arrowPrefab == null)
+        {
+            Debug.LogError("ButtonArrowGroup requires an arrow prefab.", this);
+            return;
+        }
+
         foreach (var selectable in GetComponentsInChildren<Selectable>(true))
             Register(selectable);
     }
@@ -42,26 +52,33 @@ public class ButtonArrowGroup : MonoBehaviour
         if (arrows.ContainsKey(relay))
             return;
         relay.ReactToSelection = reactToSelection;
-        var arrow = CreateArrow(selectable);
+        var arrow = new Arrow();
         arrows.Add(relay, arrow);
-        Action<bool> handler = hovered =>
+        arrow.HoverHandler = hovered =>
         {
-            if (hovered && selectable.IsInteractable())
+            if (hovered && isActiveAndEnabled && selectable.IsInteractable())
+            {
+                if (arrow.Root == null)
+                    CreateArrow(selectable, arrow);
                 Show(arrow);
-            else
+            }
+            else if (arrow.Root != null)
                 Hide(arrow);
         };
-        handlers.Add(relay, handler);
-        relay.HoverChanged += handler;
+        relay.HoverChanged += arrow.HoverHandler;
     }
 
-    private Arrow CreateArrow(Selectable selectable)
+    private void CreateArrow(Selectable selectable, Arrow arrow)
     {
         var label = selectable.GetComponentInChildren<TMP_Text>(true);
         var parent = label != null ? label.rectTransform : selectable.transform;
         var root = Instantiate(arrowPrefab, parent, false);
         root.name = "HoverArrow";
-        root.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        // The prefab points right. Keep its tip at the pivot on either side.
+        root.pivot = new Vector2(1f, 0.5f);
+        if (!root.TryGetComponent<LayoutElement>(out var layout))
+            layout = root.gameObject.AddComponent<LayoutElement>();
+        layout.ignoreLayout = true;
         foreach (var g in root.GetComponentsInChildren<Graphic>(true))
             g.raycastTarget = false;
         var group = root.GetComponent<CanvasGroup>();
@@ -69,49 +86,70 @@ public class ButtonArrowGroup : MonoBehaviour
             group = root.gameObject.AddComponent<CanvasGroup>();
         group.alpha = 0f;
 
-        var arrow = new Arrow
+        arrow.Root = root;
+        arrow.Group = group;
+        arrow.Label = label;
+        if (label != null)
         {
-            Root = root,
-            Group = group,
-            Label = label,
-            BasePos = root.anchoredPosition
-        };
-        root.gameObject.SetActive(false);
-        return arrow;
+            arrow.TextHandler = _ =>
+            {
+                if (arrow.Hovered)
+                    Place(arrow, label.textBounds);
+            };
+            label.OnPreRenderText += arrow.TextHandler;
+        }
     }
 
-    private void Place(Arrow a)
+    private void Place(Arrow a, Bounds bounds)
     {
-        if (a.Label == null || string.IsNullOrEmpty(a.Label.text))
+        if (bounds.size.x <= 0f || bounds.size.y <= 0f)
             return;
-        a.Label.ForceMeshUpdate();
-        var bounds = a.Label.textBounds;
-        var pos = a.Root.localPosition;
-        pos.x = arrowOnRight ? bounds.max.x + gap : bounds.min.x - gap;
-        pos.y = bounds.center.y;
-        a.Root.localPosition = pos;
 
-        a.BasePos = a.Root.anchoredPosition;
-    }
+        var distance = Mathf.Max(0f, gap);
+        var x = arrowOnRight ? bounds.max.x + distance : bounds.min.x - distance;
+        a.BasePos = new Vector3(x, bounds.center.y, 0f);
+        a.Root.localPosition = a.BasePos + a.Offset;
+        if (a.Move != null)
+            return;
 
-    private void Show(Arrow a)
-    {
-        Kill(a);
-        a.Root.gameObject.SetActive(true);
-        Place(a);
-        a.Root.anchoredPosition = a.BasePos;
+        var travel = Mathf.Min(Mathf.Abs(shift.x), distance);
+        var delta = new Vector3(arrowOnRight ? -travel : travel, shift.y, 0f);
         a.Fade = a.Group.DOFade(1f, fadeTime).SetUpdate(true);
-        a.Move = a.Root
-            .DOAnchorPos(a.BasePos + shift, halfPeriod)
+        a.Move = DOVirtual.Float(0f, 1f, halfPeriod, progress =>
+            {
+                a.Offset = delta * progress;
+                a.Root.localPosition = a.BasePos + a.Offset;
+            })
             .SetEase(Ease.InOutSine)
             .SetLoops(-1, LoopType.Yoyo)
             .SetUpdate(true);
     }
 
+    private void Show(Arrow a)
+    {
+        Kill(a);
+        a.Hovered = true;
+        a.Offset = Vector3.zero;
+        var scale = a.Root.localScale;
+        scale.x = arrowOnRight ? -Mathf.Abs(scale.x) : Mathf.Abs(scale.x);
+        a.Root.localScale = scale;
+        a.Root.gameObject.SetActive(true);
+        if (a.Label == null)
+        {
+            Rect rect = ((RectTransform)a.Root.parent).rect;
+            Place(a, new Bounds(rect.center, rect.size));
+        }
+        else if (!a.Label.havePropertiesChanged && !string.IsNullOrEmpty(a.Label.text))
+            Place(a, a.Label.textBounds);
+        else
+            a.Group.alpha = 0f; // Wait for TMP to finish layout and generate the label.
+    }
+
     private void Hide(Arrow a)
     {
-        if (!a.Root.gameObject.activeSelf)
+        if (!a.Hovered)
             return;
+        a.Hovered = false;
         Kill(a);
         a.Fade = a.Group.DOFade(0f, fadeTime)
             .SetUpdate(true)
@@ -122,13 +160,18 @@ public class ButtonArrowGroup : MonoBehaviour
     {
         a.Move?.Kill();
         a.Fade?.Kill();
+        a.Move = null;
+        a.Fade = null;
     }
 
     private void OnDisable()
     {
         foreach (var a in arrows.Values)
         {
+            a.Hovered = false;
             Kill(a);
+            if (a.Root == null)
+                continue;
             a.Group.alpha = 0f;
             a.Root.gameObject.SetActive(false);
         }
@@ -136,10 +179,13 @@ public class ButtonArrowGroup : MonoBehaviour
 
     private void OnDestroy()
     {
-        foreach (var pair in handlers)
+        foreach (var pair in arrows)
+        {
             if (pair.Key != null)
-                pair.Key.HoverChanged -= pair.Value;
-        foreach (var a in arrows.Values)
-            Kill(a);
+                pair.Key.HoverChanged -= pair.Value.HoverHandler;
+            if (pair.Value.Label != null)
+                pair.Value.Label.OnPreRenderText -= pair.Value.TextHandler;
+            Kill(pair.Value);
+        }
     }
 }

@@ -72,6 +72,12 @@ public sealed class NetworkSession : IDisposable
             lobby.CreateLobby();
     }
 
+    public void OpenInviteOverlay()
+    {
+        if (SteamClient.IsValid && lobby.CurrentLobby.HasValue)
+            SteamFriends.OpenGameInviteOverlay(lobby.CurrentLobby.Value.Id);
+    }
+
     public void JoinLobby(Lobby invitation)
     {
         if (state != State.Idle || lobby.IsEntering)

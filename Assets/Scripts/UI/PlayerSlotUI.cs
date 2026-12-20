@@ -1,6 +1,5 @@
-﻿using Steamworks;
-using System;
-using System.Threading.Tasks;
+﻿using System;
+using Steamworks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,79 +7,82 @@ using UnityEngine.UI;
 public class PlayerSlotUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI nickname;
-    [SerializeField] private RawImage avatar;
-    [SerializeField] private GameObject hostBadge;
+    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private TMP_Text volumeText;
+    [SerializeField] private Button decreaseButton;
+    [SerializeField] private Button increaseButton;
 
-    private Texture2D avatarTexture;
+    private const int Step = 10;
     private ulong memberId;
-    private int requestVersion;
+    private int volume;
 
-    public async void Setup(Friend friend, bool isHost)
+    public event Action<ulong, int> VolumeChanged;
+
+    private void Awake()
     {
-        nickname.text = friend.Name;
-        hostBadge.SetActive(isHost);
-        if (memberId == friend.Id.Value)
+        if (volumeSlider == null)
             return;
 
-        ClearAvatar();
+        volumeSlider.minValue = 0;
+        volumeSlider.maxValue = 100 / Step;
+        volumeSlider.wholeNumbers = true;
+    }
+
+    private void OnEnable()
+    {
+        if (volumeSlider != null)
+            volumeSlider.onValueChanged.AddListener(OnSliderChanged);
+        if (decreaseButton != null)
+            decreaseButton.onClick.AddListener(Decrease);
+        if (increaseButton != null)
+            increaseButton.onClick.AddListener(Increase);
+    }
+
+    private void OnDisable()
+    {
+        if (volumeSlider != null)
+            volumeSlider.onValueChanged.RemoveListener(OnSliderChanged);
+        if (decreaseButton != null)
+            decreaseButton.onClick.RemoveListener(Decrease);
+        if (increaseButton != null)
+            increaseButton.onClick.RemoveListener(Increase);
+    }
+
+    public void Setup(Friend friend, int percent)
+    {
         memberId = friend.Id.Value;
-        var version = requestVersion;
-        var image = await GetAvatar(friend.Id);
-        if (this == null || version != requestVersion)
-            return;
-        if (!image.HasValue)
+        if (nickname != null)
         {
-            memberId = 0;
-            return;
+            nickname.richText = false;
+            nickname.text = friend.Name;
         }
-
-        avatarTexture = image.Value.Covert();
-        avatar.texture = avatarTexture;
+        SetVolume(percent);
     }
 
-    private void OnDisable() => ClearAvatar();
+    private void OnSliderChanged(float value) => ChangeVolume(Mathf.RoundToInt(value) * Step);
+    private void Decrease() => ChangeVolume(volume - Step);
+    private void Increase() => ChangeVolume(volume + Step);
 
-    private void ClearAvatar()
+    private void ChangeVolume(int percent)
     {
-        requestVersion++;
-        memberId = 0;
-        if (avatarTexture == null)
+        percent = Mathf.Clamp(percent, 0, 100);
+        if (memberId == 0 || percent == volume)
             return;
 
-        if (avatar != null)
-            avatar.texture = null;
-        Destroy(avatarTexture);
-        avatarTexture = null;
+        SetVolume(percent);
+        VolumeChanged?.Invoke(memberId, volume);
     }
 
-    private static async Task<Steamworks.Data.Image?> GetAvatar(SteamId id)
+    private void SetVolume(int percent)
     {
-        try
-        {
-            return await SteamFriends.GetLargeAvatarAsync(id);
-        }
-        catch (Exception e)
-        {
-            Debug.Log(e);
-            return null;
-        }
-    }
-}
-
-public static class SteamImageExtensions
-{
-    public static Texture2D Covert(this Steamworks.Data.Image image)
-    {
-        var avatar = new Texture2D((int)image.Width, (int)image.Height, TextureFormat.ARGB32, false);
-        avatar.filterMode = FilterMode.Trilinear;
-        for (int x = 0; x < image.Width; x++)
-            for (int y = 0; y < image.Height; y++)
-            {
-                var p = image.GetPixel(x, y);
-                avatar.SetPixel(x, (int)image.Height - y,
-                    new UnityEngine.Color(p.r / 255.0f, p.g / 255.0f, p.b / 255.0f, p.a / 255.0f));
-            }
-        avatar.Apply();
-        return avatar;
+        volume = percent;
+        if (volumeSlider != null)
+            volumeSlider.SetValueWithoutNotify(volume / Step);
+        if (volumeText != null)
+            volumeText.SetText("{0}%", volume);
+        if (decreaseButton != null)
+            decreaseButton.interactable = volume > 0;
+        if (increaseButton != null)
+            increaseButton.interactable = volume < 100;
     }
 }

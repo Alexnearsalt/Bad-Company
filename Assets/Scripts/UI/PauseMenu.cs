@@ -7,7 +7,9 @@ using Zenject;
 public sealed class PauseMenu : MonoBehaviour
 {
     [SerializeField] private SwitchPanel panel;
+    [SerializeField] private SwitchPanel sections;
     [SerializeField] private Cursor cursor;
+    [SerializeField] private GameObject leaveMatchButton;
     [Inject] private NetworkSession session;
 
     private CharacterController controls;
@@ -48,6 +50,8 @@ public sealed class PauseMenu : MonoBehaviour
 
     public void Show()
     {
+        leaveMatchButton.SetActive(session.InGame);
+        sections.HideAll();
         panel.OpenPanel(0);
         cursor.ShowCursor();
     }
@@ -61,14 +65,15 @@ public sealed class PauseMenu : MonoBehaviour
 
     public void Back()
     {
-        if (session.InGame)
-        {
-            session.Leave();
-            return;
-        }
-
         Hide();
-        Closed?.Invoke();
+        if (!session.InGame)
+            Closed?.Invoke();
+    }
+
+    public void LeaveMatch()
+    {
+        if (session.InGame)
+            session.Leave();
     }
 
     private void ToggleSettings(InputAction.CallbackContext context)

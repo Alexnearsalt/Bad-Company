@@ -10,19 +10,20 @@ public class MenuController : MonoBehaviour
     [SerializeField] private SwitchPanel panel;
     [Inject] private SteamLobbyManager lobby;
     [Inject] private PauseMenu settings;
+    private int returnScreen = MainScreen;
 
     private void OnEnable()
     {
         lobby.LobbyEntered += OnLobbyEntered;
-        lobby.LeftLobby += ShowMainMenu;
-        settings.Closed += ShowMainMenu;
+        lobby.LeftLobby += OnLobbyLeft;
+        settings.Closed += OnSettingsClosed;
     }
 
     private void OnDisable()
     {
         lobby.LobbyEntered -= OnLobbyEntered;
-        lobby.LeftLobby -= ShowMainMenu;
-        settings.Closed -= ShowMainMenu;
+        lobby.LeftLobby -= OnLobbyLeft;
+        settings.Closed -= OnSettingsClosed;
     }
 
     private void OnLobbyEntered(Lobby _)
@@ -31,10 +32,21 @@ public class MenuController : MonoBehaviour
         panel.OpenPanel(LobbyScreen);
     }
 
-    private void ShowMainMenu() => panel.OpenPanel(MainScreen);
+    private void OnLobbyLeft()
+    {
+        returnScreen = MainScreen;
+        if (!settings.IsOpen)
+            panel.OpenPanel(MainScreen);
+    }
+
+    private void OnSettingsClosed() => panel.OpenPanel(returnScreen);
 
     public void OpenSettings()
     {
+        if (!panel.IsOpen)
+            return;
+
+        returnScreen = panel.CurrentIndex;
         panel.HideAll();
         settings.Show();
     }
