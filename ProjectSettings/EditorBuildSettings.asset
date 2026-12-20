@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/HubScene.unity
     guid: 3a7d34a6447ec5342b58ec7816d4f950
+  - enabled: 1
+    path: Assets/Scenes/TestGrativiScene.unity
+    guid: fbd5eba5c70a71944ac60a599940e006
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 4c9f990dd8f724643bccfd4b008f6c21, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

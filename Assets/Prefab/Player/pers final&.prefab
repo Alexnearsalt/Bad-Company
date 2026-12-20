@@ -729,6 +729,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6925238904412303882}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6399221586968502694}
   m_SourcePrefab: {fileID: 100100000, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
 --- !u!4 &39146410543206036 stripped
 Transform:
@@ -745,19 +748,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
   m_PrefabInstance: {fileID: 1631446235702200793}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6925238904412303882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1902039000556811400}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 717a02054ef2699498e6bd4234fd7995, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Zenject::Zenject.ZenAutoInjecter
-  _containerSource: 1
 --- !u!95 &-3129829059913968826
 Animator:
   serializedVersion: 7
@@ -838,7 +828,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584038998466316946
+  _initializedTimestamp: -8584038274708156361
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -857,7 +847,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 19
+  <PrefabId>k__BackingField: 21
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 10163714459747937901
   SceneId: 0
@@ -973,7 +963,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902039000556811400}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 10
   m_LinearDamping: 0
   m_AngularDamping: 10
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -987,7 +977,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
@@ -1062,7 +1052,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902039000556811400}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ea74c3020cff4e59ae9c63c6330e85dc, type: 3}
   m_Name: 
@@ -1096,3 +1086,24 @@ MonoBehaviour:
   armMin: 30
   armMax: 220
   maxArmFraction: 0.45
+--- !u!114 &6925238904412303882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902039000556811400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 717a02054ef2699498e6bd4234fd7995, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zenject::Zenject.ZenAutoInjecter
+  _containerSource: 1
+--- !u!81 &6399221586968502694
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902039000556811400}
+  m_Enabled: 1

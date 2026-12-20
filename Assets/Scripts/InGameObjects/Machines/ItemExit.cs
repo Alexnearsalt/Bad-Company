@@ -1,9 +1,11 @@
 using FishNet.Object;
 using UnityEngine;
+using Zenject;
 
 public class ItemExit : NetworkBehaviour, IAcceptable
 {
     [SerializeField] private QuotaManager quotaManager;
+    [Inject] private ProgressManager progress;
     
     public bool CanAccept(ItemInfo item)
     {
@@ -29,8 +31,8 @@ public class ItemExit : NetworkBehaviour, IAcceptable
         
         quotaManager.AddItem(submittedItem);
         var completedRound = quotaManager.SubmitRecipe(submittedItem);
-        if (ProgressManager.Instance != null)
-            ProgressManager.Instance.AddMoney(submittedItem.price);
+        if (progress != null)
+            progress.AddMoney(submittedItem.price);
         else
             Debug.LogWarning("ItemExit: ProgressManager.Instance is null; money was not added.", this);
 
