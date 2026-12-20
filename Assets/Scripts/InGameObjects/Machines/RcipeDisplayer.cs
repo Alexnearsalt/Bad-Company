@@ -13,8 +13,14 @@ public class RcipeDisplayer : NetworkBehaviour
     [SerializeField] private TMP_Text textField;
     [SerializeField] private RecipeCipher _recipeCipher;
     private List<string> textList;
+    private readonly List<ItemData> recipeResults = new();
     private readonly SyncVar<int> syncIndex = new SyncVar<int>(0);
+    private bool quotaControlsSelection;
     private const string RecipesTable = "Recipe Table";
+    
+    public event Action RecipesReady;
+    public bool IsReady { get; private set; }
+    public int RecipeCount => IsReady && textList != null ? textList.Count : 0;
 
     private void OnEnable()
     {
@@ -51,9 +57,11 @@ public class RcipeDisplayer : NetworkBehaviour
     
     private IEnumerator BuildText()
     {
-        yield return LocalizationSettings.InitializationOperation;
-
+        IsReady = false;
         textList = new List<string>();
+        recipeResults.Clear();
+
+        yield return LocalizationSettings.InitializationOperation;
 
         foreach (var recipeManager in _recipeCipher.RecipeManagers)
         {
@@ -96,15 +104,17 @@ public class RcipeDisplayer : NetworkBehaviour
                     operation.Result,
                     arguments.ToArray()
                 );
-
                 textList.Add(text);
+                recipeResults.Add(recipe.resultItem);
             }
         }
 
         if (IsServerStarted)
             syncIndex.Value = 0;
 
+        IsReady = true;
         DisplayText(syncIndex.Value, syncIndex.Value, false);
+        RecipesReady?.Invoke();
     }
     
     private void SetText()
@@ -112,9 +122,47 @@ public class RcipeDisplayer : NetworkBehaviour
         StartCoroutine(BuildText());
     }
     
+    [Server]
+    public bool ShowRecipe(int index)
+    {
+        if (!IsReady || index < 0 || index >= RecipeCount)
+        {
+            Debug.LogWarning($"Невозможно показать рецепт с индексом {index}: список рецептов ещё не готов или индекс неверен.");
+            return false;
+        }
+
+        if (syncIndex.Value == index)
+            DisplayText(index, index, true);
+        else
+            syncIndex.Value = index;
+
+        return true;
+    }
+    
+    public bool TryGetRecipeResult(int index, out ItemData result)
+    {
+        if (!IsReady || index < 0 || index >= recipeResults.Count)
+        {
+            result = null;
+            return false;
+        }
+
+        result = recipeResults[index];
+        return result != null;
+    }
+    
+    [Server]
+    public void SetQuotaControl(bool enabled)
+    {
+        quotaControlsSelection = enabled;
+    }
+
     [ServerRpc(RequireOwnership = false)]
     public void NextText()
     {
+        if (quotaControlsSelection || !IsReady || textList == null || textList.Count == 0)
+            return;
+
         if (syncIndex.Value >= textList.Count - 1)
             syncIndex.Value = 0;
         else
@@ -124,6 +172,8 @@ public class RcipeDisplayer : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     public void LastText()
     {
+        if (quotaControlsSelection || !IsReady || textList == null || textList.Count == 0)
+            return;
         if (syncIndex.Value <= 0)
             syncIndex.Value = textList.Count - 1;
         else
@@ -132,9 +182,7 @@ public class RcipeDisplayer : NetworkBehaviour
     
     private void DisplayText(int prev, int next, bool asServer)
     {
-        // Debug.Log($"textField null: {textField == null}");
-        // Debug.Log($"textList null: {textList == null}");
-        if (textField == null || textList == null || textList.Count == 0)
+        if (textField == null || !IsReady || textList == null || next < 0 || next >= textList.Count)
             return;
         textField.SetText(textList[next]);
     }
