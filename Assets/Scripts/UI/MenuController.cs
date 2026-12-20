@@ -1,58 +1,53 @@
-﻿using System;
+﻿using Steamworks.Data;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using Zenject;
 
 public class MenuController : MonoBehaviour
 {
+    private const int MainScreen = 0;
+    private const int LobbyScreen = 1;
+
     [SerializeField] private SwitchPanel panel;
-    [SerializeField] private Cursor cursor;
+    [Inject] private SteamLobbyManager lobby;
+    [Inject] private PauseMenu settings;
+    private int returnScreen = MainScreen;
 
-    private bool IsOpenMenu, IsSceneLoaded, IsOpen;
-    private GameInput _gameInput;
-    private CharacterController _controller;
-
-    private void Awake()
-    {
-        _controller = new CharacterController();
-        _gameInput = new GameInput(_controller);
-    }
-    
     private void OnEnable()
     {
-        _controller.Enable();
-        _gameInput.OpenMenuUi += OnOpenMenu;
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        lobby.LobbyEntered += OnLobbyEntered;
+        lobby.LeftLobby += OnLobbyLeft;
+        settings.Closed += OnSettingsClosed;
     }
 
     private void OnDisable()
     {
-        _controller.Disable();
-        _gameInput.OpenMenuUi -= OnOpenMenu;
-        SceneManager.sceneLoaded -= OnSceneLoaded;
+        lobby.LobbyEntered -= OnLobbyEntered;
+        lobby.LeftLobby -= OnLobbyLeft;
+        settings.Closed -= OnSettingsClosed;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => IsOpen = false;
-
-    private static bool InGame()
+    private void OnLobbyEntered(Lobby _)
     {
-        return SceneLoader.Instance != null
-               && SceneManager.GetActiveScene().name != SceneLoader.Instance.MenuScene;
+        settings.Hide();
+        panel.OpenPanel(LobbyScreen);
     }
 
-    private void OnOpenMenu(bool value)
+    private void OnLobbyLeft()
     {
-        if (!value || !InGame()) 
+        returnScreen = MainScreen;
+        if (!settings.IsOpen)
+            panel.OpenPanel(MainScreen);
+    }
+
+    private void OnSettingsClosed() => panel.OpenPanel(returnScreen);
+
+    public void OpenSettings()
+    {
+        if (!panel.IsOpen)
             return;
-        if (IsOpen)
-        {
-            panel.OpenSettingsMenu();
-            cursor.ShowCursor();
-        }
-        else
-        {
-            panel.CloseMenu();
-            cursor.HideCursor();
-        }
-        IsOpen = !IsOpen;
+
+        returnScreen = panel.CurrentIndex;
+        panel.HideAll();
+        settings.Show();
     }
 }

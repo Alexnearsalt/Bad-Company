@@ -1,23 +1,23 @@
 ﻿using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Zenject;
 
 public class ExitToMainMenu : MonoBehaviour
 {
+    [Inject] private NetworkSession session;
+    private Button button;
+
     private void Awake()
     {
-        GetComponent<Button>().onClick.AddListener(Exit);
-    }
-    private void Exit()
-    {
-        SceneManager.sceneLoaded += OnLoaded;
-        SceneLoader.Instance.GoToMenu();
+        button = GetComponent<Button>();
+        button.onClick.AddListener(Exit);
     }
 
-    private static void OnLoaded(Scene s, LoadSceneMode m)
+    private void OnDestroy()
     {
-        SceneManager.sceneLoaded -= OnLoaded;
-        foreach (var p in FindObjectsByType<SwitchPanel>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            p.OpenMainMenu();
+        if (button != null)
+            button.onClick.RemoveListener(Exit);
     }
+
+    private void Exit() => session.Leave();
 }

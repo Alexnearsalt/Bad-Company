@@ -1,86 +1,53 @@
-﻿using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
-using UnitySceneManager = UnityEngine.SceneManagement.SceneManager;
+﻿using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class SwitchPanel : MonoBehaviour
 {
-    [FormerlySerializedAs("menuCanvas")] [Header("Панели меню")] [SerializeField]
-    private GameObject Menu;
+    [SerializeField] private CanvasGroup[] groups = System.Array.Empty<CanvasGroup>();
+    [SerializeField] private int initialIndex;
 
-    [FormerlySerializedAs("settingsMenuCanvas")] [SerializeField]
-    private GameObject Settings;
+    public int CurrentIndex { get; private set; } = -1;
+    public bool IsOpen => CurrentIndex >= 0;
 
-    [FormerlySerializedAs("connectionMenuCanvas")] [SerializeField]
-    private GameObject Connection;
+    private void Awake() => OpenPanel(initialIndex);
 
-    [Header("Вкладки меню")] [SerializeField]
-    private GameObject settingsPanelVideo;
-
-    [SerializeField] private GameObject settingsPanelAudio;
-    [SerializeField] private GameObject settingsPanelControl;
-    [SerializeField] private GameObject settingsPanelInterface;
-    
-    [Header("Скрипты")]
-    [SerializeField] private Cursor cursor;
-    private static SteamLobbyManager lobbyManager => SteamLobbyManager.Instance;
-
-    private void OnEnable()
+    public void OpenPanel(int index)
     {
-        lobbyManager.LobbyEntered += OnLobbyEntered;
-        UnitySceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    private void OnDisable()
-    {
-        lobbyManager.LobbyEntered -= OnLobbyEntered;
-        UnitySceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-
-    private void OnSceneLoaded(Scene scene, LoadSceneMode sceneMode)
-    {
-        if (scene.name != SceneLoader.Instance.MenuScene)
+        if (index < -1 || index >= groups.Length || (index >= 0 && groups[index] == null))
         {
-            CloseMenu();
-            cursor.HideCursor();
+            Debug.LogError($"Нет группы с индексом {index}", this);
+            return;
+        }
+
+        if (IsOpen && CurrentIndex != index && CurrentIndex < groups.Length && groups[CurrentIndex] != null)
+            ClearSelection(groups[CurrentIndex]);
+
+        CurrentIndex = index;
+        for (var i = 0; i < groups.Length; i++)
+        {
+            var visible = i == index;
+            var group = groups[i];
+            if (group == null)
+                continue;
+            group.alpha = visible ? 1f : 0f;
+            group.interactable = visible;
+            group.blocksRaycasts = visible;
         }
     }
 
-    public void OnLobbyEntered(Steamworks.Data.Lobby lobby)
-    {
-        OpenConnectionMenu();
-    }
-    
-    public void CloseMenu() => CloseMenu(Menu);
-    public void OpenMainMenu() => ShowOnly(Menu);
-    public void OpenSettingsMenu() => ShowOnly(Settings);
-    public void OpenConnectionMenu() => ShowOnly(Connection);
+    public void HideAll() => OpenPanel(-1);
 
-    public void OpenSettingsVideo() => ShowSettingsTab(settingsPanelVideo);
-    public void OpenSettingsAudio() => ShowSettingsTab(settingsPanelAudio);
-    public void OpenSettingsControl() => ShowSettingsTab(settingsPanelControl);
-    public void OpenSettingsInterface() => ShowSettingsTab(settingsPanelInterface);
-
-    private void ShowSettingsTab(GameObject obj)
+    private static void ClearSelection(CanvasGroup group)
     {
-        settingsPanelVideo.SetActive(obj == settingsPanelVideo);
-        settingsPanelAudio.SetActive(obj == settingsPanelAudio);
-        settingsPanelControl.SetActive(obj == settingsPanelControl);
-        settingsPanelInterface.SetActive(obj == settingsPanelInterface);
-    }
+        var events = EventSystem.current;
+        var selected = events != null ? events.currentSelectedGameObject : null;
+        if (selected == null || !selected.transform.IsChildOf(group.transform))
+            return;
 
-    private void ShowOnly(GameObject obj)
-    {
-        if (Menu != null) Menu.SetActive(obj == Menu);
-        if (Settings != null) Settings.SetActive(obj == Settings);
-        if (Connection != null) Connection.SetActive(obj == Connection);
-        Debug.Log(obj);
-    }
-
-    private void CloseMenu(GameObject obj)
-    {
-        if (Menu != null) Menu.SetActive(false);
-        if (Settings != null)Settings.SetActive(false);
-        if (Connection != null)Connection.SetActive(false);
+        // Выпадающий список создаёт свой Canvas и блокирует клики даже при скрытии родителя.
+        selected.GetComponentInParent<TMP_Dropdown>()?.Hide();
+        if (!events.alreadySelecting)
+            events.SetSelectedGameObject(null);
     }
 }

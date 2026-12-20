@@ -1,29 +1,13 @@
 using System;
-using FishNet;
-using FishNet.Managing;
 using FishNet.Object;
 using UnityEngine;
 
 public class ProgressManager :NetworkBehaviour
 {
-    // [SerializeField] private MoneyDisplayer _moneyDisplayer;
-    public static ProgressManager Instance { get; private set; }
-    public GameProgress Data { get; private set; }
+    public GameProgress Data { get; private set; } = new();
     private ProgressSave _save;
     public Action DataChanged;
     
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-        Data = new GameProgress();
-    }
-
     public override void OnStartServer()
     {
         base.OnStartServer();
@@ -78,11 +62,5 @@ public class ProgressManager :NetworkBehaviour
             return;
 
         _save.Save(Data);
-    }
-
-    private void OnDestroy()
-    {
-        if (Instance == this)
-            Instance = null;
     }
 }
