@@ -619,15 +619,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
       propertyPath: m_LocalPosition.x
@@ -758,7 +758,7 @@ Animator:
   m_GameObject: {fileID: 1902039000556811400}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 4860449c7c4433545a94ac34ca4307ba, type: 3}
-  m_Controller: {fileID: 9100000, guid: dacaf177252833340ab9dd8376e87c87, type: 2}
+  m_Controller: {fileID: 9100000, guid: 9aacbb8bfa6080e4f84d5963088ed1e4, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -828,7 +828,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584038274708156361
+  _initializedTimestamp: -8584037362475423485
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -847,14 +847,14 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 21
+  <PrefabId>k__BackingField: 20
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 10163714459747937901
   SceneId: 0
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
-    Scale: {x: 1.2, y: 1.2, z: 1.2}
+    Scale: {x: 1.5, y: 1.5, z: 1.5}
     IsValid: 1
 --- !u!114 &-8735066044092137319
 MonoBehaviour:
@@ -977,7 +977,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
@@ -1052,7 +1052,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902039000556811400}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ea74c3020cff4e59ae9c63c6330e85dc, type: 3}
   m_Name: 

@@ -13,7 +13,7 @@ public class QuotaManager : NetworkBehaviour
     [Inject] private ProgressManager progress;
     [SerializeField] private int roundsCount = 4;
     [SerializeField] private float roundDuration = 60f;
-    [SerializeField] private RcipeDisplayer recipeDisplayer;
+    [SerializeField] private RecipeDisplayer recipeDisplayer;
     //UI
     [SerializeField] private QuotaUI _quotaUI;
     [SerializeField] private GameObject winCanvas;
