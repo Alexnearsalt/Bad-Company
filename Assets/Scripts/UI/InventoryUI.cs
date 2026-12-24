@@ -3,9 +3,13 @@ using UnityEngine.UI;
 
 public class InventoryUI : MonoBehaviour
 {
+    private const float IconScale = 1.08f;
+
     [SerializeField] private PickUpObjects inventory;
     [SerializeField] private Image[] slots;
-    [SerializeField] private RectTransform selection;
+    [SerializeField] private Image[] slotFrames;
+    [SerializeField] private Sprite defaultSprite;
+    [SerializeField] private Sprite selectedSprite;
     [SerializeField] private RectTransform bar;
     [SerializeField] private RectTransform prompt;
     [SerializeField] private RectTransform microphone;
@@ -40,12 +44,21 @@ public class InventoryUI : MonoBehaviour
 
     private void Refresh()
     {
-        selection.anchoredPosition = new Vector2(inventory.SelectedSlot * 138, 0);
         for (int i = 0; i < slots.Length; i++)
         {
+            slotFrames[i].sprite = i == inventory.SelectedSlot ? selectedSprite : defaultSprite;
             var item = inventory.GetItem(i);
-            slots[i].sprite = item ? item.Icon : null;
-            slots[i].enabled = slots[i].sprite != null;
+            var icon = slots[i];
+            icon.sprite = item ? item.Icon : null;
+            icon.enabled = icon.sprite != null;
+            if (!icon.enabled)
+                continue;
+
+            var frame = slotFrames[i].rectTransform;
+            var size = icon.sprite.rect.size * IconScale;
+            icon.rectTransform.sizeDelta = size;
+            icon.rectTransform.anchoredPosition = frame.anchoredPosition + frame.rect.center
+                - icon.rectTransform.rect.center;
         }
     }
 }

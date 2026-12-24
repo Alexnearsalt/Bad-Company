@@ -52,7 +52,7 @@ public class QuotaUI : MonoBehaviour
     private void OnRectTransformDimensionsChange()
     {
         if (rightPanel)
-            rightPanel.anchoredPosition = new Vector2(((RectTransform)transform).rect.width - 499, -80);
+            rightPanel.anchoredPosition = new Vector2(((RectTransform)transform).rect.width - 1920, 0);
     }
 
     private void OnMachineChanged(int previous, int count, bool asServer)
