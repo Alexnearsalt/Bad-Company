@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8995799780476857755
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1111965058894865018}
+  m_Layer: 0
+  m_Name: OutputPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1111965058894865018
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8995799780476857755}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -9.623, y: 2.71, z: -5.41}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4288302309415037953}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4326170644054461418
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -93,6 +124,10 @@ PrefabInstance:
       value: stanok
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
+      propertyPath: m_TagString
+      value: Machine
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -114,7 +149,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1111965058894865018}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
       insertIndex: -1
@@ -122,6 +160,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
       insertIndex: -1
       addedObject: {fileID: -4716668197068748061}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9010517867420052385}
     - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2451379793182948008}
@@ -207,6 +248,26 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 6716482585399949417}
   _networkObjectCache: {fileID: 6716482585399949417}
+--- !u!114 &9010517867420052385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3515284455803319995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fb40f915da94cc43b7c1a08aefb74fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Machine
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 6716482585399949417}
+  _networkObjectCache: {fileID: 0}
+  currentItems: []
+  maxItems: 2
+  _recipeManger: {fileID: 0}
+  workTimer: 10
+  outputPoint: {fileID: 1111965058894865018}
 --- !u!1 &4000822421737503118 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
@@ -261,3 +322,8 @@ CapsuleCollider:
   m_Height: 5.3
   m_Direction: 1
   m_Center: {x: 0, y: 1.7181735, z: 0}
+--- !u!4 &4288302309415037953 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 80a5338315b56f94287c2f5da017b418, type: 3}
+  m_PrefabInstance: {fileID: 4326170644054461418}
+  m_PrefabAsset: {fileID: 0}

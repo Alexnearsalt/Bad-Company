@@ -84,7 +84,7 @@ public class SteamLobbyManager : MonoBehaviour
             owner = lobby.Owner.Id;
             CurrentLobby = lobby;
             result = null;
-            LobbyEntered?.Invoke(lobby);
+            NotifyLobbyEntered(lobby);
             OnLobbyDataChanged(lobby);
         }
         catch (Exception e)
@@ -96,6 +96,25 @@ public class SteamLobbyManager : MonoBehaviour
             IsEntering = false;
             if (result.HasValue && SteamClient.IsValid)
                 result.Value.Leave();
+        }
+    }
+
+    private void NotifyLobbyEntered(Lobby lobby)
+    {
+        var handlers = LobbyEntered;
+        if (handlers == null)
+            return;
+
+        foreach (Action<Lobby> handler in handlers.GetInvocationList())
+        {
+            try
+            {
+                handler(lobby);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e, this);
+            }
         }
     }
 

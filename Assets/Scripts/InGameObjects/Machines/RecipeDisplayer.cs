@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 
-public class RcipeDisplayer : NetworkBehaviour
+public class RecipeDisplayer : NetworkBehaviour
 {
     [SerializeField] private TMP_Text textField;
     [SerializeField] private RecipeCipher _recipeCipher;

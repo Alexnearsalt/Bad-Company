@@ -72,7 +72,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 1
-  _initializedTimestamp: -8584038265702676997
+  _initializedTimestamp: -8584037347505012052
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -196,8 +196,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4035104, y: 0.19044386, z: 0.6810467}
-  m_Center: {x: -0.00032112002, y: 0.03550013, z: 0.020801306}
+  m_Size: {x: 0.6751977, y: 0.39875484, z: 1.7010448}
+  m_Center: {x: 0.022766113, y: 0.03862089, z: -0.038265467}
 --- !u!54 &7937238146506809334
 Rigidbody:
   m_ObjectHideFlags: 0

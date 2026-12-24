@@ -10,43 +10,48 @@ public class MenuController : MonoBehaviour
     [SerializeField] private SwitchPanel panel;
     [Inject] private SteamLobbyManager lobby;
     [Inject] private PauseMenu settings;
-    private int returnScreen = MainScreen;
+
+    private void Start() => SyncScreen();
 
     private void OnEnable()
     {
         lobby.LobbyEntered += OnLobbyEntered;
-        lobby.LeftLobby += OnLobbyLeft;
-        settings.Closed += OnSettingsClosed;
+        lobby.LeftLobby += SyncScreen;
+        settings.Closed += SyncScreen;
+
+        if (didStart)
+            SyncScreen();
     }
 
     private void OnDisable()
     {
         lobby.LobbyEntered -= OnLobbyEntered;
-        lobby.LeftLobby -= OnLobbyLeft;
-        settings.Closed -= OnSettingsClosed;
+        lobby.LeftLobby -= SyncScreen;
+        settings.Closed -= SyncScreen;
     }
 
     private void OnLobbyEntered(Lobby _)
     {
-        settings.Hide();
-        panel.OpenPanel(LobbyScreen);
+        if (settings.IsOpen)
+            settings.Hide();
+        SyncScreen();
     }
 
-    private void OnLobbyLeft()
+    private void SyncScreen()
     {
-        returnScreen = MainScreen;
-        if (!settings.IsOpen)
-            panel.OpenPanel(MainScreen);
-    }
+        if (settings.IsOpen)
+            return;
 
-    private void OnSettingsClosed() => panel.OpenPanel(returnScreen);
+        var screen = lobby.CurrentLobby.HasValue ? LobbyScreen : MainScreen;
+        if (panel.CurrentIndex != screen)
+            panel.OpenPanel(screen);
+    }
 
     public void OpenSettings()
     {
         if (!panel.IsOpen)
             return;
 
-        returnScreen = panel.CurrentIndex;
         panel.HideAll();
         settings.Show();
     }
