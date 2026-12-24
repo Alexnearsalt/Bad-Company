@@ -16,6 +16,7 @@ public class CustomGravityPlayer : NetworkBehaviour
     private bool isAligning;
     private GravityZone currentZone;
     private int zonesInsideCount;
+    public bool IsRotatingPlayer { get; private set; }
 
     private void Start()
     {
@@ -52,18 +53,23 @@ public class CustomGravityPlayer : NetworkBehaviour
 
     private IEnumerator RotatePlayer(Vector3 vectorGravityZone)
     {
+        IsRotatingPlayer = true;
         var vectorZone =  vectorGravityZone.normalized;
         var deltaAngle  = Quaternion.FromToRotation(player.transform.up, vectorZone);
         var angleToRotate = deltaAngle * player.transform.rotation;
         while (Quaternion.Angle(player.transform.rotation, angleToRotate) > 0.1f)
         {
-            var angleBefore = Quaternion.Angle(player.rotation, angleToRotate);
+            Debug.Log($"IsRotatingPlayer in while {IsRotatingPlayer}");
+           
             var angleRotate = Quaternion.RotateTowards(player.rotation, angleToRotate, аlignSpeed * Time.fixedDeltaTime);
             player.MoveRotation(angleRotate);
             yield return new WaitForFixedUpdate();
         }
+        Debug.Log($"IsRotatingPlayer {IsRotatingPlayer}");
         player.transform.rotation = angleToRotate;
+        IsRotatingPlayer = false;
     }
+    
     private bool IsPlayerAligned(Vector3 targetUp, float maxAngle = 5f)
     {
         return Vector3.Angle(player.transform.up, targetUp.normalized) <= maxAngle;

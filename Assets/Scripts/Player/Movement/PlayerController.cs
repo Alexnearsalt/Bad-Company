@@ -18,6 +18,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PickUpObjects pickUpObjects;
     [SerializeField] private Animator animator;
     [SerializeField] private float jumpSpeed = 2f;
+    [SerializeField] private CustomGravityPlayer  gravityPlayer;
     private Vector3 _moveDirection, _mouseDirection;
     private bool IsJumpValue, IsPuckUpValue, IsDropValue, IsOpenMenuValue;
     private bool IsOpenMenu => pauseMenu != null ? pauseMenu.IsOpen : IsOpenMenuValue;
@@ -175,6 +176,7 @@ public class PlayerController : NetworkBehaviour
     private void OnMouseRotation(Vector2 delta)
     {
         if (IsOpenMenu) return;
+        if (gravityPlayer.IsRotatingPlayer) return;
         MouseRotate(delta);
     }
 

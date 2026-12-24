@@ -1006,6 +1006,7 @@ MonoBehaviour:
   pickUpObjects: {fileID: 5039215742444465165}
   animator: {fileID: -3129829059913968826}
   jumpSpeed: 5
+  gravityPlayer: {fileID: 723298339482991460}
 --- !u!114 &-933887944705954206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1052,7 +1053,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902039000556811400}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ea74c3020cff4e59ae9c63c6330e85dc, type: 3}
   m_Name: 
