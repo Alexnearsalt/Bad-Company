@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: m_Size.x
-      value: 48
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: m_Size.y
@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: m_Size.z
-      value: 48
+      value: 44
       objectReference: {fileID: 0}
     - target: {fileID: 5609320010808724348, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: m_Center.x
