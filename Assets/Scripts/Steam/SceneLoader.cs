@@ -9,7 +9,7 @@ using UnitySceneManager = UnityEngine.SceneManagement.SceneManager;
 public class SceneLoader : MonoBehaviour
 {
     private const string HubScene = "HubScene";
-    private const string FactoryScene = "NewWorkScene";
+    private const string FactoryScene = "TestGrativiScene";
     private const string TutorialScene = "TutorialScene";
 
     [Inject] private NetworkManager network;
