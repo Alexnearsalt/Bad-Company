@@ -136,6 +136,24 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OnSlotOne"",
+                    ""type"": ""Button"",
+                    ""id"": ""3b8ddd38-18ab-49f7-9f5e-d1bec6bd928a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OnSlotTwo"",
+                    ""type"": ""Button"",
+                    ""id"": ""4b499153-dc8f-4117-8dfa-bcf989ba6164"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -237,6 +255,28 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
                     ""action"": ""OnJump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""83a81478-1cfd-4d9a-a05e-09ace279bc9f"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnSlotOne"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f61a6425-f60d-47dd-840d-3cf57b2db637"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnSlotTwo"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -306,6 +346,8 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         m_GamepayKeyboard_PickUp = m_GamepayKeyboard.FindAction("PickUp", throwIfNotFound: true);
         m_GamepayKeyboard_OnDrop = m_GamepayKeyboard.FindAction("OnDrop", throwIfNotFound: true);
         m_GamepayKeyboard_OnJump = m_GamepayKeyboard.FindAction("OnJump", throwIfNotFound: true);
+        m_GamepayKeyboard_OnSlotOne = m_GamepayKeyboard.FindAction("OnSlotOne", throwIfNotFound: true);
+        m_GamepayKeyboard_OnSlotTwo = m_GamepayKeyboard.FindAction("OnSlotTwo", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_OpenMenu = m_UI.FindAction("OpenMenu", throwIfNotFound: true);
@@ -399,6 +441,8 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
     private readonly InputAction m_GamepayKeyboard_PickUp;
     private readonly InputAction m_GamepayKeyboard_OnDrop;
     private readonly InputAction m_GamepayKeyboard_OnJump;
+    private readonly InputAction m_GamepayKeyboard_OnSlotOne;
+    private readonly InputAction m_GamepayKeyboard_OnSlotTwo;
     /// <summary>
     /// Provides access to input actions defined in input action map "GamepayKeyboard".
     /// </summary>
@@ -430,6 +474,14 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "GamepayKeyboard/OnJump".
         /// </summary>
         public InputAction @OnJump => m_Wrapper.m_GamepayKeyboard_OnJump;
+        /// <summary>
+        /// Provides access to the underlying input action "GamepayKeyboard/OnSlotOne".
+        /// </summary>
+        public InputAction @OnSlotOne => m_Wrapper.m_GamepayKeyboard_OnSlotOne;
+        /// <summary>
+        /// Provides access to the underlying input action "GamepayKeyboard/OnSlotTwo".
+        /// </summary>
+        public InputAction @OnSlotTwo => m_Wrapper.m_GamepayKeyboard_OnSlotTwo;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -471,6 +523,12 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
             @OnJump.started += instance.OnOnJump;
             @OnJump.performed += instance.OnOnJump;
             @OnJump.canceled += instance.OnOnJump;
+            @OnSlotOne.started += instance.OnOnSlotOne;
+            @OnSlotOne.performed += instance.OnOnSlotOne;
+            @OnSlotOne.canceled += instance.OnOnSlotOne;
+            @OnSlotTwo.started += instance.OnOnSlotTwo;
+            @OnSlotTwo.performed += instance.OnOnSlotTwo;
+            @OnSlotTwo.canceled += instance.OnOnSlotTwo;
         }
 
         /// <summary>
@@ -497,6 +555,12 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
             @OnJump.started -= instance.OnOnJump;
             @OnJump.performed -= instance.OnOnJump;
             @OnJump.canceled -= instance.OnOnJump;
+            @OnSlotOne.started -= instance.OnOnSlotOne;
+            @OnSlotOne.performed -= instance.OnOnSlotOne;
+            @OnSlotOne.canceled -= instance.OnOnSlotOne;
+            @OnSlotTwo.started -= instance.OnOnSlotTwo;
+            @OnSlotTwo.performed -= instance.OnOnSlotTwo;
+            @OnSlotTwo.canceled -= instance.OnOnSlotTwo;
         }
 
         /// <summary>
@@ -764,6 +828,20 @@ public partial class @CharacterController: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOnJump(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnSlotOne" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnSlotOne(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnSlotTwo" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnSlotTwo(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

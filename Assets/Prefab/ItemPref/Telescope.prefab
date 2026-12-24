@@ -214,6 +214,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 914028940548652106}
   _networkObjectCache: {fileID: 914028940548652106}
   _itemData: {fileID: 11400000, guid: 05bfdcaf2d6b1354f8ac9fc5674e7405, type: 2}
+  icon: {fileID: 21300000, guid: 8702a544aba9f679d3621ca796edad0d, type: 3}
 --- !u!135 &8391610474367136131
 SphereCollider:
   m_ObjectHideFlags: 0

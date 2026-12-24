@@ -1,14 +1,13 @@
 ﻿using System;
 using UnityEngine;
 using FishNet.Object;
-using Steamworks;
-using UnityEngine.Serialization;
 using UnityEngine.Rendering;
+using Zenject;
 
 public class PlayerController : NetworkBehaviour
 {
-    [Zenject.Inject(Optional = true)] private SettingManager settings;
-    [Zenject.Inject(Optional = true)] private PauseMenu pauseMenu;
+    [Inject(Optional = true)] private SettingManager settings;
+    [Inject(Optional = true)] private PauseMenu pauseMenu;
     [SerializeField] private Rigidbody player;
     [SerializeField] private GameObject playerObject;
     [SerializeField] private GameObject headPlayer;
@@ -51,6 +50,12 @@ public class PlayerController : NetworkBehaviour
     //Имеется ввиду, что опрос идет единожды и при зажатой клавише сила по новой не прикладывалась к игроку и мы стоппались.
     
 
+    private void OnSlotSelected(int slot)
+    {
+        if (IsOwner && !IsOpenMenu)
+            pickUpObjects.SelectSlot(slot);
+    }
+
     private void FixedUpdate()
     {
         if (!IsOwner) return;
@@ -78,6 +83,7 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardJump += OnJump;
         characterManager.PickUpKeyboard += OnPuckUp;
         characterManager.DropKeyboard += OnDrop;
+        characterManager.SlotSelected += OnSlotSelected;
         characterManager.OpenMenu += OpenMenu;
     }
 
@@ -88,6 +94,7 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardJump -= OnJump;
         characterManager.PickUpKeyboard -= OnPuckUp;
         characterManager.DropKeyboard -= OnDrop;
+        characterManager.SlotSelected -= OnSlotSelected;
         characterManager.OpenMenu -= OpenMenu;
     }
 

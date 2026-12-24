@@ -10,6 +10,7 @@ public class CharacterManager : NetworkBehaviour
     public event Action<bool> PickUpKeyboard;
     public event Action<bool> DropKeyboard;
     public event Action<bool> OpenMenu;
+    public event Action<int> SlotSelected;
 
     private CharacterController _controller;
     private GameInput _gameInput;
@@ -31,6 +32,15 @@ public class CharacterManager : NetworkBehaviour
         _gameInput.PickUpKeyboard += OnInitPickUp;
         _gameInput.DropKeyboard += OnInitDrop;
         _gameInput.OpenMenuUi += OnInitOpenMenu;
+        _gameInput.SlotSelected += OnSlotSelected;
+    }
+
+    private void OnSlotSelected(int slot) => SlotSelected?.Invoke(slot);
+
+    private void OnDestroy()
+    {
+        _controller?.Disable();
+        _controller?.Dispose();
     }
 
     private void OnInitMovement(Vector2 delta)
