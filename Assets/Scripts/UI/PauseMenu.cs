@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,16 +10,17 @@ public sealed class PauseMenu : MonoBehaviour
     [SerializeField] private Cursor cursor;
     [SerializeField] private GameObject leaveMatchButton;
     [Inject] private NetworkSession session;
+    [Inject] private WindowNavigation<WindowType> navigation;
 
     private CharacterController controls;
     public bool IsOpen => panel.IsOpen;
-    public event Action Closed;
 
     private void Awake() => controls = new CharacterController();
 
     private void OnEnable()
     {
-        controls.UI.OpenMenu.performed += ToggleSettings;
+        navigation.WindowChanged += Display;
+        controls.UI.OpenMenu.performed += OnEscape;
         controls.UI.Enable();
         SceneManager.sceneLoaded += OnSceneLoaded;
         session.Ended += OnSessionEnded;
@@ -28,7 +28,8 @@ public sealed class PauseMenu : MonoBehaviour
 
     private void OnDisable()
     {
-        controls.UI.OpenMenu.performed -= ToggleSettings;
+        navigation.WindowChanged -= Display;
+        controls.UI.OpenMenu.performed -= OnEscape;
         controls.UI.Disable();
         SceneManager.sceneLoaded -= OnSceneLoaded;
         session.Ended -= OnSessionEnded;
@@ -39,35 +40,34 @@ public sealed class PauseMenu : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (session.InGame)
-            Hide();
+            navigation.Reset(WindowType.Gameplay);
     }
 
-    private void OnSessionEnded()
-    {
-        panel.HideAll();
-        cursor.ShowCursor();
-    }
+    private void OnSessionEnded() => navigation.Reset(WindowType.MainMenu);
 
-    public void Show()
+    private void Display(WindowType window)
     {
-        leaveMatchButton.SetActive(session.InGame);
-        sections.HideAll();
-        panel.OpenPanel(0);
-        cursor.ShowCursor();
-    }
+        if (window == WindowType.Settings)
+        {
+            leaveMatchButton.SetActive(session.InGame);
+            sections.HideAll();
+            panel.OpenPanel(0);
+        }
+        else
+        {
+            panel.HideAll();
+        }
 
-    public void Hide()
-    {
-        panel.HideAll();
-        if (session.InGame)
+        if (window == WindowType.Gameplay)
             cursor.HideCursor();
+        else
+            cursor.ShowCursor();
     }
 
     public void Back()
     {
-        Hide();
-        if (!session.InGame)
-            Closed?.Invoke();
+        if (navigation.CanGoBack)
+            navigation.Back();
     }
 
     public void LeaveMatch()
@@ -76,14 +76,11 @@ public sealed class PauseMenu : MonoBehaviour
             session.Leave();
     }
 
-    private void ToggleSettings(InputAction.CallbackContext context)
+    private void OnEscape(InputAction.CallbackContext context)
     {
-        if (!session.InGame)
-            return;
-
-        if (IsOpen)
-            Hide();
-        else
-            Show();
+        if (navigation.CanGoBack)
+            navigation.Back();
+        else if (session.InGame)
+            navigation.Open(WindowType.Gameplay, WindowType.Settings);
     }
 }

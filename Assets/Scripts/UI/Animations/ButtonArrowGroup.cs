@@ -62,7 +62,7 @@ public class ButtonArrowGroup : MonoBehaviour
                     CreateArrow(selectable, arrow);
                 Show(arrow);
             }
-            else if (arrow.Root != null)
+            else if (arrow.Hovered)
                 Hide(arrow);
         };
         relay.HoverChanged += arrow.HoverHandler;
@@ -74,7 +74,6 @@ public class ButtonArrowGroup : MonoBehaviour
         var parent = label != null ? label.rectTransform : selectable.transform;
         var root = Instantiate(arrowPrefab, parent, false);
         root.name = "HoverArrow";
-        // The prefab points right. Keep its tip at the pivot on either side.
         root.pivot = new Vector2(1f, 0.5f);
         if (!root.TryGetComponent<LayoutElement>(out var layout))
             layout = root.gameObject.AddComponent<LayoutElement>();
@@ -142,13 +141,11 @@ public class ButtonArrowGroup : MonoBehaviour
         else if (!a.Label.havePropertiesChanged && !string.IsNullOrEmpty(a.Label.text))
             Place(a, a.Label.textBounds);
         else
-            a.Group.alpha = 0f; // Wait for TMP to finish layout and generate the label.
+            a.Group.alpha = 0f;
     }
 
     private void Hide(Arrow a)
     {
-        if (!a.Hovered)
-            return;
         a.Hovered = false;
         Kill(a);
         a.Fade = a.Group.DOFade(0f, fadeTime)

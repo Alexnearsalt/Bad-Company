@@ -55,12 +55,13 @@ public class PlayerController : NetworkBehaviour
     {
         if (!IsOwner) return;
         IsGrounded = CheckGrounded();
-        var movement = IsOpenMenu ? Vector3.zero : _moveDirection;
+        var menuOpen = IsOpenMenu;
+        var movement = menuOpen ? Vector3.zero : _moveDirection;
         animator.SetFloat("Speed", movement.sqrMagnitude > 0.01f ? playerSpeed : 0f);
         animator.SetBool("isGrounded", IsGrounded);
         animator.SetBool("isJumping", player.linearVelocity.y > 0.1f);
         Move(movement);
-        if (IsOpenMenu)
+        if (menuOpen)
         {
             IsJumpValue = IsDropValue = IsPuckUpValue = false;
             return;
@@ -109,7 +110,6 @@ public class PlayerController : NetworkBehaviour
     
     private void MouseRotate(Vector2 delta)
     {
-        // В отдельной тестовой сцене можно запустить игрока без стартового меню.
         var mouseScale = (settings?.MouseSensitivity ?? SettingManager.DefaultMouseSensitivity) * MouseSensitivityConst;
         currenRotationAngleY += -delta.y * mouseScale;
         currenRotationAngleX += delta.x * mouseScale;

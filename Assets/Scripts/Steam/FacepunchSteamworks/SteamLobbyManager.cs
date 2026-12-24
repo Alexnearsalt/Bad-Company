@@ -131,7 +131,6 @@ public class SteamLobbyManager : MonoBehaviour
             OwnerChanged?.Invoke();
         }
 
-        // После передачи лобби Steam может ещё хранить ID прежнего хоста.
         if (owner.Value != 0 && owner != SteamClient.SteamId && lobby.GetData(GameHostKey) == owner.ToString())
             GameStarted?.Invoke(owner);
     }

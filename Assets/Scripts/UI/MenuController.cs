@@ -10,44 +10,57 @@ public class MenuController : MonoBehaviour
     [SerializeField] private SwitchPanel panel;
     [Inject] private SteamLobbyManager lobby;
     [Inject] private PauseMenu settings;
-    private int returnScreen = MainScreen;
+    [Inject] private WindowNavigation<WindowType> navigation;
 
     private void OnEnable()
     {
         lobby.LobbyEntered += OnLobbyEntered;
         lobby.LeftLobby += OnLobbyLeft;
-        settings.Closed += OnSettingsClosed;
+        navigation.WindowChanged += Display;
     }
 
     private void OnDisable()
     {
         lobby.LobbyEntered -= OnLobbyEntered;
         lobby.LeftLobby -= OnLobbyLeft;
-        settings.Closed -= OnSettingsClosed;
+        navigation.WindowChanged -= Display;
     }
 
     private void OnLobbyEntered(Lobby _)
     {
-        settings.Hide();
-        panel.OpenPanel(LobbyScreen);
+        navigation.Reset(WindowType.Lobby);
     }
 
     private void OnLobbyLeft()
     {
-        returnScreen = MainScreen;
-        if (!settings.IsOpen)
-            panel.OpenPanel(MainScreen);
+        if (settings.IsOpen)
+            navigation.SetReturnWindow(WindowType.MainMenu);
+        else
+            navigation.Reset(WindowType.MainMenu);
     }
 
-    private void OnSettingsClosed() => panel.OpenPanel(returnScreen);
+    private void Display(WindowType window)
+    {
+        switch (window)
+        {
+            case WindowType.MainMenu:
+                panel.OpenPanel(MainScreen);
+                break;
+            case WindowType.Lobby:
+                panel.OpenPanel(LobbyScreen);
+                break;
+            default:
+                panel.HideAll();
+                break;
+        }
+    }
 
     public void OpenSettings()
     {
         if (!panel.IsOpen)
             return;
 
-        returnScreen = panel.CurrentIndex;
-        panel.HideAll();
-        settings.Show();
+        var from = panel.CurrentIndex == LobbyScreen ? WindowType.Lobby : WindowType.MainMenu;
+        navigation.Open(from, WindowType.Settings);
     }
 }

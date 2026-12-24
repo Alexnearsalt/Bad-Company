@@ -20,6 +20,7 @@ public class PlayerSlotUI : MonoBehaviour
 
     private void Awake()
     {
+        nickname.richText = false;
         if (volumeSlider == null)
             return;
 
@@ -30,33 +31,30 @@ public class PlayerSlotUI : MonoBehaviour
 
     private void OnEnable()
     {
-        if (volumeSlider != null)
-            volumeSlider.onValueChanged.AddListener(OnSliderChanged);
-        if (decreaseButton != null)
-            decreaseButton.onClick.AddListener(Decrease);
-        if (increaseButton != null)
-            increaseButton.onClick.AddListener(Increase);
+        if (volumeSlider == null)
+            return;
+
+        volumeSlider.onValueChanged.AddListener(OnSliderChanged);
+        decreaseButton.onClick.AddListener(Decrease);
+        increaseButton.onClick.AddListener(Increase);
     }
 
     private void OnDisable()
     {
-        if (volumeSlider != null)
-            volumeSlider.onValueChanged.RemoveListener(OnSliderChanged);
-        if (decreaseButton != null)
-            decreaseButton.onClick.RemoveListener(Decrease);
-        if (increaseButton != null)
-            increaseButton.onClick.RemoveListener(Increase);
+        if (volumeSlider == null)
+            return;
+
+        volumeSlider.onValueChanged.RemoveListener(OnSliderChanged);
+        decreaseButton.onClick.RemoveListener(Decrease);
+        increaseButton.onClick.RemoveListener(Increase);
     }
 
     public void Setup(Friend friend, int percent)
     {
         memberId = friend.Id.Value;
-        if (nickname != null)
-        {
-            nickname.richText = false;
-            nickname.text = friend.Name;
-        }
-        SetVolume(percent);
+        nickname.text = friend.Name;
+        if (volumeSlider != null)
+            SetVolume(percent);
     }
 
     private void OnSliderChanged(float value) => ChangeVolume(Mathf.RoundToInt(value) * Step);
@@ -76,13 +74,9 @@ public class PlayerSlotUI : MonoBehaviour
     private void SetVolume(int percent)
     {
         volume = percent;
-        if (volumeSlider != null)
-            volumeSlider.SetValueWithoutNotify(volume / Step);
-        if (volumeText != null)
-            volumeText.SetText("{0}%", volume);
-        if (decreaseButton != null)
-            decreaseButton.interactable = volume > 0;
-        if (increaseButton != null)
-            increaseButton.interactable = volume < 100;
+        volumeSlider.SetValueWithoutNotify(volume / Step);
+        volumeText.SetText("{0}%", volume);
+        decreaseButton.interactable = volume > 0;
+        increaseButton.interactable = volume < 100;
     }
 }
