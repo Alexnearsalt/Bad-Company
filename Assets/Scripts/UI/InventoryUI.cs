@@ -17,6 +17,28 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Sprite idle;
     [SerializeField] private Sprite talking;
 
+    private Material frameMaterial;
+    private Material iconMaterial;
+
+    private void Awake()
+    {
+        frameMaterial = new Material(slotFrames[0].material);
+        frameMaterial.EnableKeyword("HUD_SLOT_FRAME");
+        iconMaterial = new Material(slots[0].material);
+        iconMaterial.EnableKeyword("HUD_SLOT_ICON");
+
+        foreach (var frame in slotFrames)
+            frame.material = frameMaterial;
+        foreach (var icon in slots)
+            icon.material = iconMaterial;
+    }
+
+    private void OnDestroy()
+    {
+        Destroy(frameMaterial);
+        Destroy(iconMaterial);
+    }
+
     private void OnEnable()
     {
         inventory.InventoryChanged += Refresh;
