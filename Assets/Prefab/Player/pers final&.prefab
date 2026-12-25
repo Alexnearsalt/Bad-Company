@@ -1352,19 +1352,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
   inventory: {fileID: 5039215742444465165}
-  icons:
-  - item: {fileID: 11400000, guid: 6e8e23ff07cc56b408d979be91263d3b, type: 2}
-    sprite: {fileID: 21300000, guid: 4ce46a11d9c06af9f226e3be022397a9, type: 3}
-  - item: {fileID: 11400000, guid: 660f56b0670a9554f872c78fb328cefd, type: 2}
-    sprite: {fileID: 21300000, guid: 2226d5b58af029fb5357656e938fdbdb, type: 3}
-  - item: {fileID: 11400000, guid: 31431451f5d755c489225008b95be566, type: 2}
-    sprite: {fileID: 21300000, guid: 46b89cb18f339c7e47353739ed3dd58d, type: 3}
-  - item: {fileID: 11400000, guid: 05bfdcaf2d6b1354f8ac9fc5674e7405, type: 2}
-    sprite: {fileID: 21300000, guid: 8702a544aba9f679d3621ca796edad0d, type: 3}
-  - item: {fileID: 11400000, guid: 637eb8bbc8d4c62428c009f08a8bad13, type: 2}
-    sprite: {fileID: 21300000, guid: f8950119f09e7d9de78d667efa4b3ea3, type: 3}
-  - item: {fileID: 11400000, guid: 34bcf4b0be4daaf458c2f1817768e3e3, type: 2}
-    sprite: {fileID: 21300000, guid: 96117516bcdc4ba5ed9a4bef6b4293b6, type: 3}
   slots:
   - {fileID: 87310000000000043}
   - {fileID: 87310000000000073}
@@ -1377,8 +1364,8 @@ MonoBehaviour:
   prompt: {fileID: 87310000000000011}
   microphone: {fileID: 87310000000000101}
   micImage: {fileID: 87310000000000103}
-  idle: {fileID: 21300000, guid: 7384e61c41498ccd355a0768049232d1, type: 3}
-  talking: {fileID: 21300000, guid: 0e760f54eb3553168af9b164198ec740, type: 3}
+  idle: {fileID: 21300000, guid: b277d619aa2d474479501074f891eaaf, type: 3}
+  talking: {fileID: 21300000, guid: 298a2c7d5964f4a46977c7c83d4de0f6, type: 3}
 --- !u!1 &8054214891312193041
 GameObject:
   m_ObjectHideFlags: 0
