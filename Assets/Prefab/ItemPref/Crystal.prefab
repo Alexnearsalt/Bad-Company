@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -2561712677823895991}
   - component: {fileID: 3593936040741005529}
   - component: {fileID: -3462176961065749231}
+  - component: {fileID: 5742386009408699493}
   m_Layer: 0
   m_Name: Crystal
   m_TagString: PickedUp
@@ -92,7 +93,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 1
-  _initializedTimestamp: -8584050527763228606
+  _initializedTimestamp: -8584034139731673985
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -111,7 +112,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 0
+  <PrefabId>k__BackingField: 7
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 3185652247451556612
   SceneId: 0
@@ -142,7 +143,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -225,6 +226,23 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
+--- !u!114 &5742386009408699493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424394412260585945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 396c11ce0b20550409497ac9d514d2a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomGravity
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 914028940548652106}
+  _networkObjectCache: {fileID: 0}
+  forceGravity: 9.81
+  obj: {fileID: 4293703265461272721}
 --- !u!1 &7911801365088729140
 GameObject:
   m_ObjectHideFlags: 0
