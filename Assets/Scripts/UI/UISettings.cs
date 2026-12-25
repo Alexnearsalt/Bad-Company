@@ -8,6 +8,7 @@ public class UISettings : MonoBehaviour
     [Zenject.Inject] private SettingManager settings;
     [SerializeField] private Slider MouseSens;
     [SerializeField] private TMP_Dropdown LocalizationLanguge;
+    //[SerializeField] private TMP_Dropdown Resolution;
     // [SerializeField] private Slider SoundVolumeMaster;
     // [SerializeField] private Slider SoundVolumeMusic;
     // [SerializeField] private Slider SoundVolumeSFX;
@@ -22,6 +23,7 @@ public class UISettings : MonoBehaviour
             // settings.SoundVolumeMaster = SoundVolumeMaster.value;
             // settings.SoundVolumeMusic = SoundVolumeMusic.value;
             // settings.SoundVolumeSFX = SoundVolumeSFX.value;
+            //settings.Resolution = Resolution.options[Resolution.value].text;
             OnChangingSettings?.Invoke();
         }
         catch (Exception e)
