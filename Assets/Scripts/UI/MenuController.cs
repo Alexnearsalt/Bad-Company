@@ -32,8 +32,6 @@ public class MenuController : MonoBehaviour
 
     private void OnLobbyEntered(Lobby _)
     {
-        if (settings.IsOpen)
-            settings.Hide();
         navigation.Reset(WindowType.Lobby);
     }
 
