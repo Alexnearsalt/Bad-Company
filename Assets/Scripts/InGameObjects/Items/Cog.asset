@@ -24,6 +24,7 @@ MonoBehaviour:
     m_LocalVariables: []
   prefab: {fileID: 424394412260585945, guid: ac667e0c0b79e8944ad65d0076012305, type: 3}
   price: 100
+  recipeIcon: {fileID: -1392762586, guid: 3e385912c6c7cd64e9e4b31879288061, type: 3}
   references:
     version: 2
     RefIds: []

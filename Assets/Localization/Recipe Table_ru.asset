@@ -19,15 +19,15 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 13523111936
-    m_Localized: '{0} + {1} = {3}'
+    m_Localized: '{0} + {1} = {2}'
     m_Metadata:
       m_Items: []
   - m_Id: 2128082825269248
-    m_Localized: '{0} + {1} + {2} = {4}'
+    m_Localized: '{0} + {1} + {2} = {3}'
     m_Metadata:
       m_Items: []
   - m_Id: 2128374249705472
-    m_Localized: '{0} + {1} + {2} + {3} = {5}'
+    m_Localized: '{0} + {1} + {2} + {3} = {4}'
     m_Metadata:
       m_Items: []
   - m_Id: 2128585961394176

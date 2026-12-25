@@ -12,4 +12,6 @@ public class ItemData : ScriptableObject
     public LocalizedString itemLocName;
     public GameObject prefab;
     public int price;
+    [ExcludeSerialization]
+    public Sprite recipeIcon;
 }
