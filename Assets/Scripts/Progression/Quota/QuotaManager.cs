@@ -287,7 +287,17 @@ public class QuotaManager : NetworkBehaviour
 
     private IEnumerator QuotaEndLogic()
     {
+        Debug.Log(
+            "[QUOTA] Ожидание перехода в хаб",
+            this
+        );
+
         yield return new WaitForSeconds(10f);
+
+        Debug.Log(
+            "[QUOTA] Вызывается GoToHub",
+            this
+        );
         session.GoToHub();
     }
     
