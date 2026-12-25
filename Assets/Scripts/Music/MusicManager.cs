@@ -1,24 +1,42 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class MusicManager : MonoBehaviour
 {
-    [SerializeField] private AudioSource source;
-    [SerializeField] private AudioClip[] tracks;
+    [FormerlySerializedAs("source")] [SerializeField]
+    private AudioSource audioSource;
+    [SerializeField] private MusicPlayerRandomTracks musicPlayerRandomTracks;
+    [SerializeField] private UISettings uiSettings;
+    [Zenject.Inject] private SettingManager settings;
 
-    
     private void Awake()
     {
-        PlayTrack(1);
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        audioSource.loop = false;
     }
-    
-    public void PlayTrack(int index)
+
+    private void OnEnable()
     {
-        if (source == null || index < 0 || index >= tracks.Length) return;
+        uiSettings.OnChangingSettings += UiSettingsOnOnChangingSettings;
+    }
 
-        var next = tracks[index];
-        if (source.clip == next && source.isPlaying) return;
 
-        source.clip = next;
-        source.Play();
+    private void OnDisable()
+    {
+        uiSettings.OnChangingSettings -= UiSettingsOnOnChangingSettings;
+    }
+
+    private void UiSettingsOnOnChangingSettings()
+    {
+        audioSource.volume = settings.SoundVolume;
+    }
+
+    private void Update()
+    {
+        if (!audioSource.isPlaying && AudioListener.pause == false)
+        {
+            musicPlayerRandomTracks.PlayTrack();
+        }
     }
 }

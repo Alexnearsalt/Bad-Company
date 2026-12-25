@@ -8,12 +8,12 @@ public class LocalizationChange : MonoBehaviour
 
     private void OnEnable()
     {
-        uiSettings.ChangingSettings += ChangeLanguage;
+        uiSettings.OnChangingSettings += ChangeLanguage;
     }
 
     private void OnDisable()
     {
-        uiSettings.ChangingSettings -= ChangeLanguage;
+        uiSettings.OnChangingSettings -= ChangeLanguage;
     }
 
     private void ChangeLanguage()
