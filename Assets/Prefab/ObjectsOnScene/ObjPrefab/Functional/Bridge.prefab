@@ -136,7 +136,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584040910032019959
+  _initializedTimestamp: -8584033798166104195
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -155,9 +155,9 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 17
+  <PrefabId>k__BackingField: 19
   <SpawnableCollectionId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 8517817111067882452
+  <AssetPathHash>k__BackingField: 18151146184663109547
   SceneId: 0
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
@@ -257,7 +257,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: _initializedTimestamp
-      value: -8584040910032019959
+      value: -8584033798166104195
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: <IsNested>k__BackingField
@@ -293,7 +293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: SerializedTransformProperties.Scale.z
-      value: 11.611
+      value: 11.097512
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: SerializedTransformProperties.Position.x

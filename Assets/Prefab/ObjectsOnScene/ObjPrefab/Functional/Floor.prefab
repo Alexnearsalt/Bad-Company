@@ -114,7 +114,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: _initializedTimestamp
-      value: -8584040913858949311
+      value: -8584033798166104195
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: <IsNested>k__BackingField
@@ -138,11 +138,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: SerializedTransformProperties.Scale.y
-      value: 1
+      value: 0.32181
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: SerializedTransformProperties.Scale.z
-      value: 0.9930843
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: SerializedTransformProperties.Position.x
@@ -150,7 +150,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: SerializedTransformProperties.Position.y
-      value: 1
+      value: 0.62
       objectReference: {fileID: 0}
     - target: {fileID: 6594778305973964426, guid: 2068a3ef546742a4fb89b4d345f4a4fd, type: 3}
       propertyPath: SerializedTransformProperties.Position.z
@@ -298,7 +298,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584040913858949311
+  _initializedTimestamp: -8584033798166104195
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -319,7 +319,7 @@ MonoBehaviour:
   _teleportThreshold: 1
   <PrefabId>k__BackingField: 5
   <SpawnableCollectionId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 2664691653030200636
+  <AssetPathHash>k__BackingField: 2733364969583721615
   SceneId: 0
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}

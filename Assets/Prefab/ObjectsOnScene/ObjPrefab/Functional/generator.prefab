@@ -123,6 +123,7 @@ MonoBehaviour:
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
   - {fileID: 1776186276554706529}
+  - {fileID: -5207653459259237418}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -133,7 +134,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584039241216654764
+  _initializedTimestamp: -8584033798166104195
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -154,7 +155,7 @@ MonoBehaviour:
   _teleportThreshold: 1
   <PrefabId>k__BackingField: 29
   <SpawnableCollectionId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 11991450151243950502
+  <AssetPathHash>k__BackingField: 13359509094457718953
   SceneId: 0
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
@@ -188,8 +189,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b3c73d5c16bfb04d9edbd2c9a1cbd6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Furnace
-  _componentIndexCache: 255
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: 4078571987990991248}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 4078571987990991248}
   maxFuel: 100
   burnRatePerSecond: 0.3
