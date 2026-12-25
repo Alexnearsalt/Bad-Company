@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using FishNet.Connection;
@@ -23,7 +22,6 @@ public class QuotaManager : NetworkBehaviour
     [SerializeField] private AudioSource roundAudioSource;
     [SerializeField] private AudioClip roundSuccessClip;
     
-    private int[] assignedRecipes;
     private int currentRound;
     private int currentRecipeIndex = -1;
     private ItemData currentRecipeResult;
@@ -85,7 +83,6 @@ public class QuotaManager : NetworkBehaviour
         }
         collectedItems.Value = new List<ItemData>();
         recipeDisplayer.SetQuotaControl(true);
-        assignedRecipes = new int[roundsCount];
         currentRound = 0;
         currentRecipeIndex = -1;
         currentRecipeResult = null;
@@ -108,25 +105,17 @@ public class QuotaManager : NetworkBehaviour
         currentRecipeIndex = Random.Range(0, recipeDisplayer.RecipeCount);
         recipeDisplayer.TryGetRecipeResult(currentRecipeIndex, out currentRecipeResult);
         recipeDisplayer.ShowRecipe(currentRecipeIndex);
-        assignedRecipes[currentRound] = currentRecipeIndex;
-        PublishQuota(currentRound);
+        DisplayQuotaObserversRpc(currentRound);
         currentRound++;
         StartRoundTimer();
 
         Debug.Log($"Начался раунд {currentRound}/{roundsCount}. Индекс рецепта: {currentRecipeIndex}.");
     }
 
-    private void PublishQuota(int completed)
-    {
-        var current = new int[Mathf.Min(completed + 1, roundsCount)];
-        Array.Copy(assignedRecipes, current, current.Length);
-        DisplayQuotaObserversRpc(current, completed);
-    }
-
     [ObserversRpc(BufferLast = true)]
-    private void DisplayQuotaObserversRpc(int[] recipes, int completed)
+    private void DisplayQuotaObserversRpc(int completed)
     {
-        _quotaUI.DisplayQuota(recipeDisplayer, recipes, completed, roundsCount);
+        _quotaUI.DisplayQuota(completed, roundsCount);
     }
 
     [Server]
@@ -237,7 +226,7 @@ public class QuotaManager : NetworkBehaviour
         }
         if (currentRound >= roundsCount)
         {
-            PublishQuota(currentRound);
+            DisplayQuotaObserversRpc(currentRound);
             FinishQuota(true);
             return;
         }

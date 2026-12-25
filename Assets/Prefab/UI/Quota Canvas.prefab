@@ -540,7 +540,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &87310000000000101
 RectTransform:
   m_ObjectHideFlags: 0
@@ -865,7 +865,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &87310000000000141
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1190,7 +1190,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &87310000000000181
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1515,7 +1515,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &87310000000000221
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2127,16 +2127,6 @@ MonoBehaviour:
   timerTMP: {fileID: 1186823864019923570}
   rightPanel: {fileID: 87310000000000011}
   quota: {fileID: 87310000000000033}
-  recipes:
-  - {fileID: 87310000000000133}
-  - {fileID: 87310000000000173}
-  - {fileID: 87310000000000213}
-  - {fileID: 87310000000000253}
-  checks:
-  - {fileID: 87310000000000120}
-  - {fileID: 87310000000000160}
-  - {fileID: 87310000000000200}
-  - {fileID: 87310000000000240}
   eventLog: {fileID: 87310000000000053}
   machine: {fileID: 0}
   furnace: {fileID: 0}

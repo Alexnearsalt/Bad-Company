@@ -1,4 +1,3 @@
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -8,13 +7,10 @@ public class QuotaUI : MonoBehaviour
     [FormerlySerializedAs("text")] [SerializeField] private TMP_Text timerTMP;
     [SerializeField] private RectTransform rightPanel;
     [SerializeField] private TMP_Text quota;
-    [SerializeField] private TMP_Text[] recipes;
-    [SerializeField] private GameObject[] checks;
     [SerializeField] private TMP_Text eventLog;
     [SerializeField] private Machine machine;
     [SerializeField] private Furnace furnace;
 
-    private Coroutine recipeUpdate;
     private string machineMessage;
     private string fuelWarning;
 
@@ -107,47 +103,9 @@ public class QuotaUI : MonoBehaviour
         timerTMP.text = $"{seconds / 60:00}:{seconds % 60:00}";
     }
 
-    public void DisplayQuota(RecipeDisplayer source, int[] assigned, int completed, int total)
+    public void DisplayQuota(int completed, int total)
     {
-        if (!quota)
-            return;
-
-        quota.text = $"{completed}/{total}";
-        for (int i = 0; i < recipes.Length; i++)
-        {
-            checks[i].SetActive(i < completed);
-            if (i >= assigned.Length)
-                recipes[i].text = "";
-        }
-
-        if (recipeUpdate != null)
-            StopCoroutine(recipeUpdate);
-        recipeUpdate = StartCoroutine(ShowRecipes(source, assigned));
-    }
-
-    private IEnumerator ShowRecipes(RecipeDisplayer source, int[] assigned)
-    {
-        while (!source.IsReady)
-            yield return null;
-
-        for (int i = 0; i < Mathf.Min(assigned.Length, recipes.Length); i++)
-        {
-            var recipe = source.GetRecipe(assigned[i]);
-            var result = recipe.resultItem.itemLocName.GetLocalizedStringAsync();
-            if (!result.IsDone)
-                yield return result;
-            var resultName = result.Result;
-
-            var ingredients = new string[recipe.neededItems.Count];
-            for (int j = 0; j < ingredients.Length; j++)
-            {
-                var name = recipe.neededItems[j].itemLocName.GetLocalizedStringAsync();
-                if (!name.IsDone)
-                    yield return name;
-                ingredients[j] = name.Result;
-            }
-            recipes[i].text = $"{resultName} ({string.Join(" + ", ingredients)})".ToUpperInvariant();
-        }
-        recipeUpdate = null;
+        if (quota)
+            quota.text = $"{completed}/{total}";
     }
 }

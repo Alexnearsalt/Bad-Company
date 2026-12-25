@@ -13,7 +13,7 @@ public class RecipeDisplayer : NetworkBehaviour
     [SerializeField] private TMP_Text textField;
     [SerializeField] private RecipeCipher _recipeCipher;
     private List<string> textList;
-    private readonly List<MachineRecipe> displayedRecipes = new();
+    private readonly List<ItemData> recipeResults = new();
     private readonly SyncVar<int> syncIndex = new SyncVar<int>(0);
     private bool quotaControlsSelection;
     private const string RecipesTable = "Recipe Table";
@@ -59,7 +59,7 @@ public class RecipeDisplayer : NetworkBehaviour
     {
         IsReady = false;
         textList = new List<string>();
-        displayedRecipes.Clear();
+        recipeResults.Clear();
 
         yield return LocalizationSettings.InitializationOperation;
 
@@ -105,7 +105,7 @@ public class RecipeDisplayer : NetworkBehaviour
                     arguments.ToArray()
                 );
                 textList.Add(text);
-                displayedRecipes.Add(recipe);
+                recipeResults.Add(recipe.resultItem);
             }
         }
 
@@ -139,17 +139,15 @@ public class RecipeDisplayer : NetworkBehaviour
         return true;
     }
     
-    public MachineRecipe GetRecipe(int index) => displayedRecipes[index];
-
     public bool TryGetRecipeResult(int index, out ItemData result)
     {
-        if (!IsReady || index < 0 || index >= displayedRecipes.Count)
+        if (!IsReady || index < 0 || index >= recipeResults.Count)
         {
             result = null;
             return false;
         }
 
-        result = displayedRecipes[index].resultItem;
+        result = recipeResults[index];
         return result != null;
     }
     
