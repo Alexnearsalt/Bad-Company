@@ -1,7 +1,7 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Serialization;
+using Zenject;
 
 public class MusicManager : MonoBehaviour
 {
@@ -10,7 +10,7 @@ public class MusicManager : MonoBehaviour
 
     [SerializeField] private MusicPlayerRandomTracks musicPlayerRandomTracks;
     [SerializeField] private UISettings uiSettings;
-    [Zenject.Inject] private SettingManager settings;
+    [Inject] private SettingManager settings;
     [SerializeField] private AudioMixer audioMixer;
     private const float Min_DB = -80f;
 
@@ -32,18 +32,18 @@ public class MusicManager : MonoBehaviour
 
     private void UiSettingsOnOnChangingSettings()
     {
-        audioMixer.SetFloat("Master", ConversionDecibels(settings.SoundVolumeMaster));
-        audioMixer.SetFloat("Music", ConversionDecibels(settings.SoundVolumeMusic));
-        audioMixer.SetFloat("SFX", ConversionDecibels(settings.SoundVolumeSfx));
+        ApplyVolume(audioMixer, settings);
     }
 
-    private float ConversionDecibels(float value)
+    public static void ApplyVolume(AudioMixer mixer, SettingManager settings)
     {
-        float volumeDb;
-        if (value <= 0.0001f) volumeDb = Min_DB;
-        volumeDb = Mathf.Log10(value) * 20f;
-        return volumeDb;
+        AudioListener.volume = settings.SoundVolumeMaster;
+        mixer.SetFloat("Music", ConversionDecibels(settings.SoundVolumeMusic));
+        mixer.SetFloat("SFX", ConversionDecibels(settings.SoundVolumeSfx));
     }
+
+    private static float ConversionDecibels(float value) =>
+        value <= 0.0001f ? Min_DB : Mathf.Log10(value) * 20f;
 
     private void Update()
     {

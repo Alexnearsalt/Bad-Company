@@ -19,6 +19,8 @@ public class ButtonArrowGroup : MonoBehaviour
     private sealed class Arrow
     {
         public RectTransform Root;
+        public Image Icon;
+        public Color IdleColor;
         public CanvasGroup Group;
         public TMP_Text Label;
         public Action<bool> HoverHandler;
@@ -53,6 +55,13 @@ public class ButtonArrowGroup : MonoBehaviour
             return;
         relay.ReactToSelection = reactToSelection;
         var arrow = new Arrow();
+        if (selectable.transform.Find("HoverArrow") is RectTransform icon && icon.TryGetComponent(out Image image))
+        {
+            arrow.Root = icon;
+            arrow.Icon = image;
+            arrow.IdleColor = image.color;
+            arrow.BasePos = icon.anchoredPosition;
+        }
         arrows.Add(relay, arrow);
         arrow.HoverHandler = hovered =>
         {
@@ -128,6 +137,14 @@ public class ButtonArrowGroup : MonoBehaviour
     {
         Kill(a);
         a.Hovered = true;
+        if (a.Icon != null)
+        {
+            a.Root.anchoredPosition = a.BasePos;
+            a.Fade = a.Icon.DOFade(1f, fadeTime).SetUpdate(true);
+            a.Move = a.Root.DOAnchorPosX(a.BasePos.x + Mathf.Min(shift.x, gap), halfPeriod)
+                .SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetUpdate(true);
+            return;
+        }
         a.Offset = Vector3.zero;
         var scale = a.Root.localScale;
         scale.x = arrowOnRight ? -Mathf.Abs(scale.x) : Mathf.Abs(scale.x);
@@ -148,6 +165,12 @@ public class ButtonArrowGroup : MonoBehaviour
     {
         a.Hovered = false;
         Kill(a);
+        if (a.Icon != null)
+        {
+            a.Fade = a.Icon.DOFade(a.IdleColor.a, fadeTime).SetUpdate(true);
+            a.Move = a.Root.DOAnchorPosX(a.BasePos.x, fadeTime).SetUpdate(true);
+            return;
+        }
         a.Fade = a.Group.DOFade(0f, fadeTime)
             .SetUpdate(true)
             .OnComplete(() => a.Root.gameObject.SetActive(false));
@@ -169,6 +192,12 @@ public class ButtonArrowGroup : MonoBehaviour
             Kill(a);
             if (a.Root == null)
                 continue;
+            if (a.Icon != null)
+            {
+                a.Root.anchoredPosition = a.BasePos;
+                a.Icon.color = a.IdleColor;
+                continue;
+            }
             a.Group.alpha = 0f;
             a.Root.gameObject.SetActive(false);
         }
