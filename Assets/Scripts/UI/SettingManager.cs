@@ -14,4 +14,5 @@ public sealed class SettingManager
     };
 
     public string LanguageCode => LangCodeMap.GetValueOrDefault(Language, Language);
+    public float SoundVolume { get; set; } = 25f;
 }

@@ -8,12 +8,22 @@ public class UISettings : MonoBehaviour
     [Zenject.Inject] private SettingManager settings;
     [SerializeField] private Slider MouseSens;
     [SerializeField] private TMP_Dropdown LocalizationLanguge;
-    public event Action ChangingSettings;
-    
+    //[SerializeField] private Slider SoundVolume;
+    public event Action OnChangingSettings;
+
     public void SaveSettings()
     {
-        settings.Language = LocalizationLanguge.options[LocalizationLanguge.value].text;
-        settings.MouseSensitivity = MouseSens.value;
-        ChangingSettings?.Invoke();
+        try
+        {
+            settings.Language = LocalizationLanguge.options[LocalizationLanguge.value].text;
+            settings.MouseSensitivity = MouseSens.value;
+           // settings.SoundVolume = SoundVolume.value;
+            OnChangingSettings?.Invoke();
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
     }
 }

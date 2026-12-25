@@ -581,7 +581,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00098419}
+  m_AnchoredPosition: {x: 0, y: 0.0009765625}
   m_SizeDelta: {x: 0, y: 0.0020142}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3324909068004240028
@@ -1945,6 +1945,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 4737024513276452539, guid: 044f571da9d5c724486f1fae51fd4b4d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1966,6 +1970,10 @@ PrefabInstance:
     - target: {fileID: 3736008111463404432, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
       propertyPath: m_Name
       value: ControlPanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 3736008111463404432, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4107246898446281863, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
       propertyPath: m_Pivot.x
@@ -2061,11 +2069,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6987245780679795630, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7487247823768140130, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
+    - target: {fileID: 7487247823768140130, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 5560466829546972753, guid: 638ee9bd0d0e7d343b2d0df9cfeba300, type: 2}
     - target: {fileID: 7527794099188796418, guid: 4c0694aa6d46d15438ce80da27cc21f4, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
