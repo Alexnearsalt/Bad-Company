@@ -24,8 +24,7 @@ public class MusicManager : MonoBehaviour
     {
         uiSettings.OnChangingSettings += UiSettingsOnOnChangingSettings;
     }
-
-
+    
     private void OnDisable()
     {
         uiSettings.OnChangingSettings -= UiSettingsOnOnChangingSettings;
@@ -35,7 +34,7 @@ public class MusicManager : MonoBehaviour
     {
         audioMixer.SetFloat("Master", ConversionDecibels(settings.SoundVolumeMaster));
         audioMixer.SetFloat("Music", ConversionDecibels(settings.SoundVolumeMusic));
-        audioMixer.SetFloat("SFX", ConversionDecibels(settings.SoundVolumeSFX));
+        audioMixer.SetFloat("SFX", ConversionDecibels(settings.SoundVolumeSfx));
     }
 
     private float ConversionDecibels(float value)

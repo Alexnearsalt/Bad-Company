@@ -15,6 +15,6 @@ public sealed class SettingManager
 
     public string LanguageCode => LangCodeMap.GetValueOrDefault(Language, Language);
     public float SoundVolumeMaster { get; set; } = 1f;
-    public float SoundVolumeSFX { get; set; } = 1f;
+    public float SoundVolumeSfx { get; set; } = 1f;
     public float SoundVolumeMusic { get; set; } = 1f;
 }
