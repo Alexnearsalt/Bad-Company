@@ -178,6 +178,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 914028940548652106}
   _networkObjectCache: {fileID: 914028940548652106}
   _itemData: {fileID: 11400000, guid: 6e8e23ff07cc56b408d979be91263d3b, type: 2}
+  icon: {fileID: 21300000, guid: 3536e55144f2e804ca112850cf9dc42b, type: 3}
 --- !u!114 &-3462176961065749231
 MonoBehaviour:
   m_ObjectHideFlags: 0

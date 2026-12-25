@@ -14,12 +14,8 @@ public class LobbyUI : MonoBehaviour
 
     private void OnEnable()
     {
-        if (lobbyManager == null)
-            return;
-
         foreach (var slot in slots)
-            if (slot != null)
-                slot.VolumeChanged += OnVolumeChanged;
+            slot.VolumeChanged += OnVolumeChanged;
 
         lobbyManager.LobbyEntered += OnLobbyEntered;
         lobbyManager.MemberJoined += OnMemberJoined;
@@ -31,12 +27,8 @@ public class LobbyUI : MonoBehaviour
 
     private void OnDisable()
     {
-        if (lobbyManager == null)
-            return;
-
         foreach (var slot in slots)
-            if (slot != null)
-                slot.VolumeChanged -= OnVolumeChanged;
+            slot.VolumeChanged -= OnVolumeChanged;
 
         lobbyManager.LobbyEntered -= OnLobbyEntered;
         lobbyManager.MemberJoined -= OnMemberJoined;
@@ -69,8 +61,6 @@ public class LobbyUI : MonoBehaviour
             {
                 if (member.Id.Value == leaverId)
                     continue;
-                while (i < slots.Length && slots[i] == null)
-                    i++;
                 if (i >= slots.Length)
                     break;
 
@@ -84,7 +74,6 @@ public class LobbyUI : MonoBehaviour
 
         startButton.SetActive(isHost);
         for (; i < slots.Length; i++)
-            if (slots[i] != null)
-                slots[i].gameObject.SetActive(false);
+            slots[i].gameObject.SetActive(false);
     }
 }
