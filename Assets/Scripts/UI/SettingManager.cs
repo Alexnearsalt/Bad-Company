@@ -10,9 +10,11 @@ public sealed class SettingManager
     {
         { "Russian", "ru" },
         { "English", "en" },
-        { "German",  "de" },
+        { "German", "de" },
     };
 
     public string LanguageCode => LangCodeMap.GetValueOrDefault(Language, Language);
-    public float SoundVolume { get; set; } = 25f;
+    public float SoundVolumeMaster { get; set; } = 1f;
+    public float SoundVolumeSFX { get; set; } = 1f;
+    public float SoundVolumeMusic { get; set; } = 1f;
 }
