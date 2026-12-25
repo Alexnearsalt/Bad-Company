@@ -34,9 +34,9 @@ public sealed class GameInstaller : MonoInstaller
 
         project.BindInstances(network, lobby, scenes, progress, pauseMenu);
         project.Bind<SettingManager>().AsSingle();
+        project.Bind<WindowNavigation<WindowType>>().AsSingle();
         project.Bind<NetworkSession>().AsSingle();
 
-        // У каждой следующей сцены свой список точек без ссылок на выгруженные объекты.
         project.Bind<SpawnPoint>().FromComponentsInHierarchy(includeInactive: false)
             .AsCached().MoveIntoDirectSubContainers();
 
@@ -47,13 +47,10 @@ public sealed class GameInstaller : MonoInstaller
             throw new ZenjectException("FishNet не инициализирован. Проверьте NetworkManager и реестр префабов.");
 
         projectUI.SetParent(projectContext.transform, false);
-        // Сетевой ManagerGroup остаётся корневым объектом FishNet.
         DontDestroyOnLoad(progressRoot);
 
-        // ProjectKernel создан до загрузки стартовой сцены.
         lifetime.Add(project.Resolve<NetworkSession>());
 
-        // FishNet переносит NetworkManager в DDOL раньше SceneContext.Awake.
         Container.QueueForInject(friends);
         Container.QueueForInject(scenes);
     }

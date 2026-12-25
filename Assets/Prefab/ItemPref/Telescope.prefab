@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 3593936040741005529}
   - component: {fileID: 8391610474367136131}
   - component: {fileID: -3226675424988737145}
+  - component: {fileID: 2531314537447854413}
   m_Layer: 0
   m_Name: Telescope
   m_TagString: PickedUp
@@ -128,7 +129,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 1
-  _initializedTimestamp: -8584050527763228606
+  _initializedTimestamp: -8584034149149044440
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -147,7 +148,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 22
+  <PrefabId>k__BackingField: 37
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 14566015104950767948
   SceneId: 0
@@ -178,7 +179,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -214,6 +215,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 914028940548652106}
   _networkObjectCache: {fileID: 914028940548652106}
   _itemData: {fileID: 11400000, guid: 05bfdcaf2d6b1354f8ac9fc5674e7405, type: 2}
+  icon: {fileID: 21300000, guid: 937332664d827a54586021990ad235cf, type: 3}
 --- !u!135 &8391610474367136131
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -281,3 +283,20 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
+--- !u!114 &2531314537447854413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424394412260585945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 396c11ce0b20550409497ac9d514d2a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomGravity
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 914028940548652106}
+  _networkObjectCache: {fileID: 0}
+  forceGravity: 9.81
+  obj: {fileID: 4293703265461272721}

@@ -1,4 +1,6 @@
-﻿using FishNet.Object;
+﻿using FishNet.Component.Transforming;
+using FishNet.Object;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -12,87 +14,192 @@ public class PickUpObjects : NetworkBehaviour
     [SerializeField] private float forceDrop = 1f;
     [SerializeField] private List<GameObject> listObjectsPosition;
     [SerializeField] private TMP_Text _text;
+    [SerializeField] private TMP_Text _interactionKey;
     [SerializeField] private TargetBracket bracket;
 
-    private GameObject selectObject;
-    private Queue<GameObject> objectsPool = new Queue<GameObject>();
-    private bool isPickedUp;
+    [SerializeField] private InventoryUI inventoryUI;
+
+    private struct Slot
+    {
+        public ItemInfo Item;
+        public Rigidbody Body;
+        private Renderer[] visuals;
+        public NetworkTransform SyncTransform;
+        private bool wasKinematic;
+
+        public void Hold(ItemInfo item, Transform hand)
+        {
+            Item = item;
+            Body = item.GetComponent<Rigidbody>();
+            visuals = item.GetComponentsInChildren<Renderer>(true);
+            SyncTransform = item.GetComponent<NetworkTransform>();
+            wasKinematic = Body.isKinematic;
+            Body.isKinematic = true;
+            Body.detectCollisions = false;
+            SetTransformSync(false);
+            item.transform.SetParent(hand, true);
+            item.transform.localPosition = hand.localPosition;
+        }
+
+        public void Release()
+        {
+            Item.transform.SetParent(null, true);
+            Body.isKinematic = wasKinematic;
+            Body.detectCollisions = true;
+            SetTransformSync(true);
+            Show(true);
+            this = default;
+        }
+
+        private void SetTransformSync(bool enabled)
+        {
+            if (!SyncTransform)
+                return;
+
+            SyncTransform.SetSynchronizePosition(enabled);
+            SyncTransform.SetSynchronizeRotation(enabled);
+            SyncTransform.SetSynchronizeScale(enabled);
+        }
+
+        public void Show(bool visible)
+        {
+            foreach (var visual in visuals)
+                visual.forceRenderingOff = !visible;
+        }
+    }
+
+    private readonly Slot[] slots = new Slot[2];
     private RaycastHit hitRay;
-    private float maxQuantityObjectsPool = 3;
     private bool _canClick = true;
     private Transform _currentTarget;
-    private ItemInfo _currentItemInfo;
-    private ItemData _currentItemData;
 
-    // ReSharper disable Unity.PerformanceAnalysis
+    public event Action InventoryChanged;
+    public int SelectedSlot { get; private set; }
+    private Transform Hand => listObjectsPosition[0].transform;
+    public ItemInfo GetItem(int slot) => slots[slot].Item;
+
+    public override void OnStartClient()
+    {
+        if (inventoryUI)
+            inventoryUI.gameObject.SetActive(IsOwner);
+    }
+
+    public override void OnStopNetwork()
+    {
+        for (int i = 0; i < slots.Length; i++)
+            SetSlot(i, null);
+        SelectedSlot = 0;
+    }
+
     private void Update()
     {
-        CheckObjectInfo();
+        if (IsOwner && _interactionKey)
+            CheckObjectInfo();
     }
-    //Сделать игнорирование для зоны гравитации через Raycast
+
+    [ServerRpc]
+    public void SelectSlot(int slot)
+    {
+        if ((uint)slot < slots.Length && slot != SelectedSlot)
+            SyncInventory(slots[0].Item, slots[1].Item, slot);
+    }
+
+    [ObserversRpc(BufferLast = true, RunLocally = true)]
+    private void SyncInventory(ItemInfo first, ItemInfo second, int selected)
+    {
+        SelectedSlot = selected;
+        SetSlot(0, first);
+        SetSlot(1, second);
+        InventoryChanged?.Invoke();
+    }
+
+    private void SetSlot(int index, ItemInfo item)
+    {
+        ref var slot = ref slots[index];
+        if (slot.Item != item)
+        {
+            if (slot.Item)
+                slot.Release();
+            if (item)
+                slot.Hold(item, Hand);
+        }
+
+        if (item)
+            slot.Show(index == SelectedSlot);
+    }
+
+    private void ReplaceSelected(ItemInfo next, Vector3 velocity)
+    {
+        var previous = slots[SelectedSlot];
+        if (SelectedSlot == 0)
+            SyncInventory(next, slots[1].Item, 0);
+        else
+            SyncInventory(slots[0].Item, next, 1);
+
+        if (!previous.Item)
+            return;
+
+        if (previous.Item.TryGetComponent<CustomGravity>(out var gravity))
+            gravity.ResetGravity();
+        previous.Body.linearVelocity = velocity;
+        if (previous.SyncTransform)
+            previous.SyncTransform.Teleport();
+    }
+
     public void OnPickedUp()
     {
-        if (_canClick)
+        if (!_canClick || !Physics.Raycast(Camera.transform.position, Camera.transform.forward,
+                out hitRay, pickupDistance))
+            return;
+
+        var target = hitRay.transform;
+        switch (target.tag)
         {
-            if (Physics.Raycast(Camera.transform.position,
-                    Camera.transform.forward, 
-                    out hitRay,
-                    pickupDistance))
-            {
-                switch (hitRay.transform.tag)
+            case "PickedUp":
+                if (target.TryGetComponent<ItemInfo>(out var item))
                 {
-                    case "PickedUp":
-                        WorkProject();
-                        break;
-                    case "Button":
-                        InteractionWithButtons();
-                        break;
-                    case "Machine":
-                    case "ItemExit":
-                    case "Furnace":
-                        InteractionWithAcceptor();
-                        break;
+                    PickUpServerRpc(item);
+                    StartCoroutine(ClickCooldown());
                 }
-            }
+                break;
+            case "Button":
+                InteractionWithButtons();
+                break;
+            case "Machine":
+            case "ItemExit":
+            case "Furnace":
+                if (target.TryGetComponent<IAcceptable>(out var acceptor) && acceptor is NetworkBehaviour receiver)
+                {
+                    AcceptorRPC(receiver);
+                    StartCoroutine(ClickCooldown());
+                }
+                break;
         }
     }
 
-    // ReSharper disable Unity.PerformanceAnalysis
-    public void Drop()
+    private bool InReach(Component target)
     {
-        if (objectsPool.Count == 0) return;
-        var obj = objectsPool.Dequeue();
-        var rb = obj.GetComponent<Rigidbody>();
-        var cg = obj.GetComponent<CustomGravity>();
-        rb.isKinematic = false;
-        if (cg != null) cg.ResetGravity();
-        var direction = (Camera.transform.forward + Vector3.up * 0.15f).normalized;
-        rb.AddForce(direction * forceDrop, ForceMode.VelocityChange);
-        obj.transform.parent = null;
-        obj = null;
-        isPickedUp = false;
+        var origin = Camera.transform.position;
+        return target && target.TryGetComponent<Collider>(out var collider)
+            && (collider.bounds.ClosestPoint(origin) - origin).sqrMagnitude <= pickupDistance * pickupDistance;
     }
 
-    private void WorkProject()
+    [ServerRpc]
+    private void PickUpServerRpc(ItemInfo item)
     {
-        selectObject = hitRay.transform.gameObject;
-        selectObject.GetComponent<Rigidbody>().isKinematic = true;
-        if (objectsPool.Count < maxQuantityObjectsPool) objectsPool.Enqueue(selectObject);
-        switch (objectsPool.Count)
-        {
-            case 1:
-                selectObject.transform.parent = listObjectsPosition[0].transform;
-                selectObject.transform.localPosition = listObjectsPosition[0].transform.localPosition;
-                selectObject = null;
-                break;
-            case 2:
-                selectObject.transform.parent = listObjectsPosition[1].transform;
-                selectObject.transform.localPosition = listObjectsPosition[1].transform.localPosition;
-                selectObject = null;
-                break;
-        }
+        if (!InReach(item) || !item.CompareTag("PickedUp") || !item.GetComponent<Rigidbody>().detectCollisions)
+            return;
 
-        StartCoroutine(ClickCooldown());
+        ReplaceSelected(item, transform.forward * 0.5f);
+    }
+
+    public void Drop() => DropServerRpc(Camera.transform.forward);
+
+    [ServerRpc]
+    private void DropServerRpc(Vector3 forward)
+    {
+        if (slots[SelectedSlot].Item && Mathf.Approximately(forward.sqrMagnitude, 1f))
+            ReplaceSelected(null, (forward + Vector3.up * 0.15f).normalized * forceDrop);
     }
 
     private void InteractionWithButtons()
@@ -111,43 +218,18 @@ public class PickUpObjects : NetworkBehaviour
         _canClick = true;
     }
 
-    private void InteractionWithAcceptor()
+    [ServerRpc]
+    private void AcceptorRPC(NetworkBehaviour receiver)
     {
-        if (!hitRay.transform.TryGetComponent<IAcceptable>(out var acceptor))
+        var item = slots[SelectedSlot].Item;
+        if (!item || !item.Info || !InReach(receiver) || receiver is not IAcceptable acceptor || !acceptor.CanAccept(item))
             return;
-        if (acceptor is not NetworkBehaviour acceptorBehaviour)
-            return;
-        if (objectsPool.Count == 0)
-            return;
-        var obj = objectsPool.Peek();
-        var netObj = obj.GetComponent <NetworkObject>();
-        var itemInfo = obj.GetComponent<ItemInfo>();
-        if (itemInfo == null || !acceptor.CanAccept(itemInfo))
-            return;
-        AcceptorRPC(acceptorBehaviour, netObj);
-        objectsPool.Dequeue();
-        StartCoroutine(ClickCooldown());
+
+        acceptor.AcceptItem(item);
+        ReplaceSelected(null, Vector3.zero);
+        ServerManager.Despawn(item.NetworkObject);
     }
 
-    [ServerRpc]
-    private void AcceptorRPC(NetworkBehaviour acceptorBehaviour, NetworkObject item)
-    {
-        if (acceptorBehaviour is not IAcceptable acceptor)
-            return;
-        var itemInfo = item.GetComponent<ItemInfo>();
-        if (itemInfo == null) 
-        {
-            Debug.LogWarning($"AcceptorRPC: ItemInfo is missing on object {item.name}");
-            return;
-        }
-        if (itemInfo == null || itemInfo.Info == null)
-            return;
-        if (!acceptor.CanAccept(itemInfo))
-            return;
-        acceptor.AcceptItem(itemInfo);
-        ServerManager.Despawn(item);
-    }
-    
     private void CheckObjectInfo()
     {
         if (Physics.Raycast(Camera.transform.position, 
@@ -162,47 +244,38 @@ public class PickUpObjects : NetworkBehaviour
                 if (_currentTarget != hit.transform)
                 {
                     _currentTarget = hit.transform;
-                    if (tag == "PickedUp")
-                    {
-                        bracket.SetTarget(hit.transform.gameObject);
-                        _currentItemInfo = hit.transform.GetComponent<ItemInfo>();
-                        _currentItemData = _currentItemInfo != null ? _currentItemInfo.Info : null;
-                        UpdateItemText();
-                    }
-                    else
-                    {
-                        _currentItemInfo = null;
-                        _currentItemData = null;
-                        _text.text = "E";
-                    }
+                    _interactionKey.text = "[E]";
+                    _text.text = tag == "Machine" ? "ПОЛОЖИТЬ" : "";
+                    bracket.SetTarget(tag == "PickedUp" ? _currentTarget.gameObject : null);
+                    if (tag == "PickedUp" && _currentTarget.TryGetComponent<ItemInfo>(out var item))
+                        UpdateItemText(_currentTarget, item.Info);
                 }
                 return; 
             }
         }
         ClearItemInfo();
     }
-    private void UpdateItemText()
+
+    private void UpdateItemText(Transform target, ItemData data)
     {
-        if (_currentItemData == null)
+        if (data == null)
             return;
 
-        _currentItemData.itemLocName.GetLocalizedStringAsync()
+        data.itemLocName.GetLocalizedStringAsync()
             .Completed += handle =>
         {
-            if (_currentTarget == null)
-                return;
-
-            _text.text = "E \n" + handle.Result;
+            if (target && target == _currentTarget)
+                _text.text = handle.Result;
         };
     }
+
     private void ClearItemInfo()
     {
-        if (_currentTarget == null)
+        if (_currentTarget is null)
             return;
 
         _currentTarget = null;
-        _currentItemInfo = null;
-        _currentItemData = null;
+        _interactionKey.text = "";
         bracket.SetTarget(null);
         _text.text = "";
     }

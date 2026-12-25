@@ -39,7 +39,6 @@ public sealed class NetworkSession : IDisposable
 
     private void OnApplicationQuitting()
     {
-        // Отключаем возврат в меню и останавливаем транспорт до OnDestroy сетевых объектов.
         Dispose();
         if (network == null || network.TransportManager == null)
             return;
@@ -209,7 +208,6 @@ public sealed class NetworkSession : IDisposable
 
     private IEnumerator StopAndReturn()
     {
-        // FishyFacepunch может вызвать Stopped прямо внутри StopConnection.
         yield return null;
         while (scenes.IsLoading)
             yield return null;

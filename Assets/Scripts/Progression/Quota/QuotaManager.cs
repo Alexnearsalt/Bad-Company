@@ -105,10 +105,17 @@ public class QuotaManager : NetworkBehaviour
         currentRecipeIndex = Random.Range(0, recipeDisplayer.RecipeCount);
         recipeDisplayer.TryGetRecipeResult(currentRecipeIndex, out currentRecipeResult);
         recipeDisplayer.ShowRecipe(currentRecipeIndex);
+        DisplayQuotaObserversRpc(currentRound);
         currentRound++;
         StartRoundTimer();
 
         Debug.Log($"Начался раунд {currentRound}/{roundsCount}. Индекс рецепта: {currentRecipeIndex}.");
+    }
+
+    [ObserversRpc(BufferLast = true)]
+    private void DisplayQuotaObserversRpc(int completed)
+    {
+        _quotaUI.DisplayQuota(completed, roundsCount);
     }
 
     [Server]
@@ -219,6 +226,7 @@ public class QuotaManager : NetworkBehaviour
         }
         if (currentRound >= roundsCount)
         {
+            DisplayQuotaObserversRpc(currentRound);
             FinishQuota(true);
             return;
         }

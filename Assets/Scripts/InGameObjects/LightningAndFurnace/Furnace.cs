@@ -16,6 +16,7 @@ public class Furnace : NetworkBehaviour, IAcceptable
     public void SetFuel(int value) => currentFuel.Value = value;
 
     public bool IsWorking => currentFuel.Value > 0;
+    public float FuelRatio => Mathf.InverseLerp(0, maxFuel, currentFuel.Value);
 
     public bool CanAccept(ItemInfo item) => item.TryGetComponent<FuelMarker>(out _);
 
@@ -80,16 +81,8 @@ public class Furnace : NetworkBehaviour, IAcceptable
     {
         if (asServer != IsServerStarted)
             return;
-        UpdateFuelVisuals(newValue);
+        OnFuelRatioChanged?.Invoke(FuelRatio);
         NotifyWorkingStateChange(oldValue, newValue);
-    }
-
-    private void UpdateFuelVisuals(int newValue)
-    {
-        //Нормализуем к интервалу от [0...1], чтобы плавно менять яркость (планируется шейдер)
-        var ratio = Mathf.InverseLerp(0, maxFuel, newValue);
-        OnFuelRatioChanged?.Invoke(ratio);
-        //TODO: Сделать шейдер, вызвать его тут
     }
 
     private void NotifyWorkingStateChange(int oldValue, int newValue)

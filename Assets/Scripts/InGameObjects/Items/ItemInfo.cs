@@ -4,14 +4,18 @@ using UnityEngine;
 public class ItemInfo : NetworkBehaviour
 {
     [SerializeField] private ItemData _itemData;
+    [SerializeField] private Sprite icon;
+
     public ItemData Info => _itemData;
-    
+    public Sprite Icon => icon;
+
     private Rigidbody rb;
-    private MeshRenderer renderer;
+    private MeshRenderer meshRenderer;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        renderer = GetComponentInChildren<MeshRenderer>();
+        meshRenderer = GetComponentInChildren<MeshRenderer>();
     }
 
     public void Set()
@@ -20,7 +24,7 @@ public class ItemInfo : NetworkBehaviour
         rb.isKinematic = false;
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
-        renderer.enabled = true;
+        meshRenderer.enabled = true;
         transform.localScale = Vector3.one;
     }
 }

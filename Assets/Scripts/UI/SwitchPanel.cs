@@ -20,7 +20,7 @@ public class SwitchPanel : MonoBehaviour
             return;
         }
 
-        if (IsOpen && CurrentIndex != index && CurrentIndex < groups.Length && groups[CurrentIndex] != null)
+        if (IsOpen && CurrentIndex != index)
             ClearSelection(groups[CurrentIndex]);
 
         CurrentIndex = index;
@@ -45,7 +45,6 @@ public class SwitchPanel : MonoBehaviour
         if (selected == null || !selected.transform.IsChildOf(group.transform))
             return;
 
-        // Выпадающий список создаёт свой Canvas и блокирует клики даже при скрытии родителя.
         selected.GetComponentInParent<TMP_Dropdown>()?.Hide();
         if (!events.alreadySelecting)
             events.SetSelectedGameObject(null);

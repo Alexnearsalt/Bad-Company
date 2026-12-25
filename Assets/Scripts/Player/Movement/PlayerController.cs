@@ -1,14 +1,13 @@
 ﻿using System;
 using UnityEngine;
 using FishNet.Object;
-using Steamworks;
-using UnityEngine.Serialization;
 using UnityEngine.Rendering;
+using Zenject;
 
 public class PlayerController : NetworkBehaviour
 {
-    [Zenject.Inject(Optional = true)] private SettingManager settings;
-    [Zenject.Inject(Optional = true)] private PauseMenu pauseMenu;
+    [Inject(Optional = true)] private SettingManager settings;
+    [Inject(Optional = true)] private PauseMenu pauseMenu;
     [SerializeField] private Rigidbody player;
     [SerializeField] private GameObject playerObject;
     [SerializeField] private GameObject headPlayer;
@@ -52,16 +51,23 @@ public class PlayerController : NetworkBehaviour
     //Имеется ввиду, что опрос идет единожды и при зажатой клавише сила по новой не прикладывалась к игроку и мы стоппались.
     
 
+    private void OnSlotSelected(int slot)
+    {
+        if (IsOwner && !IsOpenMenu)
+            pickUpObjects.SelectSlot(slot);
+    }
+
     private void FixedUpdate()
     {
         if (!IsOwner) return;
         IsGrounded = CheckGrounded();
-        var movement = IsOpenMenu ? Vector3.zero : _moveDirection;
+        var menuOpen = IsOpenMenu;
+        var movement = menuOpen ? Vector3.zero : _moveDirection;
         animator.SetFloat("Speed", movement.sqrMagnitude > 0.01f ? playerSpeed : 0f);
         animator.SetBool("isGrounded", IsGrounded);
         animator.SetBool("isJumping", player.linearVelocity.y > 0.1f);
         Move(movement);
-        if (IsOpenMenu)
+        if (menuOpen)
         {
             IsJumpValue = IsDropValue = IsPuckUpValue = false;
             return;
@@ -78,6 +84,7 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardJump += OnJump;
         characterManager.PickUpKeyboard += OnPuckUp;
         characterManager.DropKeyboard += OnDrop;
+        characterManager.SlotSelected += OnSlotSelected;
         characterManager.OpenMenu += OpenMenu;
     }
 
@@ -88,6 +95,7 @@ public class PlayerController : NetworkBehaviour
         characterManager.KeyboardJump -= OnJump;
         characterManager.PickUpKeyboard -= OnPuckUp;
         characterManager.DropKeyboard -= OnDrop;
+        characterManager.SlotSelected -= OnSlotSelected;
         characterManager.OpenMenu -= OpenMenu;
     }
 
@@ -110,7 +118,6 @@ public class PlayerController : NetworkBehaviour
     
     private void MouseRotate(Vector2 delta)
     {
-        // В отдельной тестовой сцене можно запустить игрока без стартового меню.
         var mouseScale = (settings?.MouseSensitivity ?? SettingManager.DefaultMouseSensitivity) * MouseSensitivityConst;
         currenRotationAngleY += -delta.y * mouseScale;
         currenRotationAngleX += delta.x * mouseScale;
