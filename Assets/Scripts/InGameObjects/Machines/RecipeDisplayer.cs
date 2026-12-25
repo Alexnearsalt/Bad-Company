@@ -5,13 +5,13 @@ using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 
 public class RecipeDisplayer : NetworkBehaviour
 {
     [SerializeField] private TMP_Text textField;
-    [SerializeField] private RecipeCipher _recipeCipher;
+    [SerializeField] private TMP_SpriteAsset recipeSpriteAsset;
+    [SerializeField] private List<RecipeManger> recipeManagers;
     private List<string> textList;
     private readonly List<ItemData> recipeResults = new();
     private readonly SyncVar<int> syncIndex = new SyncVar<int>(0);
@@ -24,14 +24,17 @@ public class RecipeDisplayer : NetworkBehaviour
 
     private void OnEnable()
     {
-        _recipeCipher.RecipesCiphered += SetText;
         syncIndex.OnChange += DisplayText;
     }
 
     private void OnDisable()
     {
-        _recipeCipher.RecipesCiphered -= SetText;
         syncIndex.OnChange -= DisplayText;
+    }
+    
+    private void Start()
+    {
+        StartCoroutine(BuildText());
     }
     
     private string GetRecipeFormat(int itemsCount)
@@ -61,33 +64,48 @@ public class RecipeDisplayer : NetworkBehaviour
         textList = new List<string>();
         recipeResults.Clear();
 
+        if (recipeManagers == null || recipeManagers.Count == 0)
+        {
+            Debug.LogError("RecipeDisplayer: не назначен список Recipe Manager.", this);
+            IsReady = true;
+            RecipesReady?.Invoke();
+            yield break;
+        }
+        textField.spriteAsset = recipeSpriteAsset;
         yield return LocalizationSettings.InitializationOperation;
 
-        foreach (var recipeManager in _recipeCipher.RecipeManagers)
+        foreach (var recipeManager in recipeManagers)
         {
+            if (recipeManager == null || recipeManager.Recipes == null)
+                continue;
+
             foreach (var recipe in recipeManager.Recipes)
             {
+                if (recipe == null || recipe.neededItems == null || recipe.resultItem == null)
+                    continue;
+
+                var key = GetRecipeFormat(recipe.neededItems.Count);
+                if (key == null)
+                    continue;
+
                 var arguments = new List<object>();
+                var hasMissingIcon = false;
 
                 foreach (var item in recipe.neededItems)
                 {
-                    arguments.Add(
-                        $"<sprite index={_recipeCipher.GetItemSpriteIndex(item)}>"
-                    );
+                    if (item == null || item.recipeIcon == null)
+                    {
+                        Debug.LogError(
+                            $"RecipeDisplayer: у ингредиента рецепта '{recipe.name}' не назначен Recipe Icon.",
+                            recipe);
+                        hasMissingIcon = true;
+                        break;
+                    }
+                    arguments.Add($"<sprite name=\"{item.recipeIcon.name}\">");
                 }
-
-                arguments.Add(
-                    $"<sprite index={_recipeCipher.GetMachineSpriteIndex(recipeManager)}>"
-                );
-
-                arguments.Add(
-                    $"<sprite index={_recipeCipher.GetItemSpriteIndex(recipe.resultItem)}>"
-                );
-
-                var key = GetRecipeFormat(recipe.itemsCount);
-
-                if (key == null)
+                if (hasMissingIcon)
                     continue;
+                arguments.Add($"<sprite name=\"{recipe.resultItem.recipeIcon.name}\">");
 
                 var operation = LocalizationSettings.StringDatabase
                     .GetLocalizedStringAsync(RecipesTable, key);
@@ -100,11 +118,7 @@ public class RecipeDisplayer : NetworkBehaviour
                     continue;
                 }
 
-                var text = string.Format(
-                    operation.Result,
-                    arguments.ToArray()
-                );
-                textList.Add(text);
+                textList.Add(string.Format(operation.Result, arguments.ToArray()));
                 recipeResults.Add(recipe.resultItem);
             }
         }
@@ -115,11 +129,6 @@ public class RecipeDisplayer : NetworkBehaviour
         IsReady = true;
         DisplayText(syncIndex.Value, syncIndex.Value, false);
         RecipesReady?.Invoke();
-    }
-    
-    private void SetText()
-    {
-        StartCoroutine(BuildText());
     }
     
     [Server]
@@ -150,7 +159,7 @@ public class RecipeDisplayer : NetworkBehaviour
         result = recipeResults[index];
         return result != null;
     }
-    
+
     [Server]
     public void SetQuotaControl(bool enabled)
     {
@@ -168,22 +177,24 @@ public class RecipeDisplayer : NetworkBehaviour
         else
             syncIndex.Value += 1;
     }
-    
+
     [ServerRpc(RequireOwnership = false)]
     public void LastText()
     {
         if (quotaControlsSelection || !IsReady || textList == null || textList.Count == 0)
             return;
+
         if (syncIndex.Value <= 0)
             syncIndex.Value = textList.Count - 1;
         else
             syncIndex.Value -= 1;
     }
-    
+
     private void DisplayText(int prev, int next, bool asServer)
     {
         if (textField == null || !IsReady || textList == null || next < 0 || next >= textList.Count)
             return;
+
         textField.SetText(textList[next]);
     }
 }
