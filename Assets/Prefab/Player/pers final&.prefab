@@ -1722,7 +1722,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584033780748457832
+  _initializedTimestamp: -8584033426718918464
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -1934,7 +1934,7 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 5938440945833305512}
   Camera: {fileID: 7090252689607396691}
   pickupDistance: 10
-  forceDrop: 30
+  forceDrop: 50
   listObjectsPosition:
   - {fileID: 1312077499599952943}
   _text: {fileID: 1191079741459705686}
