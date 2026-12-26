@@ -58,16 +58,12 @@ MonoBehaviour:
     m_Localized: Bad Company
     m_Metadata:
       m_Items: []
-  - m_Id: 21225045381120
-    m_Localized: Back In the Menu
-    m_Metadata:
-      m_Items: []
-  - m_Id: 54507778756608
-    m_Localized: Save
+  - m_Id: 24520516625752064
+    m_Localized: Russian
     m_Metadata:
       m_Items: []
   - m_Id: 4384213164511232
-    m_Localized: Sensitivity
+    m_Localized: Sensivity
     m_Metadata:
       m_Items: []
   - m_Id: 7835122446360576
@@ -76,6 +72,66 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 22284125682524160
     m_Localized: Invite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24513939260825600
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24513939856416768
+    m_Localized: Video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514132991533056
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514133490655232
+    m_Localized: Gameplay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514650480566272
+    m_Localized: General Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514799101534208
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514800720535552
+    m_Localized: Workbench
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514802364702720
+    m_Localized: Players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515019096973312
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515020833415168
+    m_Localized: Framerate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515022125260800
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515784880414720
+    m_Localized: To Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515847530733568
+    m_Localized: Save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515891566731264
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24521003680915456
+    m_Localized: English
     m_Metadata:
       m_Items: []
   references:

@@ -5,6 +5,8 @@ using Zenject;
 
 public sealed class PauseMenu : MonoBehaviour
 {
+    private const int AudioSection = 1;
+
     [SerializeField] private SwitchPanel panel;
     [SerializeField] private SwitchPanel sections;
     [SerializeField] private Cursor cursor;
@@ -50,7 +52,7 @@ public sealed class PauseMenu : MonoBehaviour
         if (window == WindowType.Settings)
         {
             leaveMatchButton.SetActive(session.InGame);
-            sections.HideAll();
+            sections.OpenPanel(AudioSection);
             panel.OpenPanel(0);
         }
         else

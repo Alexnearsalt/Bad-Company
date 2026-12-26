@@ -23,7 +23,6 @@ public class UISettings : MonoBehaviour
     [SerializeField] private Sprite border;
     [SerializeField] private GameObject frameRateList;
     [SerializeField] private TMP_Text frameRateLabel;
-    [SerializeField] private TMP_Text sensitivityLabel;
 
     private int resolution;
     private int language = -1;
@@ -74,6 +73,7 @@ public class UISettings : MonoBehaviour
         players.slider.value = settings.SoundVolumePlayers;
         SelectResolution(Array.IndexOf(Resolutions, settings.Resolution));
         SelectFrameRate(settings.FrameRate);
+        Application.targetFrameRate = settings.FrameRate;
         MusicManager.ApplyVolume(audioMixer, settings);
     }
 
@@ -93,11 +93,6 @@ public class UISettings : MonoBehaviour
         music.Unbind();
         machines.Unbind();
         players.Unbind();
-    }
-
-    public void SetSensitivityLabel(string value)
-    {
-        sensitivityLabel.text = value == "Чувствительность мыши" ? "ЧУВСТВИТЕЛЬНОСТЬ" : value.ToUpperInvariant();
     }
 
     public void SelectResolution(int index)
@@ -142,6 +137,7 @@ public class UISettings : MonoBehaviour
         if (resolution >= 0)
             settings.Resolution = Resolutions[resolution];
         settings.FrameRate = frameRate;
+        Application.targetFrameRate = settings.FrameRate;
         settings.MouseSensitivity = sensitivity.slider.value;
         settings.SoundVolumeMaster = master.slider.value;
         settings.SoundVolumeMusic = music.slider.value;

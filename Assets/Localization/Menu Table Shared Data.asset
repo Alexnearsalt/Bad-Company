@@ -55,16 +55,8 @@ MonoBehaviour:
     m_Key: keyLogo
     m_Metadata:
       m_Items: []
-  - m_Id: 21225045381120
-    m_Key: keyBack
-    m_Metadata:
-      m_Items: []
-  - m_Id: 54507778756608
-    m_Key: keySave
-    m_Metadata:
-      m_Items: []
   - m_Id: 4384213164511232
-    m_Key: keySensitivity
+    m_Key: keySensivity
     m_Metadata:
       m_Items: []
   - m_Id: 7835122446360576
@@ -73,6 +65,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 22284125682524160
     m_Key: keyInvite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24513939260825600
+    m_Key: keyAudio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24513939856416768
+    m_Key: keyVideo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514132991533056
+    m_Key: keyControls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514133490655232
+    m_Key: keyGameplay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514650480566272
+    m_Key: keyGeneral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514799101534208
+    m_Key: keyMusic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514800720535552
+    m_Key: keyWorkbench
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24514802364702720
+    m_Key: keyPlayers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515019096973312
+    m_Key: keyResolutio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515020833415168
+    m_Key: keyFramerate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515022125260800
+    m_Key: keyLanguage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515784880414720
+    m_Key: keyToMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515847530733568
+    m_Key: keySave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24515891566731264
+    m_Key: keyBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24520516625752064
+    m_Key: keyRussian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24521003680915456
+    m_Key: keyEnglish
     m_Metadata:
       m_Items: []
   m_Metadata:
